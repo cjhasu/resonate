@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Resonate</string>
+    <string name="anc_blocked_title">ANC control needs a patched Bluetooth stack</string>
+    <string name="anc_blocked_body">Your phone\'s Bluetooth stack refuses the
+        channel AirPods use for noise-control commands. Battery level still
+        works. See the README for which devices allow this without root.</string>
+</resources>

@@ -1,0 +1,88 @@
+##### NTP, no PTP at all #####
+source: sample.wav, 44100 Hz, 2 ch, 12.0s
+[I] stream     local ports timing=57549 control=56539 data=65343
+PTP: not started (NTP mode)
+
+PTP unavailable: 
+Continuing without it, but the receiver will probably stay
+silent: it schedules playback against the PTP clock.
+
+[I] rtsp       connected to 192.168.1.68:7000
+GET /info... ok
+pairing... [I] pairing    transient pair-setup complete
+[I] rtsp       transient pairing complete; channel encrypted
+ok
+
+SETUP session (NTP)... 
+--- request body ---
+{
+  deviceID = "AA:BB:CC:DD:EE:FF"
+  sessionUUID = "5388926E-1429-4155-B855-FBFFE153BF54"
+  macAddress = "AA:BB:CC:DD:EE:FF"
+  name = "pyatv"
+  model = "iPhone14,3"
+  sourceVersion = "690.7.1"
+  osName = "iPhone OS"
+  osVersion = "16.5"
+  osBuildVersion = "20F66"
+  statsCollectionEnabled = false
+  timingProtocol = "NTP"
+  timingPort = 57549
+  isMultiSelectAirPlay = true
+  groupContainsGroupLeader = false
+  senderSupportsRelay = false
+}-------------------
+failed: recv: Resource temporarily unavailable (nothing received)
+##### PTP (control) #####
+source: sample.wav, 44100 Hz, 2 ch, 12.0s
+[I] stream     local ports timing=50517 control=60912 data=61119
+[I] stream     PTP grandmaster on 319/320
+[I] rtsp       connected to 192.168.1.68:7000
+GET /info... ok
+pairing... [I] pairing    transient pair-setup complete
+[I] rtsp       transient pairing complete; channel encrypted
+ok
+
+SETUP session (PTP)... 
+--- request body ---
+{
+  deviceID = "AA:BB:CC:DD:EE:FF"
+  sessionUUID = "9D07B34A-A3EA-4B05-BACE-F63AC92C6AC0"
+  macAddress = "AA:BB:CC:DD:EE:FF"
+  name = "Resonate"
+  model = "Resonate1,1"
+  sourceVersion = "770.8.1"
+  osName = "Android"
+  osVersion = "16.0"
+  osBuildVersion = "20F66"
+  statsCollectionEnabled = false
+  timingProtocol = "PTP"
+  timingPeerInfo = {
+    Addresses = [
+      "192.168.1.67"
+    ]
+    ID = "AA:BB:CC:DD:EE:FF"
+  }
+  timingPeerList = [
+    {
+      Addresses = [
+        "192.168.1.67"
+      ]
+      ID = "AA:BB:CC:DD:EE:FF"
+    }
+    {
+      Addresses = [
+        "192.168.1.68"
+      ]
+      ID = "192.168.1.68"
+    }
+  ]
+  isMultiSelectAirPlay = true
+  groupContainsGroupLeader = false
+  senderSupportsRelay = false
+}-------------------
+ok  eventPort=49499 timingPort=0
+  receiver timing peers: 192.168.1.68 fe80::472:34a9:a341:3b12 fd3b:8a50:17ac:4261:2:fd65:e5eb:bbf8 fd3b:8a50:17ac:4261:45f:31b1:ca00:f488
+event channel... connected
+audio key: first 32 bytes of the 64-byte pairing secret
+SETUP stream (bit 11)... failed: recv: Resource temporarily unavailable (nothing received)

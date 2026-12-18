@@ -1,0 +1,1215 @@
+/Users/sumit/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+2026-12-18 20:03:28 DEBUG [pyatv.scripts]: Running with pyatv 0.18.0
+2026-12-18 20:03:28 DEBUG [pyatv.storage.file_storage]: Loading settings from /Users/sumit/.pyatv.conf
+2026-12-18 20:03:28 DEBUG [pyatv.support.net]: Binding on *:5353
+2026-12-18 20:03:28 DEBUG [pyatv.support.net]: Binding on 127.0.0.1:0
+2026-12-18 20:03:28 DEBUG [pyatv.support.net]: Binding on 192.168.1.67:0
+2026-12-18 20:03:29 DEBUG [pyatv.core.scan]: Auto-discovered Main Bedroom at 192.168.1.68:49153 via Protocol.Companion ({'rpmac': '2', 'rphn': '91e48e560476', 'rpfl': '0x62792', 'rpha': '25126741e0d8', 'rpmd': 'AudioAccessory5,1', 'rpvr': '715.2', 'rpad': '36ae5f135c3c', 'rphi': '72f66322c730', 'rpba': 'AB:4F:FB:11:51:36'})
+2026-12-18 20:03:29 DEBUG [pyatv.core.scan]: Auto-discovered BE59DC756A36@Main Bedroom at 192.168.1.68:7000 via Protocol.RAOP ({'cn': '0,1,2,3', 'da': 'true', 'et': '0,3,5', 'ft': '0x4A7FCA00,0x3C354BD0', 'sf': '0x98404', 'md': '0,1,2', 'am': 'AudioAccessory5,1', 'pk': '58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d', 'tp': 'UDP', 'vn': '65537', 'vs': '960.13.1', 'ov': '26.6', 'vv': '1'})
+2026-12-18 20:03:29 DEBUG [pyatv.core.scan]: Auto-discovered Main Bedroom at 192.168.1.68:7000 via Protocol.AirPlay ({'acl': '0', 'btaddr': '7E:ED:6D:F0:13:6B', 'deviceid': 'BE:59:DC:75:6A:36', 'c': '2', 'fex': 'AMp/StBLNTwQoS54', 'features': '0x4A7FCA00,0x3C354BD0', 'flags': '0x98404', 'gid': '62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681', 'igl': '1', 'gcgl': '1', 'model': 'AudioAccessory5,1', 'protovers': '1.1', 'pi': '12f7589f-cbbc-465d-9947-fea755312956', 'psi': 'BE59DC75-6A36-41DF-8725-DE846CF55691', 'pk': '58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d', 'srcvers': '960.13.1', 'osvers': '26.6', 'vv': '1'})
+2026-12-18 20:03:29 INFO [pyatv.scripts.atvremote]: Auto-discovered Main Bedroom at 192.168.1.68
+2026-12-18 20:03:29 DEBUG [pyatv]: Loading settings from FileStorage:/Users/sumit/.pyatv.conf
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Adding handler for protocol Protocol.AirPlay
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay]: Remote control channel is supported
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Adding handler for protocol Protocol.MRP
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.companion]: Not adding Companion as credentials are missing
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Adding handler for protocol Protocol.MRP
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Adding handler for protocol Protocol.RAOP
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Connecting to protocol: Protocol.AirPlay
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Connected to protocol: Protocol.AirPlay
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Connecting to protocol: Protocol.MRP
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.ap2_session]: Setting up remote connection to 192.168.1.68:7000
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Connected to 192.168.1.68
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth]: Setting up new AirPlay Pair-Verify procedure with type AuthenticationType.Transient
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending HTTP/1.1 message: b'POST /pair-pin-start HTTP/1.1\r\nUser-Agent: AirPlay/320.20\r\nConnection: keep-alive\r\nX-Apple-HKP: 4\r\nContent-Type: application/octet-stream\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'HTTP/1.1 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nServer: AirTunes/960.13.1\r\nX-Apple-ProcessingTime: 2\r\nX-Apple-RequestReceivedTimestamp: 20220578\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got HTTP response: HttpResponse(protocol='HTTP', version='1.1', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Server': 'AirTunes/960.13.1', 'X-Apple-ProcessingTime': '2', 'X-Apple-RequestReceivedTimestamp': '20220578'}, body=''):
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending HTTP/1.1 message: b'POST /pair-setup HTTP/1.1\r\nContent-Length: 9\r\nUser-Agent: AirPlay/320.20\r\nConnection: keep-alive\r\nX-Apple-HKP: 4\r\nContent-Type: application/octet-stream\r\n\r\n\x00\x01\x00\x06\x01\x01\x13\x01\x10'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b"HTTP/1.1 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 409\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nX-Apple-ProcessingTime: 40\r\nX-Apple-RequestReceivedTimestamp: 20220588\r\n\r\n\x06\x01\x02\x02\x106\xbeJJBl5\xf1\xfe\xf4[\xec]^d\xb3\x03\xff\xb4\x1d\xe6\xdboh.\xb3\xa77i{i\x1f\x14.:\xb3H\xf3\xabV\xf2\x95Y\xcf74\x12z\xc3\xcc\x89\xd9{\xef2d\x12D*a0T\x03\xdc\x99)\xa3\xd1\xee+,\x99\xaa\xdbyU\x90`\x8cx\xd6\xde\xe5\x89\x8e3\xaa\xed\xb0\xe5\x87\xb2A\xdaUl\xa9UZ\xd6\x88\xf4\r\xdb\xbb=IB\xca\x9b\x83\xfc(\xea\xd9\xef%gB\xc8\x8d}v\x94\xd7\x85\xde\x7f\xfb(\xc6\xbd6ta=Viq\x95\x94\xeb'\x94\x00R\xde\x1a\xa0\xf4\xb2\x9fG26\xdd\xbb\x0f\xea\x7f\x14\x08&\x1f]\x18d\xfc\xa8\xd3?v1\xdcI\xa3\x03\x02\x02=6$\x98\xdd\x98]\xffq\xad\x14s\x92\xec\xdd\xd8V\xce\xa7\xd3%/\x02\x8859\xde\xf0\xf5\xaa\xc0\xaa\xaa{x\xbfK\x10\x86\xaa\xb0\xf6\xa5\x01\x0c<\xc8\xe5\x0e\xdb\xd3ag\x1c\x92\x1a\x8d[9\xef}\xe5\x8d\xc5\x14y\xeb\r\x96\x0c\xa1\x81?\x17\x03\x0b\xab\x00:\xcb\xc7.\x1b\xe0\xe7\\\xe2Os\x87\x04\xd6\xbe\xd3\x03\x81\x1f\xe8k\xb9D\xee|\xba\xb0\x14\xbd\x84\x05\xdc\xf9\x1f\x1e\x0e\x8a\x9e`\xee3|\xdc\xf9\xf3n\xef\x1atv\x98\x81\x94\xd5\x9axv\xbe\xdd\xf4\r\xebL\xfbDk\xe8\xa5\xb9\xb0\xbeU\xe3n\x17\x8a\xbd=Oq\xd7`X3\x9f\xba\xb6\xc7*\x96\xff\xc6c\xd9\xf6q0&\xdf\xbd\x87\x01\x88\xe8{p\x83\x8d-\x11\xc5Z\xfe\xed\xb1\xf8k&\x16\xe7\xe7v<}\xdb\x02\xdc\x98\xb5[\x0b8+\xd3\x01\xdbO\xac\xad\xe6W\x93\xac\x88\x05\x965"
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got HTTP response: HttpResponse(protocol='HTTP', version='1.1', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '409', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'X-Apple-ProcessingTime': '40', 'X-Apple-RequestReceivedTimestamp': '20220588'}, body=b"\x06\x01\x02\x02\x106\xbeJJBl5\xf1\xfe\xf4[\xec]^d\xb3\x03\xff\xb4\x1d\xe6\xdboh.\xb3\xa77i{i\x1f\x14.:\xb3H\xf3\xabV\xf2\x95Y\xcf74\x12z\xc3\xcc\x89\xd9{\xef2d\x12D*a0T\x03\xdc\x99)\xa3\xd1\xee+,\x99\xaa\xdbyU\x90`\x8cx\xd6\xde\xe5\x89\x8e3\xaa\xed\xb0\xe5\x87\xb2A\xdaUl\xa9UZ\xd6\x88\xf4\r\xdb\xbb=IB\xca\x9b\x83\xfc(\xea\xd9\xef%gB\xc8\x8d}v\x94\xd7\x85\xde\x7f\xfb(\xc6\xbd6ta=Viq\x95\x94\xeb'\x94\x00R\xde\x1a\xa0\xf4\xb2\x9fG26\xdd\xbb\x0f\xea\x7f\x14\x08&\x1f]\x18d\xfc\xa8\xd3?v1\xdcI\xa3\x03\x02\x02=6$\x98\xdd\x98]\xffq\xad\x14s\x92\xec\xdd\xd8V\xce\xa7\xd3%/\x02\x8859\xde\xf0\xf5\xaa\xc0\xaa\xaa{x\xbfK\x10\x86\xaa\xb0\xf6\xa5\x01\x0c<\xc8\xe5\x0e\xdb\xd3ag\x1c\x92\x1a\x8d[9\xef}\xe5\x8d\xc5\x14y\xeb\r\x96\x0c\xa1\x81?\x17\x03\x0b\xab\x00:\xcb\xc7.\x1b\xe0\xe7\\\xe2Os\x87\x04\xd6\xbe\xd3\x03\x81\x1f\xe8k\xb9D\xee|\xba\xb0\x14\xbd\x84\x05\xdc\xf9\x1f\x1e\x0e\x8a\x9e`\xee3|\xdc\xf9\xf3n\xef\x1atv\x98\x81\x94\xd5\x9axv\xbe\xdd\xf4\r\xebL\xfbDk\xe8\xa5\xb9\xb0\xbeU\xe3n\x17\x8a\xbd=Oq\xd7`X3\x9f\xba\xb6\xc7*\x96\xff\xc6c\xd9\xf6q0&\xdf\xbd\x87\x01\x88\xe8{p\x83\x8d-\x11\xc5Z\xfe\xed\xb1\xf8k&\x16\xe7\xe7v<}\xdb\x02\xdc\x98\xb5[\x0b8+\xd3\x01\xdbO\xac\xad\xe6W\x93\xac\x88\x05\x965"):
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_srp]: Client (Proof=1a5d7d1a805116caba39706f92bd3bb99c53d724b68847ec36dc30b007e2db0b7bc46f1389e097bf756f1479ca32b9d133a27ad2519d94d613d3c5bae4f83e3d, Public=c6597eaec1249ad59e8f2bbf877502f45190960a959537ebb4b699853963e4f370470138c21f6bd303d79dfa2a3cdc19fa8fe69b024f2a8ac0aaae29779693c19280c8d2c1495a423f46067a97bc7fd7e041bc48ade091e6bc00bd4b30287d0e8d414ea1d65c7cb877c2e68f412b21ac1784ca570f960119e2c830a83a4c6fbcfbc6a0f3cf38711767544f2bfc91c967e3ee46d4089ad591268449a3ad61529ca4c6aeea10378e0846b0837a70ea44d17ec3d53f4e79e57870e4219b354dc4bee254c5692e18f2b7b2536541003174c0799eea07c65c47d12c3e9bc99ad1e3cc6e85f97734a421dfca0f5f6b7a3e859653560b0ba4ca44cf7b021a0363fe4...)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending HTTP/1.1 message: b"POST /pair-setup HTTP/1.1\r\nContent-Length: 457\r\nUser-Agent: AirPlay/320.20\r\nConnection: keep-alive\r\nX-Apple-HKP: 4\r\nContent-Type: application/octet-stream\r\n\r\n\x06\x01\x03\x03\xff\xc6Y~\xae\xc1$\x9a\xd5\x9e\x8f+\xbf\x87u\x02\xf4Q\x90\x96\n\x95\x957\xeb\xb4\xb6\x99\x859c\xe4\xf3pG\x018\xc2\x1fk\xd3\x03\xd7\x9d\xfa*<\xdc\x19\xfa\x8f\xe6\x9b\x02O*\x8a\xc0\xaa\xae)w\x96\x93\xc1\x92\x80\xc8\xd2\xc1IZB?F\x06z\x97\xbc\x7f\xd7\xe0A\xbcH\xad\xe0\x91\xe6\xbc\x00\xbdK0(}\x0e\x8dAN\xa1\xd6\\|\xb8w\xc2\xe6\x8fA+!\xac\x17\x84\xcaW\x0f\x96\x01\x19\xe2\xc80\xa8:Lo\xbc\xfb\xc6\xa0\xf3\xcf8q\x17gTO+\xfc\x91\xc9g\xe3\xeeF\xd4\x08\x9a\xd5\x91&\x84I\xa3\xadaR\x9c\xa4\xc6\xae\xea\x107\x8e\x08F\xb0\x83zp\xeaD\xd1~\xc3\xd5?Ny\xe5xp\xe4!\x9b5M\xc4\xbe\xe2T\xc5i.\x18\xf2\xb7\xb2SeA\x001t\xc0y\x9e\xea\x07\xc6\\G\xd1,>\x9b\xc9\x9a\xd1\xe3\xccn\x85\xf9w4\xa4!\xdf\xca\x0f_kz>\x85\x96SV\x0b\x0b\xa4\xcaD\xcf{\x02\x1a\x03c\xfeK\x03\x81T\xeaoF\x9d\xb9:\xbe\xd9\x99\xb4\x1e\x8c/\x8c\x1as\x03\xa8o\xd0\xa7\x01\xa9\xf2\x80\x87\xbb\xe0Y\x01UM\xd15B8\x93\x9dH_\xf6\xf2s^\xfen\xa2\xf8\xbb\xbb\x96'k,\x8c\x10\x13\xebw \x14\x83\xcfy.%\x7f\xb4\xe0\x8f\x05\xd8g\xb4\x0f%(\x89\x08Y\x982\xa2\x0fK\x81\\G3\xa3&\x86\xdb\xa9Dx\xca\x9f\xbc)\xb3\x7f94lIv\xce%a\x89D!\x08D\xb8\xd2*\xb4\x9d\xb5\xcb,X\xab/C\xe8\x04@\x1a]}\x1a\x80Q\x16\xca\xba9po\x92\xbd;\xb9\x9cS\xd7$\xb6\x88G\xec6\xdc0\xb0\x07\xe2\xdb\x0b{\xc4o\x13\x89\xe0\x97\xbfuo\x14y\xca2\xb9\xd13\xa2z\xd2Q\x9d\x94\xd6\x13\xd3\xc5\xba\xe4\xf8>="
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'HTTP/1.1 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 69\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nX-Apple-ProcessingTime: 39\r\nX-Apple-RequestReceivedTimestamp: 20220694\r\n\r\n\x06\x01\x04\x04@\xcf\xc4\x86\xd1\x8cd\xab\xf1\xdd\xa8\x16\tp\x1e\xcf!\xf0\xbe4\x14\xd2=\xd7U\x14\xf2\xf4as\xd4\xddiO\x93fI\xe3\xe2\x1e\x9b\xb3\xb2\xdb\x9d@\xad7,`\xa3P@\xddBt~\xca\x9d;(\xfd\xa7Z_'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got HTTP response: HttpResponse(protocol='HTTP', version='1.1', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '69', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'X-Apple-ProcessingTime': '39', 'X-Apple-RequestReceivedTimestamp': '20220694'}, body=b'\x06\x01\x04\x04@\xcf\xc4\x86\xd1\x8cd\xab\xf1\xdd\xa8\x16\tp\x1e\xcf!\xf0\xbe4\x14\xd2=\xd7U\x14\xf2\xf4as\xd4\xddiO\x93fI\xe3\xe2\x1e\x9b\xb3\xb2\xdb\x9d@\xad7,`\xa3P@\xddBt~\xca\x9d;(\xfd\xa7Z_'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth.hap_transient]: Keys (Input=37a72c3b68f896251fd6e283a7fdc722b9167f06d7c6dce96679371b78dda270, Output=b44f341fa0193fc5a55c3b0f1f1bf2521e8cd23023ce790b9085c941133afeeb)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SETUP rtsp://192.168.1.67/1704611204 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Length: 367\r\nCSeq: 0\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\nContent-Type: application/x-apple-binary-plist\r\n\r\nbplist00\xdb\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16XdeviceID_\x10\x13isRemoteControlOnlyZmacAddressUmodelTname^osBuildVersionVosNameYosVersion[sessionUUID]sourceVersion^timingProtocol_\x10\x11FF:70:79:61:74:76\t_\x10\x1102:70:79:61:74:76ZiPhone10,6UpyatvU18G82YiPhone OSV14.7.1_\x10$73381FF9-CF50-46C2-9A3B-945D3F982787V550.10TNone\x00\x08\x00\x1f\x00(\x00>\x00I\x00O\x00T\x00c\x00j\x00t\x00\x80\x00\x8e\x00\x9d\x00\xb1\x00\xb2\x00\xc6\x00\xd1\x00\xd7\x00\xdd\x00\xe7\x00\xee\x01\x15\x01\x1c\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00\x17\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01!'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 59\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 0\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20220742\r\n\r\nbplist00\xd1\x01\x02YeventPort\x11\xc1\x0b\x08\x0b\x15\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '59', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '0', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20220742'}, body=b'bplist00\xd1\x01\x02YeventPort\x11\xc1\x0b\x08\x0b\x15\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth.hap_transient]: Keys (Input=d75ac0f8a37094da9c38b540abe1cc3bc6dd220baa1ac20099311f423f6dc025, Output=bb41a2acd760adcd554efc476d1443a29e91ac26a6e994eede51b6640f520105)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Connected to 192.168.1.68:49419
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'RECORD rtsp://192.168.1.67/1704611204 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 1\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=0004be57ad2e604a39ce0913de5db04ba2d912a8005df3a06d6518b1fda7c27680af62e0e13de1f3ea50ac42c08979323ee159e6b68286f4ca58a897cbd2826f486b1446c2d134d624b88262263b9930562c5dca46cfa1c686dd5fdf97e461c6fee45ee8e7141bdd86b070975b458e607adc46e4c7071da8444000176d27c4f6ef0fd340f09f8c798b85c4dc738a72f2b5d90bdf1169498457922d70bf3fa7a3f53c6bd69f36d938144cebde5c12194d74e8e87ddfff4b2ea9b7f50b712b88c1ea8ae63d715a890f74481d7a5597dda8701bea953c261b9647938a09ca86950d9bf317aa10fc67499395081e50d7b3962398c22edf5a9a0bedd9bc617e6e6...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.channels]: Not enough data to parse request on event channel
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nAudio-Latency: 0\r\nServer: AirTunes/960.13.1\r\nCSeq: 1\r\nX-Apple-ProcessingTime: 3\r\nX-Apple-RequestReceivedTimestamp: 20220753\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Audio-Latency': '0', 'Server': 'AirTunes/960.13.1', 'CSeq': '1', 'X-Apple-ProcessingTime': '3', 'X-Apple-RequestReceivedTimestamp': '20220753'}, body=''):
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SETUP rtsp://192.168.1.67/1704611204 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Length: 324\r\nCSeq: 2\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\nContent-Type: application/x-apple-binary-plist\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa1\x03\xd7\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11YchannelID^clientTypeUUIDZclientUUID[controlTypeTseedTtype_\x10\x14wantsDedicatedSocket_\x10$23D520AA-8B7D-4340-B4F3-9A71CB97D715_\x10$1910A70F-DBC0-4242-AF95-115DB30604E1_\x10$5556A062-4929-4FA7-B8C9-80EFE33E12E4\x10\x02\x14\x00\x00\x00\x00\x00\x00\x00\x00\x8b\x03\xd7\xc4e\xf6_\x99\x10\x82\t\x00\x08\x00\x0b\x00\x13\x00\x15\x00$\x00.\x00=\x00H\x00T\x00Y\x00^\x00u\x00\x9c\x00\xc3\x00\xea\x00\xec\x00\xfd\x00\xff\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00\x12\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00'
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=fc03b094aeec23d18e7865583ef98872a42e984a235401e8d0442ba7f5b290d2cd25ccc11c8338ecad6ce74db6da27dd788d4e1deccd7db27c44950e22f368f8de2ef61ec56fcd8b46f9920b586e6129baa3ebaaf28ab58cf95bbf6b4b9604f6457ed525327d2252389508aba01389e434fc78d90cb9658b0ef22b89f689f0cdf25ea80d647d3e9f5434c3b3b26365a01f55a2750e85409ab77a8d160634748ce6e2eb0eddc9b80127a5d0fb74cff8b8f5208eae6d089be59adccba3c1542efc0412d24cf66df6f74b1327fe4384d7561b9e76210d1d06a6d5f09a647a765e1ae0196b3cef5da0a8e5195312fc8f5173f22782e9dca15a3306daa689f9872...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.channels]: Got message on event channel: HttpRequest(method='POST', path='/command', protocol='RTSP', version='1.0', headers={'CSeq': '1', 'Content-Length': '1939', 'Content-Type': 'application/x-apple-binary-plist'}, body=b'bplist00\xd2\x01\x02\x03\x04TtypeUvalueZupdateInfo\xdf\x10\x1c\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"DEEGHIJK\\]^E`abcdHfgnopqrsSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesExZtxtAirPlay]sourceVersion_\x10\x16hasUDPMirroringSupportUmodel_\x10\x10supportedFormatsRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1#$\\bufferStream\xaf\x10\x1f%&\'()*+,-./0123456789:;<=>?@ABC\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\t\x84\x04\t\\Main BedroomS1.1\xd8LMNOPQRSHEEEEEEE_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58183_\x10\x10AMp/StBLNTwQoS54O\x11\x01\xb8\x05acl=0\x18btaddr=7E:ED:6D:F0:13:6B\x1adeviceid=BE:59:DC:75:6A:36\x03c=2\x14fex=AMp/StBLNTwQoS54\x1efeatures=0x4A7FCA00,0x3C354BD0\rflags=0x98404Mgid=62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681\x05igl=1\x06gcgl=1\x17model=AudioAccessory5,1\rprotovers=1.1\'pi=12f7589f-cbbc-465d-9947-fea755312956(psi=BE59DC75-6A36-41DF-8725-DE846CF55691Cpk=58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d\x10srcvers=960.13.1\x0bosvers=26.6\x04vv=1X960.13.1\t_\x10\x11AudioAccessory5,1\xd4hij#kllm_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00\r\x00\x12\x00\x18\x00#\x00^\x00b\x00\x82\x00\x85\x00\x9c\x00\xb4\x00\xc0\x00\xdb\x00\xe0\x00\xf2\x01\t\x01\x1d\x01&\x01)\x018\x01F\x01T\x01_\x01j\x01x\x01\x91\x01\x97\x01\xaa\x01\xad\x01\xb8\x01\xc7\x01\xdf\x01\xe8\x01\xff\x02&\x02)\x026\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02r\x02t\x02v\x02x\x02z\x02|\x02~\x02\x80\x02\x82\x02\x84\x02\x86\x02\x88\x02\x8a\x02\x8c\x02\x8e\x02\x90\x02\x92\x02\x94\x02\x96\x02\x98\x02\x99\x02\x9a\x02\x9f\x02\xa0\x02\xad\x02\xb1\x02\xc2\x02\xe6\x02\xfb\x03\x13\x033\x03N\x03k\x03\x87\x03\x9f\x03\xa0\x03\xa1\x03\xa2\x03\xa3\x03\xa4\x03\xa5\x03\xa6\x03\xa7\x03\xa9\x03\xbd\x03\xe4\x03\xe5\x03\xee\x04\x03\x04\x16\x05\xd2\x05\xdb\x05\xdc\x05\xf0\x05\xf9\x06\x11\x06\x1e\x06*\x06/\x064\x06=\x06`\x06t\x06{\x06\x80\x06\x89\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00t\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06\x8b')
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=5b00a8d64387d971ac996b2821ca3e39110eb7f54071d9277780dba0997f3224b383b6c5fa80d3a31b4d8bfc492702d6d32471848d981dd7e5b76760d838c4fb703f309b475b70ee758976ffda0fe0fe5b1edaf074276d1af9e93ed9b1e12a530a7f1c9acaae5e458334f070d7)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 100\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 2\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20220762\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa1\x03\xd3\x04\x05\x06\x07\x08\tTtypeXstreamIDXdataPort\x10\x82\x10\x01\x11\xc1\x0c\x08\x0b\x13\x15\x1c!*357\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00:'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '100', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '2', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20220762'}, body=b'bplist00\xd1\x01\x02Wstreams\xa1\x03\xd3\x04\x05\x06\x07\x08\tTtypeXstreamIDXdataPort\x10\x82\x10\x01\x11\xc1\x0c\x08\x0b\x13\x15\x1c!*357\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00:'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth.hap_transient]: Keys (Input=5f539a5d6785303e1089e979e5b92e735e55703d78b93a164099eead2ce6e890, Output=bb912314974adeadfd842a419ffe650225cddaee7f4bd0b817943eb9c3e6e88c)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Connected to 192.168.1.68:49420
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=3b012a528481a77136871c1d49f67e62016c1408d5dc3cd925ddb676eaf404b034c7d4fe1ec50a229259d7dba89cab110a2002c1bd075c0c90e8f01b566af4b899beccf6d63f00d74810996c1ee928a02b39b461a64f1a372c77ada179f78dbf3b1835349b46bea24a376b92205d7f68c206339cf154849afe2ec240b477915859d6b100562f5f07e697d9068db5e060182151c5038f0a5a1adae5cc0cdca6d75dcdfbcb63a20c444f11b7da4418a2dcf8d5e72c933a5cb6e3977b372534321555361902ba72154860a87a5657e16795e4d8844d59b908d2b5ccca879965fdd5feac203860b993e322de64a812c2a50eaf1ca83393ce5d1028c66e13821c5...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: >> Send: Protobuf: type: DEVICE_INFO_MESSAGE
+identifier: "5FEDCE5C-A283-450F-90D5-12AAAB955125"
+errorCode: NoError
+[deviceInfoMessage] {
+  uniqueIdentifier: "bb9c2d23-3d44-43a6-9c96-ce2750f3d1c2"
+  name: "pyatv"
+  localizedModelName: "iPhone"
+  systemBuildVersion: "18G82"
+  applicationBundleIdentifier: "com.apple.TVRemote"
+  applicationBundleVersion: "344.28"
+  protocolVersion: 1
+  lastSupportedMessageType: 108
+  supportsSystemPairing: true
+  allowsPairing: true
+  systemMediaApplication: "com.apple.TVMusic"
+  supportsACL: true
+  supportsSharedQueue: true
+  supportsExtendedMotion: true
+  sharedQueueVersion: 2
+  deviceClass: iPhone
+  logicalDeviceCount: 1
+}
+uniqueIdentifier: "5F024994-B91E-41B8-971D-E1E6467B5824"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Starting heartbeat loop (AirPlay:192.168.1.68)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=4a00d13b16d4f54f3079184bef393ed9aa75d8cdcc2b29c7cc819795517be4872e7725caabe0be96024c71021621ce7c08a96b69d8a27bc3fea842fe5d2d15b0856702e360cf05ba6bf586aeeeb79fa07730f9c7826b6e6ae7b7fd7b)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=e202cd88b1542d2d66901923e7092c96133a357cab8c582cebc45b26101eaa9212145df1e38f9d37746cebec686145edf7571cdb4b4e8d123b57af1bad7dd38763a61fe904f2f2b1f7572a574b5aafd4edcee3e38b3ddba8d8c6613c91927bb5f326bd8a0b8c4fe94418672e060e3d345db069c8295bf6e1b6043f75d04a531bb097bd5a489159732806fb66c1c029b8a256fb35d226cb6bb3ddf623c816376ce298f2922d51faa250a2c5689925eb99185ed621dce581c9d252441ca508209975800bd00323dce86583d579d0e77e0a07cc82844cdced86cc2e71e14498c3572e0b94eb20d565d14eca891cf97d310de8a70203c540498fbeb6c63790e9a...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: DEVICE_INFO_MESSAGE
+identifier: "5FEDCE5C-A283-450F-90D5-12AAAB955125"
+[deviceInfoMessage] {
+  uniqueIdentifier: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+  name: "Main Bedroom"
+  localizedModelName: "HomePod"
+  systemBuildVersion: "23L773"
+  applicationBundleIdentifier: "com.apple.mediaremoted"
+  protocolVersion: 1
+  lastSupportedMessageType: 139
+  supportsSystemPairing: true
+  allowsPairing: true
+  systemMediaApplication: "com.apple.Music"
+  supportsACL: true
+  supportsSharedQueue: true
+  sharedQueueVersion: 3
+  deviceUID: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+  managedConfigDeviceID: "e0:2b:96:92:1f:a0"
+  deviceClass: Accessory
+  logicalDeviceCount: 1
+  isProxyGroupPlayer: false
+  groupUID: "62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681"
+  isGroupLeader: true
+  isAirplayActive: false
+  systemPodcastApplication: "com.apple.podcasts"
+  senderDefaultGroupUID: "62A0127C-70FA-4881-8427-4807102AA07E"
+  airplayReceivers: "tvairplayd"
+  clusterType: 0
+  isClusterAware: true
+  modelID: "AudioAccessory5,1"
+  supportsMultiplayer: true
+  routingContextID: "B8AF1942-CAB6-413F-8496-59B8FC246681"
+  airPlayGroupID: "62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681"
+  systemBooksApplication: "com.apple.TVBooks"
+  parentGroupContainsDiscoverableGroupLeader: 0
+  groupContainsDiscoverableGroupLeader: 1
+  lastKnownClusterType: 2
+  supportsOutputContextSync: true
+  computerName: "Main Bedroom"
+  configuredClusterSize: 0
+  57: 0
+  58: 0
+}
+uniqueIdentifier: "8E39E325-D770-4454-9986-B5629151FF97"
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=2000a3940b13be61c9734fe089b556776ddb4bba966cb480fcc713d2a35ae3ca501dd1e2b0735e4c5f7c8452b0e6548306e7)
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 15 to <bound method MrpPower._update_power_state of <pyatv.protocols.mrp.MrpPower object at 0x10c7d1e80>>
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 15 to <bound method MrpAudio._update_output_devices of <pyatv.protocols.mrp.MrpAudio object at 0x10c7d13d0>>
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=9300de5640543765f0e875b027f34027f6bd6463b67acfc5dc16a2e06064a0257e7442ae5a1e0ae16312a88b298340f07daf1db46898791e19db822f957243caa48bce6e585d65a994b3d4a4dce49a51a00806610b4af18cee60500cf23fec052327e736e57a7a66e8e8c08d4f13c4e08072261b24d8b5a9cdc490d223eb6aa9f0694757e70a3684f85c989c69bced8345d6824c996cf7e4d020d37eb3ad392f2456a8ae59)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: >> Send: Protobuf: type: SET_CONNECTION_STATE_MESSAGE
+errorCode: NoError
+[setConnectionStateMessage] {
+  state: Connected
+}
+uniqueIdentifier: "853C4049-DBA7-4161-96C6-BAC09E97B0A5"
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=c10016873ac163f01e57fd007adafb4d7ed06ea96628713d2c8a2b1468cdfe33eecbe1843046892655a8c6770d19b996a9224272f6fb51b0204b36d3a4f0740abe615fd0a842702ab50e2bb989737538fd58240486399f5d335bc2314bf467942d0a8c5552eb99f66884c097584bada15174bfb7f430fa4c36fcf6a0f5a1c34315aee69b0eb04fc960afd57dee65fb43dacf68e94b0218c25f9991c88e077605aad74b419d2b22f3697e12b1323c21170fb465f016eb3879366edfa0fd00101e2ed3c7cd8f676daa1b92830f732e78b76c81dc)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: >> Send: Protobuf: type: CLIENT_UPDATES_CONFIG_MESSAGE
+identifier: "C3C0D359-53AD-4D77-A0F5-F4C21E61D57F"
+errorCode: NoError
+[clientUpdatesConfigMessage] {
+  artworkUpdates: true
+  nowPlayingUpdates: false
+  volumeUpdates: true
+  keyboardUpdates: true
+  outputDeviceUpdates: true
+}
+uniqueIdentifier: "5CB422EB-C640-4C03-8767-D5578AD936DC"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type UpdatedState.OutputDevices to <bound method FacadeAudio._output_devices_changed of <pyatv.core.facade.FacadeAudio object at 0x10c81cb20>>
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=4a007f5749b58a8862305522429c09d9bf383d93d50f4acda6a1bf269b56ff498ef0fbf02f3bf15fe62bffcf47221954204f733fc546aa04f6d6e6d6f1a4dace28af2b3239623c833b887b4e950bcfcde270865479861f3d95bd012c4a00ea7c96d70bd7d166448c9dd51bb8db90c5695624e340b98246dd370167c566d173097f7bc519f9ad65f9080cd848eca8015b2943351b9cdcf38d63eca2cf2d07940b31f519d3dcb17195907a95316b1436c7b6d35b945d3f69d5)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=201e9d4f349cc2545b8f893d587688feb3240b1033d820213ffee8c461c08ae9735bd4edb3f8600500d90caeec785bc023cbaabfb0f5acb30ab6959c878b8d30a28e409baf9fec2f484028ac998e436b5d3ec3ae5f64296eb7bda01d423fb2f104a2598ee7669369c5c53686f884dce8f5b7e7b3d7b818599c3cd2d12f1d422e95456166a817d986b83b4eb7b5fa4e114cc3b53e75ab3530b8ba300f05641dce788955153e14d66fa91e40de90aae53dd09a5b43b8cea0f1924de2ff8bf08f7e51c5f66e0e189c60dc0d887ddde9a34e966ba4d7878ab8cf4bebf2a40e6163f37932b59f3c05b97e2888ca6a5ad552082e6ed1b99247bd84ca39bf9cface2...)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=20ba586ec80e12e1844eae2f9d7fea9559fcd10702e605de5bc1c71900cfb01be7db6fe8b38163f53826a700f0a348df652b1055c02acbd7667a4010297bd64c1bafa011648c90d8c2bc75359c713008f6aacf2cbfc5fa857ae72b5cf288d6c2fff5760e417d70b42ffcdf6f7268a6fb4e1b5aa85df7c896ec88249bd65a0aa5704b8eea1ef07940b3157a7d9a995727aa14a32238defe63af00924bdf922b879a63cff63b1eaed12458fe8aa5708ed5aa038a492681d01445ec4d6d274da7cf580b83aa28978a14ebdfaf7de2ffcad376c05930c3b9a59f25bdd809c84c64a1033723f248b074bf6025066ed162c24645885a005eea09075fbcf37c4dc41...)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=9340944fb3e24bd0921e42c879770dd4b77ac4324cafdc940e298f8702fdf54b42a560204e0ff649ef405e3749002698a54fe802ba428539be01747a103c88bcf128e35dff78b245c97efbe23e7654915d2cc62146b01c0d07da0af004f71ecfe834ebd56d9c1d6ee9e5a721e1f205d9708aa64bdffbaba42a7758398dc93d4465a89e4fc97a8833ec80c5fad3f572d5f236639f8706a11002e83633fc20977441db73714c5a29e28439fc259e72c2bad434dd75081bd3ad574c0a2eb22dda82ba49f4accd92aa4c382131b00e192597e5ab6dab73f7ee09685c3041003f7e44811e3a959cf1ee281f4ac2ca31b5906440c8f30a70161a179610403788a26...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: UPDATE_OUTPUT_DEVICE_MESSAGE
+[updateOutputDeviceMessage] {
+  clusterAwareOutputDevices {
+    name: "Main Bedroom"
+    uniqueIdentifier: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+    groupID: "62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681"
+    modelID: "AudioAccessory5,1"
+    canAccessRemoteAssets: false
+    isRemoteControllable: false
+    isGroupLeader: true
+    isGroupable: true
+    deviceType: AirPlay
+    deviceSubType: HomePod
+    isLocalDevice: false
+    supportsExternalScreen: false
+    requiresAuthorization: true
+    sourceInfo {
+      multipleBuiltInDevices: false
+    }
+    isDeviceGroupable: true
+    canRelayCommunicationChannel: false
+    isProxyGroupPlayer: false
+    canAccessAppleMusic: false
+    canAccessiCloudMusicLibrary: false
+    groupContainsGroupLeader: true
+    supportsBufferedAirPlay: false
+    canPlayEncryptedProgressiveDownloadAssets: true
+    canFetchMediaDataFromSender: true
+    resentsOptimizedUserInterfaceWhenPlayingFetchedAudioOnlyAssets: true
+    isAirPlayReceiverSessionActive: false
+    parentGroupContainsDiscoverableLeader: false
+    isAddedToHomeKit: false
+    supportsHAP: false
+    usingJSONProtocol: false
+    clusterType: 0
+    primaryUID: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+    configuredClusterSize: 0
+    supportsRapportRemoteControlTransport: false
+    availableBluetoothListeningModes: "AVOutputDeviceBluetoothListeningModeNormal"
+    supportsMultiplayer: true
+    producesLowFidelityAudio: false
+    hostDeviceClass: 7
+    airPlayGroupID: "62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681"
+    supportsSharePlayHandoff: true
+    pickable: true
+    transportType: 1
+    isClusterLeader: false
+    isAppleAccessory: false
+    78: "AVOutputDeviceHeadTrackedSpatialAudioModeNever"
+    80: "AVOutputDeviceBluetoothAlternateTransportTypeDefault"
+    81: 0
+    82: 0
+    83: 0
+  }
+}
+uniqueIdentifier: "A3CE6EE4-D5CC-4B0A-9B5E-76A683CB11E7"
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: VOLUME_CONTROL_AVAILABILITY_MESSAGE
+[volumeControlAvailabilityMessage] {
+  volumeControlAvailable: true
+  volumeCapabilities: Absolute
+}
+uniqueIdentifier: "D65BDF1F-AC89-4401-9A85-CF45985CA503"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 17 to <bound method MrpAudio._volume_control_availability of <pyatv.protocols.mrp.MrpAudio object at 0x10c7d13d0>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: VOLUME_CONTROL_CAPABILITIES_DID_CHANGE_MESSAGE
+[volumeControlCapabilitiesDidChangeMessage] {
+  capabilities {
+    volumeControlAvailable: true
+    volumeCapabilities: Absolute
+  }
+  endpointUID: "62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681"
+  outputDeviceUID: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+}
+uniqueIdentifier: "3C188F1F-E5D5-4784-A72A-5B7140A15641"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 64 to <bound method MrpAudio._volume_control_changed of <pyatv.protocols.mrp.MrpAudio object at 0x10c7d13d0>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_DEFAULT_SUPPORTED_COMMANDS_MESSAGE
+[setDefaultSupportedCommandsMessage] {
+  supportedCommands {
+    supportedCommands {
+      command: SetPlaybackSession
+      enabled: true
+      supportedPlaybackSessionTypes: "com.apple.MediaPlaybackCore.playbackSession-v4.5.opack:subscription:cloudLibrary:b33bd11"
+      44 {
+        1 {
+          1: "filter"
+          2 {
+            5 {
+              1: 921
+              2: 1
+              3: 10
+              4: 9837596205225050618
+              8: "\231\003\000\000\000\000\000\000\000\000\000\001\000\000\000\000\000\000\000\000\000\000\000 \000\000\000\000\000\000\000\000\000...
+            }
+          }
+        }
+        1 {
+          1: "features"
+          2 {
+            2: 1
+          }
+        }
+      }
+    }
+    supportedCommands {
+      command: PrepareForSetQueue
+      enabled: true
+    }
+    supportedCommands {
+      command: SetPlaybackQueue
+      enabled: true
+      supportedPlaybackQueueTypes: 7
+      supportedPlaybackQueueTypes: 3
+      supportedPlaybackQueueTypes: 6
+      supportedPlaybackQueueTypes: 2
+      supportedPlaybackQueueTypes: 5
+      supportedPlaybackQueueTypes: 1
+      supportedPlaybackQueueTypes: 8
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.radio"
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.tracklist"
+      supportedCustomQueueIdentifiers: "com.apple.MediaPlaybackCore.playbackContextArchive-v1.opack"
+      supportedCustomQueueIdentifiers: "com.apple.mediaplayer.playbackcontext"
+    }
+    supportedCommands {
+      command: Play
+      enabled: true
+    }
+  }
+  displayID: "com.apple.Music"
+  playbackQueueCapabilities {
+  }
+  playerPath {
+    client {
+      bundleIdentifier: "com.apple.Music"
+    }
+  }
+}
+uniqueIdentifier: "2B081883-3594-4721-AAB9-356DE53115BB"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 72 to <bound method PlayerStateManager._handle_set_default_supported_commands of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: VOLUME_DID_CHANGE_MESSAGE
+[volumeDidChangeMessage] {
+  volume: 0.9138138
+  endpointUID: "62A0127C-70FA-4881-8427-4807102AA07E+B8AF1942-CAB6-413F-8496-59B8FC246681"
+  outputDeviceUID: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+}
+uniqueIdentifier: "05AD45FF-DFDE-48FC-A435-67F8B3249230"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 52 to <bound method MrpAudio._volume_did_change of <pyatv.protocols.mrp.MrpAudio object at 0x10c7d13d0>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_DEFAULT_SUPPORTED_COMMANDS_MESSAGE
+[setDefaultSupportedCommandsMessage] {
+  supportedCommands {
+    supportedCommands {
+      command: PreloadedPlaybackSession
+      enabled: true
+      supportedPlaybackSessionTypes: "com.apple.podcasts.MTPlaybackQueueController.GenericQueue"
+      supportedPlaybackSessionTypes: "com.apple.podcasts.transportablePlaybackSession"
+    }
+    supportedCommands {
+      command: SetPlaybackSession
+      enabled: true
+      supportedPlaybackSessionTypes: "com.apple.podcasts.MTPlaybackQueueController.GenericQueue"
+      supportedPlaybackSessionTypes: "com.apple.podcasts.transportablePlaybackSession"
+    }
+    supportedCommands {
+      command: PrepareForSetQueue
+      enabled: true
+    }
+    supportedCommands {
+      command: SetPlaybackQueue
+      enabled: true
+      supportedPlaybackQueueTypes: 7
+      supportedPlaybackQueueTypes: 3
+      supportedPlaybackQueueTypes: 6
+      supportedPlaybackQueueTypes: 2
+      supportedPlaybackQueueTypes: 5
+      supportedPlaybackQueueTypes: 1
+      supportedPlaybackQueueTypes: 8
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.radio"
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.tracklist"
+      supportedCustomQueueIdentifiers: "com.apple.MediaPlaybackCore.playbackContextArchive-v1.opack"
+      supportedCustomQueueIdentifiers: "com.apple.mediaplayer.playbackcontext"
+    }
+    supportedCommands {
+      command: Play
+      enabled: true
+    }
+  }
+  displayID: "com.apple.podcasts"
+  playbackQueueCapabilities {
+  }
+  playerPath {
+    client {
+      bundleIdentifier: "com.apple.podcasts"
+    }
+  }
+}
+uniqueIdentifier: "EDF299C6-4781-4F11-B595-5C0E54F4B09C"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 72 to <bound method PlayerStateManager._handle_set_default_supported_commands of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: ORIGIN_CLIENT_PROPERTIES_MESSAGE
+uniqueIdentifier: "8C83AD5E-AD13-4B51-A8AF-E78D00E637E6"
+[originClientPropertiesMessage] {
+  lastPlayingTimestamp: 819296932.170597
+  2: "2A451263-76E9-4DE6-A8C3-10A39A62168F"
+}
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: UPDATE_CLIENT_MESSAGE
+[updateClientMessage] {
+  client {
+    processIdentifier: 39
+    bundleIdentifier: "com.apple.Music"
+    processUserIdentifier: 501
+    displayName: "AirMusic"
+  }
+}
+uniqueIdentifier: "2EFA4F26-7D98-4E05-9C0E-C1A3E4C2CF9D"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 55 to <bound method PlayerStateManager._handle_update_client of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_NOW_PLAYING_PLAYER_MESSAGE
+[setNowPlayingPlayerMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 39
+      bundleIdentifier: "com.apple.Music"
+    }
+    player {
+      identifier: "Music"
+      displayName: "Music"
+      audioSessionID: 0
+    }
+  }
+}
+uniqueIdentifier: "CB8A73F4-DDFD-4699-9A2C-DE6DEB504C71"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 47 to <bound method PlayerStateManager._handle_set_now_playing_player of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_STATE_MESSAGE
+[setStateMessage] {
+  displayName: "AirMusic"
+  playbackState: Unknown
+  playbackQueueCapabilities {
+  }
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 39
+      bundleIdentifier: "com.apple.Music"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+  playbackStateTimestamp: 819297209.301288
+}
+uniqueIdentifier: "D89E7399-82A9-4F70-B0C6-8CDBF6383346"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 4 to <bound method PlayerStateManager._handle_set_state of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: PLAYER_CLIENT_PROPERTIES_MESSAGE
+uniqueIdentifier: "14036DF5-AD74-40A4-BBA1-1E52931B03F7"
+[playerClientPropertiesMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+      isLocallyHosted: true
+    }
+    client {
+      processIdentifier: 39
+      bundleIdentifier: "com.apple.Music"
+      processUserIdentifier: 501
+      displayName: "AirMusic"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+  lastPlayingTimestamp: -63114076800.0
+}
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_STATE_MESSAGE
+[setStateMessage] {
+  supportedCommands {
+    supportedCommands {
+      enabled: true
+      1: 25021
+    }
+    supportedCommands {
+      enabled: true
+      1: 25020
+    }
+    supportedCommands {
+      enabled: true
+      active: false
+      1: 149
+      48: 0
+    }
+    supportedCommands {
+      enabled: true
+      1: 146
+    }
+    supportedCommands {
+      command: ChangeQueueEndAction
+      enabled: true
+      currentQueueEndAction: Reset
+      supportedEndQueueActions: Reset
+    }
+    supportedCommands {
+      command: SetPlaybackSession
+      enabled: true
+      supportedPlaybackSessionTypes: "com.apple.MediaPlaybackCore.playbackSession-v4.5.opack:subscription:cloudLibrary:b33bd11"
+      currentPlaybackSessionTypes: "com.apple.MediaPlaybackCore.playbackSession-v4.5.opack:subscription:cloudLibrary:b33bd11"
+      currentPlaybackSessionTypes: "com.apple.MediaPlaybackCore.playbackSession-v4.5.opack:subscription:storeFront:143467"
+      playbackSessionIdentifier: "85BAF541-D89C-49EF-BE85-1010DC6C6495"
+      44 {
+        1 {
+          1: "filter"
+          2 {
+            5 {
+              1: 921
+              2: 1
+              3: 10
+              4: 9837596205225050618
+              8: "\231\003\000\000\000\000\000\000\000\000\000\001\000\000\000\000\000\000\000\000\000\000\000 \000\000\000\000\000\000\000\000\000...
+            }
+          }
+        }
+        1 {
+          1: "features"
+          2 {
+            2: 1
+          }
+        }
+      }
+    }
+    supportedCommands {
+      command: PrepareForSetQueue
+      enabled: true
+    }
+    supportedCommands {
+      command: PlayItemInPlaybackQueue
+      enabled: true
+    }
+    supportedCommands {
+      command: ReorderPlaybackQueue
+      enabled: true
+    }
+    supportedCommands {
+      command: RemoveFromPlaybackQueue
+      enabled: true
+    }
+    supportedCommands {
+      command: InsertIntoPlaybackQueue
+      enabled: true
+      supportedPlaybackQueueTypes: 7
+      supportedPlaybackQueueTypes: 3
+      supportedPlaybackQueueTypes: 6
+      supportedPlaybackQueueTypes: 2
+      supportedPlaybackQueueTypes: 5
+      supportedPlaybackQueueTypes: 1
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.tracklist"
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.radio"
+      supportedCustomQueueIdentifiers: "com.apple.mediaplayer.playbackcontext"
+      supportedInsertionPositions: 0
+      supportedInsertionPositions: 3
+    }
+    supportedCommands {
+      command: SetPlaybackQueue
+      enabled: true
+      supportedPlaybackQueueTypes: 7
+      supportedPlaybackQueueTypes: 3
+      supportedPlaybackQueueTypes: 6
+      supportedPlaybackQueueTypes: 2
+      supportedPlaybackQueueTypes: 5
+      supportedPlaybackQueueTypes: 1
+      supportedPlaybackQueueTypes: 8
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.sharedlistening"
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.radio"
+      supportedCustomQueueIdentifiers: "com.apple.music.playbackqueue.tracklist"
+      supportedCustomQueueIdentifiers: "com.apple.MediaPlaybackCore.playbackContextArchive-v1.opack"
+      supportedCustomQueueIdentifiers: "com.apple.mediaplayer.playbackcontext"
+    }
+    supportedCommands {
+      command: CreateRadioStation
+      enabled: true
+    }
+    supportedCommands {
+      command: SeekToPlaybackPosition
+      enabled: true
+      canScrub: 1
+      43: 0
+    }
+    supportedCommands {
+      command: DislikeTrack
+      enabled: true
+      active: false
+      localizedShortTitle: "Never Play"
+      presentationStyle: 2
+    }
+    supportedCommands {
+      command: LikeTrack
+      enabled: true
+      active: false
+      localizedShortTitle: "Like"
+      presentationStyle: 2
+    }
+    supportedCommands {
+      command: ChangePlaybackRate
+    }
+    supportedCommands {
+      command: SkipBackward
+      preferredIntervals: 30.0
+    }
+    supportedCommands {
+      command: SkipForward
+      preferredIntervals: 30.0
+    }
+    supportedCommands {
+      command: BeginRewind
+      enabled: true
+    }
+    supportedCommands {
+      command: EndRewind
+      enabled: true
+    }
+    supportedCommands {
+      command: BeginFastForward
+      enabled: true
+    }
+    supportedCommands {
+      command: EndFastForward
+      enabled: true
+    }
+    supportedCommands {
+      command: PreviousTrack
+      enabled: true
+    }
+    supportedCommands {
+      command: NextTrack
+      enabled: true
+    }
+    supportedCommands {
+      command: Stop
+      enabled: true
+    }
+    supportedCommands {
+      command: TogglePlayPause
+      enabled: true
+    }
+    supportedCommands {
+      command: Pause
+      enabled: true
+    }
+    supportedCommands {
+      command: Play
+      enabled: true
+    }
+  }
+  playbackQueue {
+    location: 0
+    contentItems {
+      identifier: "V4ucOA0NH::SKdJDh6Xb"
+      metadata {
+        title: "Piya O Re Piya"
+        isPlayable: true
+        albumName: "Tere Naal Love Ho Gaya (Original Motion Picture Soundtrack)"
+        trackArtistName: "Atif Aslam, Shreya Ghoshal & Sachin-Jigar"
+        albumArtistName: ""
+        duration: 292.74666666666667
+        artworkAvailable: true
+        lyricsAvailable: true
+        editingStyleFlags: 3
+        composer: ""
+        elapsedTime: 0.0
+        genre: "Bollywood"
+        isAlwaysLive: false
+        playbackRate: 0.0
+        radioStationName: "sumit kumar’s Station"
+        radioStationString: "ra.u-422537db4da6081e1abb70ff757aa95f"
+        iTunesStoreIdentifier: 1537027776
+        iTunesStoreSubscriptionIdentifier: 1537027776
+        iTunesStoreArtistIdentifier: 300187267
+        iTunesStoreAlbumIdentifier: 1537027555
+        defaultPlaybackRate: 1.0
+        mediaType: Audio
+        mediaSubType: Music
+        userInfoData: "bplist00\324\001\002\003\004\005\006\007\nX$versionY$archiverT$topX$objects\022\000\001\206\240_\020\017NSKeyedArchiver\321\...
+        artworkURL: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2a/b9/df/2ab9dfce-fafb-1237-cc7e-7e34fb9e7a9f/8901854017904.jpg/1200x1200...
+        collectionInfoData: "bplist00\324\001\002\003\004\005\006\007\nX$versionY$archiverT$topX$objects\022\000\001\206\240_\020\017NSKeyedArchive...
+        elapsedTimeTimestamp: 819281883.525209
+        artworkIdentifier: "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/2a/b9/df/2ab9dfce-fafb-1237-cc7e-7e34fb9e7a9f/8901854017904.jpg/{w...
+        isLoading: true
+        artworkURLTemplatesData: "bplist00\324\001\002\003\004\005\006\007\nX$versionY$archiverT$topX$objects\022\000\001\206\240_\020\017NSKeyedAr...
+        legacyUniqueIdentifier: 1537027776
+        albumYear: "0"
+        preferredFormat {
+          tier: LowBandwidthStereo
+          bitrate: 0
+          sampleRate: 0
+          bitDepth: 0
+          codec: 0
+          spatialized: false
+          multiChannel: false
+          channelLayout: 6619138
+          audioChannelLayoutDescription: "Stereo"
+          groupID: "Synthesized format"
+          stableVariantID: "HQ-Stereo"
+          12: 0
+        }
+        activeFormat {
+          tier: LowBandwidthStereo
+          bitrate: 0
+          sampleRate: 0
+          bitDepth: 0
+          codec: 0
+          spatialized: false
+          multiChannel: false
+          channelLayout: 6619138
+          audioChannelLayoutDescription: "Stereo"
+          groupID: "Synthesized format"
+          stableVariantID: "HQ-Stereo"
+          12: 0
+        }
+        activeFormatJustification: UserPreference
+        audioRoute {
+          name: "HomePod"
+          supportsSpatialization: false
+          1: 1
+          4: 0
+        }
+        alternativeFormats {
+          tier: LowBandwidthStereo
+          bitrate: 0
+          sampleRate: 0
+          bitDepth: 0
+          codec: 0
+          spatialized: false
+          multiChannel: false
+          channelLayout: 6619138
+          audioChannelLayoutDescription: "Stereo"
+          groupID: "Synthesized format"
+          stableVariantID: "HQ-Stereo"
+          12: 0
+        }
+        alternativeFormats {
+          bitrate: 0
+          sampleRate: 0
+          bitDepth: 0
+          codec: 0
+          spatialized: false
+          multiChannel: false
+          channelLayout: 6619138
+          audioChannelLayoutDescription: "Stereo"
+          groupID: "Synthesized format"
+          stableVariantID: "LQ-Stereo"
+          1: 0
+          12: 0
+        }
+        95: 18
+        99: 1
+        104: 1537027776
+        109: 0
+      }
+      queueIdentifier: "V4ucOA0NHSKdJDh6Xb"
+      15: "c810610aeca9afec4ef6bf6a7cfa4f1d799afc73"
+      17: "MRContentItemArtworkFormatStandard"
+    }
+    queueIdentifier: "85BAF541-D89C-49EF-BE85-1010DC6C6495"
+    10 {
+    }
+    11 {
+    }
+  }
+  displayName: "AirMusic"
+  playbackState: Paused
+  playbackQueueCapabilities {
+    requestByRange: true
+    requestByIdentifiers: true
+  }
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 39
+      bundleIdentifier: "com.apple.Music"
+    }
+    player {
+      identifier: "Music"
+      displayName: "Music"
+      audioSessionID: 0
+    }
+  }
+  playbackStateTimestamp: 819281403.522373
+}
+uniqueIdentifier: "B18F8767-2EB5-4CF8-B9A5-FA9F00F74082"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 4 to <bound method PlayerStateManager._handle_set_state of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: PLAYER_CLIENT_PROPERTIES_MESSAGE
+uniqueIdentifier: "B9B4BC52-63F9-461D-9EAD-9E325B3AF4C5"
+[playerClientPropertiesMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+      isLocallyHosted: true
+    }
+    client {
+      processIdentifier: 39
+      bundleIdentifier: "com.apple.Music"
+      processUserIdentifier: 501
+      displayName: "AirMusic"
+    }
+    player {
+      identifier: "Music"
+      displayName: "Music"
+      audioSessionID: 360470
+    }
+  }
+  lastPlayingTimestamp: 819281403.525013
+}
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: UPDATE_PLAYER_MESSAGE
+[updatePlayerMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 39
+      bundleIdentifier: "com.apple.Music"
+    }
+    player {
+      identifier: "Music"
+      displayName: "Music"
+      audioSessionID: 360470
+    }
+  }
+}
+uniqueIdentifier: "9D71C263-9743-40F7-95B2-199544B277C5"
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: UPDATE_CLIENT_MESSAGE
+[updateClientMessage] {
+  client {
+    processIdentifier: 90
+    bundleIdentifier: "com.apple.SoundBoard"
+    processUserIdentifier: 501
+    displayName: "SoundBoard"
+  }
+}
+uniqueIdentifier: "BC93CD1B-7AA7-465F-B257-A0CF3E3D1430"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 55 to <bound method PlayerStateManager._handle_update_client of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_STATE_MESSAGE
+[setStateMessage] {
+  displayName: "SoundBoard"
+  playbackState: Unknown
+  playbackQueueCapabilities {
+  }
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 90
+      bundleIdentifier: "com.apple.SoundBoard"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+  playbackStateTimestamp: 819297209.303648
+}
+uniqueIdentifier: "969B6B7A-FCBC-4BC8-A481-5F379C862D0E"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 4 to <bound method PlayerStateManager._handle_set_state of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: PLAYER_CLIENT_PROPERTIES_MESSAGE
+uniqueIdentifier: "36114907-B45B-4E55-9EEE-F48385DB9D53"
+[playerClientPropertiesMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+      isLocallyHosted: true
+    }
+    client {
+      processIdentifier: 90
+      bundleIdentifier: "com.apple.SoundBoard"
+      processUserIdentifier: 501
+      displayName: "SoundBoard"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+  lastPlayingTimestamp: -63114076800.0
+}
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: UNKNOWN_MESSAGE
+identifier: "C3C0D359-53AD-4D77-A0F5-F4C21E61D57F"
+uniqueIdentifier: "23B84CE0-E3B1-49C0-B7C0-36BD9A62B826"
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=20005fd50f7dc3973102799e9021e2a780a2249274c27ae02d8a2cb03f3c23c3c9f3bc92fe5c25a200abf65b6751dc9fba48)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.mrp]: Volume control availability changed to True
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.mrp]: Volume control availability changed to True
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.mrp]: Volume changed to 91.4
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type UpdatedState.Volume to <bound method FacadeAudio._volume_changed of <pyatv.core.facade.FacadeAudio object at 0x10c81cb20>>
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type UpdatedState.Volume to <bound method RaopAudio._volume_changed of <pyatv.protocols.raop.RaopAudio object at 0x10c7f6910>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.mrp.player_state]: Active player is now Music (Music)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=b400a1081942c407f5cf193a1e2ae1dc6c8a64b5ef9ab3ea3bd226134ee3389bcaace4c51ebd1c85efec67ba2b8b89dd5680c6b0df85603193a61cefa10a80d68588e890cac17595665accb34703b506a30952237f3e41e25d8d69249a59b028b5f031978888b496da314e40e9f174ce254d2fc97bae6d6c8e1109846a44588e195212c4de07ba12b7bdc3255484c28fc520a07e9149c51f4c07ff9f40b754a00ec60edbb2ea1da0f6e41d76a5d10a778412466b979c0aebcd7fc55ec9a7f4ffef9571068135)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: >> Send: Protobuf: type: GET_KEYBOARD_SESSION_MESSAGE
+identifier: "A8FA84DF-1FC0-4A05-9628-035BDDDB3D0D"
+errorCode: NoError
+uniqueIdentifier: "53357DF2-0EBC-4107-9053-92ED19C47823"
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop]: Protocol MRP changed volume to 91.400000
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=4a00bf84b978468279901c8c28b549f21eecb04b24eb5f0045060fd346b204cd6f937eba4c3137bbec92712a3035fa666fc4bd442ef66006230a5219a76ffc1b909d0fe0776f16db2987a382dab76789b1bdec85edd830f516d97d36)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=c9008ce338a8db8463acccacd7eca3258e8d04076d1d2c1b2877086ad46c3522e6d40f79ffd7eff2644d0b1924bbe93548e76bf8af5c43cfaeba54a6b4de434e3a1cb58ead2e9cbba95870243eed13fe90dbeddad602011a64f1268e37b686b259ab7144e147e9666ecbfeb75c50c6c76d97525232234c04e4f3bfb738cc1602a2abbf02fdd3a053994c483c89fcd2678b0281a4653d6178852db711b45b9d7d226d6b7d6196ee69d7de1f0e212bd544af86b6499885d241274a3ce3011bd9ca42ab092449215b837e275eed4b7f664ab4f020ea4a60e19055175a)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: KEYBOARD_MESSAGE
+identifier: "A8FA84DF-1FC0-4A05-9628-035BDDDB3D0D"
+[keyboardMessage] {
+  state: Unknown
+  attributes {
+    inputTraits {
+      autocapitalizationType: None
+      keyboardType: Default
+      returnKeyType: Default
+      enablesReturnKeyAutomatically: false
+      secureTextEntry: false
+      validTextRangeLocation: 0
+      validTextRangeLength: 0
+    }
+  }
+}
+uniqueIdentifier: "709CC62A-C946-4F90-BBE5-20C9DDD75278"
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=2000df2f0d408c9a4153382b50f1ff975edd981b1099f02942e3c2f859867ff3b28dcc219a7b947be280eaeec62b7164e730)
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Connected to protocol: Protocol.MRP
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Protocol Protocol.MRP already set up, ignoring
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Connecting to protocol: Protocol.RAOP
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Connected to protocol: Protocol.RAOP
+2026-12-18 20:03:29 DEBUG [pyatv.core.facade]: Takeover (<class 'pyatv.interface.Audio'>, <class 'pyatv.interface.Metadata'>, <class 'pyatv.interface.PushUpdater'>, <class 'pyatv.interface.RemoteControl'>) by Protocol.RAOP
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Connected to 192.168.1.68
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop]: Using AirPlay version AirPlayMajorVersion.AirPlayV2
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Initializing RTSP with encryption=EncryptionType.FairPlaySAPv25|FairPlay|Unencrypted, metadata=MetadataType.Progress|Artwork|Text
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Update play settings to 44100/2/16bit
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Local ports: control=54674, timing=55385
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'GET /info RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 0\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 1443\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 0\r\nX-Apple-ProcessingTime: 4\r\nX-Apple-RequestReceivedTimestamp: 20220830\r\n\r\nbplist00\xdf\x10\x1b\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d?@@BCDEFWXY@[\\]^eCghijklmSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesEx_\x10\x10supportedFormats]sourceVersion_\x10\x16hasUDPMirroringSupportUmodelRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1\x1e\x1f\\bufferStream\xaf\x10\x1f !"#$%&\'()*+,-./0123456789:;<=>\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\t\x84\x04\t\\Main BedroomS1.1\xd8GHIJKLMNC@@@@@@@_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58186_\x10\x10AMp/StBLNTwQoS54\xd4_`a\x1ebccd_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00X960.13.1\t_\x10\x11AudioAccessory5,1O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00A\x00E\x00e\x00h\x00\x7f\x00\x97\x00\xa3\x00\xbe\x00\xc3\x00\xd5\x00\xec\x01\x00\x01\t\x01\x0c\x01\x1b\x01)\x017\x01B\x01U\x01c\x01|\x01\x82\x01\x85\x01\x90\x01\x9f\x01\xb7\x01\xc0\x01\xd7\x01\xfe\x02\x01\x02\x0e\x020\x022\x024\x026\x028\x02:\x02<\x02>\x02@\x02B\x02D\x02F\x02H\x02J\x02L\x02N\x02P\x02R\x02T\x02V\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02q\x02r\x02w\x02x\x02\x85\x02\x89\x02\x9a\x02\xbe\x02\xd3\x02\xeb\x03\x0b\x03&\x03C\x03_\x03w\x03x\x03y\x03z\x03{\x03|\x03}\x03~\x03\x7f\x03\x81\x03\x95\x03\xbc\x03\xbd\x03\xc6\x03\xdb\x03\xee\x03\xf7\x04\x0f\x04\x1c\x04(\x04-\x042\x04;\x04D\x04E\x04Y\x04|\x04\x90\x04\x97\x04\x9c\x04\xa5\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\xa7'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '1443', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '0', 'X-Apple-ProcessingTime': '4', 'X-Apple-RequestReceivedTimestamp': '20220830'}, body=b'bplist00\xdf\x10\x1b\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d?@@BCDEFWXY@[\\]^eCghijklmSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesEx_\x10\x10supportedFormats]sourceVersion_\x10\x16hasUDPMirroringSupportUmodelRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1\x1e\x1f\\bufferStream\xaf\x10\x1f !"#$%&\'()*+,-./0123456789:;<=>\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\t\x84\x04\t\\Main BedroomS1.1\xd8GHIJKLMNC@@@@@@@_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58186_\x10\x10AMp/StBLNTwQoS54\xd4_`a\x1ebccd_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00X960.13.1\t_\x10\x11AudioAccessory5,1O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00A\x00E\x00e\x00h\x00\x7f\x00\x97\x00\xa3\x00\xbe\x00\xc3\x00\xd5\x00\xec\x01\x00\x01\t\x01\x0c\x01\x1b\x01)\x017\x01B\x01U\x01c\x01|\x01\x82\x01\x85\x01\x90\x01\x9f\x01\xb7\x01\xc0\x01\xd7\x01\xfe\x02\x01\x02\x0e\x020\x022\x024\x026\x028\x02:\x02<\x02>\x02@\x02B\x02D\x02F\x02H\x02J\x02L\x02N\x02P\x02R\x02T\x02V\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02q\x02r\x02w\x02x\x02\x85\x02\x89\x02\x9a\x02\xbe\x02\xd3\x02\xeb\x03\x0b\x03&\x03C\x03_\x03w\x03x\x03y\x03z\x03{\x03|\x03}\x03~\x03\x7f\x03\x81\x03\x95\x03\xbc\x03\xbd\x03\xc6\x03\xdb\x03\xee\x03\xf7\x04\x0f\x04\x1c\x04(\x04-\x042\x04;\x04D\x04E\x04Y\x04|\x04\x90\x04\x97\x04\x9c\x04\xa5\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04\xa7'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Updated info parameters to: {'psi': 'BE59DC75-6A36-41DF-8725-DE846CF55691', 'supportedAudioFormatsExtended': {'bufferStream': [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 61, 62, 19, 23, 21, 22, 63, 65, 66, 70, 71, 72, 73, 33, 34, 35, 74, 75, 39, 40]}, 'vv': 1, 'forwardFrameUserData': False, 'canRecordScreenStream': False, 'statusFlags': 623620, 'keepAliveSendStatsAsBody': True, 'name': 'Main Bedroom', 'protocolVersion': '1.1', 'playbackCapabilities': {'supportsAirPlayVideoWithSharePlay': True, 'supportsOfflineHLS': False, 'supportsInterstitials': False, 'supportsUIForAudioOnlyContent': False, 'supportsStopAtEndOfQueue': False, 'supportsIntegratedTimeline': False, 'supportsV2ArtworkMetadata': False, 'supportsFPSSecureStop': False}, 'volumeControlType': 3, 'deviceID': 'BE:59:DC:75:6A:36', 'pi': '12f7589f-cbbc-465d-9947-fea755312956', 'screenDemoMode': False, 'initialVolume': -2.585585117340088, 'senderAddress': '192.168.1.67:58186', 'featuresEx': 'AMp/StBLNTwQoS54', 'supportedFormats': {'lowLatencyAudioStream': 33554432, 'screenStream': 21235712, 'audioStream': 21235712, 'bufferStream': -577021992844656640}, 'sourceVersion': '960.13.1', 'hasUDPMirroringSupport': True, 'model': 'AudioAccessory5,1', 'pk': b'X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d', 'macAddress': 'E0:2B:96:92:1F:A0', 'osBuildVersion': '23L773', 'receiverHDRCapability': '4k60', 'features': 4338457174016510464, 'deviceEnclosureColor': '2'}
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth]: Setting up new AirPlay Pair-Verify procedure with type AuthenticationType.Transient
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending HTTP/1.1 message: b'POST /pair-pin-start HTTP/1.1\r\nUser-Agent: AirPlay/320.20\r\nConnection: keep-alive\r\nX-Apple-HKP: 4\r\nContent-Type: application/octet-stream\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'HTTP/1.1 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nServer: AirTunes/960.13.1\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20220842\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got HTTP response: HttpResponse(protocol='HTTP', version='1.1', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Server': 'AirTunes/960.13.1', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20220842'}, body=''):
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending HTTP/1.1 message: b'POST /pair-setup HTTP/1.1\r\nContent-Length: 9\r\nUser-Agent: AirPlay/320.20\r\nConnection: keep-alive\r\nX-Apple-HKP: 4\r\nContent-Type: application/octet-stream\r\n\r\n\x00\x01\x00\x06\x01\x01\x13\x01\x10'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'HTTP/1.1 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 409\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nX-Apple-ProcessingTime: 35\r\nX-Apple-RequestReceivedTimestamp: 20220847\r\n\r\n\x06\x01\x02\x02\x10\x8a\xd6\xff-.]\x95\xb7\xd2\xcf6\x1e\x94/g\x90\x03\xffD\xf2\x1d\xed\xb6\x8d\x939\x9dLtAi\xf68\xd7\x0c( \xf0\x14\xca\xc4\x19\x07w!\x99\xd4\xaaVB\x14\x1aR\xf2\x9b\xc90rO"\xb6\xc5p\xb7;\t3\x18\xc7\xca\xb2b\xbb%\xc5\xffN\xdb\x9b<\xab\x1f\x08\x08\xd5\x9d\xa5\x10\'\x84\xa9\xd4\xa5\xb8x\x16\xeb\xe7\xe1\xb8\xdd\xa9\xc9\x06\xa8\xffV\x19\x17r\xc2\xb6\x08\xd9t\xb9*\xda\x80)b?\xa20\xcc\xb0\xef\xce\xd6\x1f\n\xb4\x0b:\xf5O\x80\xe7\xb2\xead\xa5:\x06\xeda\xad\xab\xfc\x9c\x9f\xd8\x0f\x81\x06j& \xca\x10V\x88(BE\xb2\xb7\x89\xe8c\xef0\xeeeG\x19~\xfda\xbdl\x18\xf3#\xd0\xa0+\x12\x86\x93"\xc7\xdeT\xb3\xf0\xbf\x89L\x96\x1f\xc1=\x10|x9v\xe3\x91\xc3,Q6\xfb\x99!s\xe2\x01^t}\xcbaH\x00\xbd\xdb!L\xa5\xfd\xeb\xac\xe2\xd4\xe5Iw\xf7y\x11j\x91G\x1a\xe2\x12\xa4\xdd\xf1s\xc5N\x03v=\xa8\xdf\x9dex\x92\x16\xeed\x81\xc5Jc\xdf\xc5\x03\x818\x11\x969\x087Ip\x9e\x18\x83q\t;oU\x16\xfb\x03\xc5\x06\xd97\xaeUy\xba:,\x00\xda.?\x98\x1b\xfe~\x19R\xb6L4\xa9\xfe\t\xd7\xe1\xa6-\xea\x98Lz\xce\x04\xf5\xcf2\xb6y\xa6C\tWt^3\x83M\xdb\x7f\x1b\xbel\xd4\xbe\x8e\x94\xe4I\x86R\xc9\xb8=/\x8aRC\x98\xc0\x90\x17\xa4G\xe555%\xeaH6q\xe6UhXxur\xf0[T\xc4\xa8\xec\x1ee\xc9C\xc5\xcd\x07ISY\x93t\x97'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got HTTP response: HttpResponse(protocol='HTTP', version='1.1', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '409', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'X-Apple-ProcessingTime': '35', 'X-Apple-RequestReceivedTimestamp': '20220847'}, body=b'\x06\x01\x02\x02\x10\x8a\xd6\xff-.]\x95\xb7\xd2\xcf6\x1e\x94/g\x90\x03\xffD\xf2\x1d\xed\xb6\x8d\x939\x9dLtAi\xf68\xd7\x0c( \xf0\x14\xca\xc4\x19\x07w!\x99\xd4\xaaVB\x14\x1aR\xf2\x9b\xc90rO"\xb6\xc5p\xb7;\t3\x18\xc7\xca\xb2b\xbb%\xc5\xffN\xdb\x9b<\xab\x1f\x08\x08\xd5\x9d\xa5\x10\'\x84\xa9\xd4\xa5\xb8x\x16\xeb\xe7\xe1\xb8\xdd\xa9\xc9\x06\xa8\xffV\x19\x17r\xc2\xb6\x08\xd9t\xb9*\xda\x80)b?\xa20\xcc\xb0\xef\xce\xd6\x1f\n\xb4\x0b:\xf5O\x80\xe7\xb2\xead\xa5:\x06\xeda\xad\xab\xfc\x9c\x9f\xd8\x0f\x81\x06j& \xca\x10V\x88(BE\xb2\xb7\x89\xe8c\xef0\xeeeG\x19~\xfda\xbdl\x18\xf3#\xd0\xa0+\x12\x86\x93"\xc7\xdeT\xb3\xf0\xbf\x89L\x96\x1f\xc1=\x10|x9v\xe3\x91\xc3,Q6\xfb\x99!s\xe2\x01^t}\xcbaH\x00\xbd\xdb!L\xa5\xfd\xeb\xac\xe2\xd4\xe5Iw\xf7y\x11j\x91G\x1a\xe2\x12\xa4\xdd\xf1s\xc5N\x03v=\xa8\xdf\x9dex\x92\x16\xeed\x81\xc5Jc\xdf\xc5\x03\x818\x11\x969\x087Ip\x9e\x18\x83q\t;oU\x16\xfb\x03\xc5\x06\xd97\xaeUy\xba:,\x00\xda.?\x98\x1b\xfe~\x19R\xb6L4\xa9\xfe\t\xd7\xe1\xa6-\xea\x98Lz\xce\x04\xf5\xcf2\xb6y\xa6C\tWt^3\x83M\xdb\x7f\x1b\xbel\xd4\xbe\x8e\x94\xe4I\x86R\xc9\xb8=/\x8aRC\x98\xc0\x90\x17\xa4G\xe555%\xeaH6q\xe6UhXxur\xf0[T\xc4\xa8\xec\x1ee\xc9C\xc5\xcd\x07ISY\x93t\x97'):
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_srp]: Client (Proof=f08436f8f595c2aabf611c7bc95b603ddc051083f0a21d4e596cd8c5a8d67f7ccb4611c20e41253ac91026c681b84a044c6e332b5b0c46ee9b596b56ebd1066b, Public=39572fccec109496f3457f611fe4c99bbfe95e6a3dbacd4ab6d21c6716c3caf93135d56cb571d45fd69d5972eeaa5f4796bb59f150708997dfe92980071a9219324e0594e5e2a306f15ac17046d473e2c558960b1971ebfc8afd6d81f085d576451b4cf663a6dba64f401feef7a8c004f6b3ba97022accd5dbd7c35231fedb0d097084bef3609c8fb2410e724f389270e579d3dd2e86b0e4d5f4dbd0e863df2546835754a7fd6ff99c1a23c4bfda118c01e25097ee7d48c0edd6275d09aa6fbcf7a00b6acb42eab76d732b2b51ac46449193fb1903306560c9deac211c8bbbd7209e4b891ed7b6aa64384abaac4ec3b6abd25f35445bf972a893ac534a5e9...)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending HTTP/1.1 message: b"POST /pair-setup HTTP/1.1\r\nContent-Length: 457\r\nUser-Agent: AirPlay/320.20\r\nConnection: keep-alive\r\nX-Apple-HKP: 4\r\nContent-Type: application/octet-stream\r\n\r\n\x06\x01\x03\x03\xff9W/\xcc\xec\x10\x94\x96\xf3E\x7fa\x1f\xe4\xc9\x9b\xbf\xe9^j=\xba\xcdJ\xb6\xd2\x1cg\x16\xc3\xca\xf915\xd5l\xb5q\xd4_\xd6\x9dYr\xee\xaa_G\x96\xbbY\xf1Pp\x89\x97\xdf\xe9)\x80\x07\x1a\x92\x192N\x05\x94\xe5\xe2\xa3\x06\xf1Z\xc1pF\xd4s\xe2\xc5X\x96\x0b\x19q\xeb\xfc\x8a\xfdm\x81\xf0\x85\xd5vE\x1bL\xf6c\xa6\xdb\xa6O@\x1f\xee\xf7\xa8\xc0\x04\xf6\xb3\xba\x97\x02*\xcc\xd5\xdb\xd7\xc3R1\xfe\xdb\r\tp\x84\xbe\xf3`\x9c\x8f\xb2A\x0erO8\x92p\xe5y\xd3\xdd.\x86\xb0\xe4\xd5\xf4\xdb\xd0\xe8c\xdf%F\x83WT\xa7\xfdo\xf9\x9c\x1a#\xc4\xbf\xda\x11\x8c\x01\xe2P\x97\xee}H\xc0\xed\xd6']\t\xaao\xbc\xf7\xa0\x0bj\xcbB\xea\xb7ms++Q\xacFD\x91\x93\xfb\x19\x030e`\xc9\xde\xac!\x1c\x8b\xbb\xd7 \x9eK\x89\x1e\xd7\xb6\xaad8J\xba\xacN\xc3\xb6\xab\xd2_5D[\xf9r\xa8\x93\xacSJ^\x9b\x03\x81n\x19\xe6\xa2\x05\xffy\xc2\xb4\xe1\xb8\x11\xe3\x0f\x83\x17 \x81\x01`\\\xb6\x88\xf7u\x94\xd2It\x13\xae\xd5\xb8\x89\xe0\x8fw\xc1B\xe9\x88\xba\x16\xe1D\x19Zv\xaa\xb4\x96_b\xf7\xe2\xd47\x0e\xf1\xb2\x8d\x1c\xd48S#\xa88\xc6T\xd8\x83A\xf6\xb7\xd7\xbe&z\xa4_\x9f\x8a,\xfc\xe3\xd8\x95\xe9(b[,=\xb5\xb5WA/&\x92\rR\xaeWU\xb7\x81$F\x93\xd417\x1f\xad\x97\xdc]\xdc\xdf\xbb\x02\xcf\rJ6\xa3\xcd\x04@\xf0\x846\xf8\xf5\x95\xc2\xaa\xbfa\x1c{\xc9[`=\xdc\x05\x10\x83\xf0\xa2\x1dNYl\xd8\xc5\xa8\xd6\x7f|\xcbF\x11\xc2\x0eA%:\xc9\x10&\xc6\x81\xb8J\x04Ln3+[\x0cF\xee\x9bYkV\xeb\xd1\x06k"
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'HTTP/1.1 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 69\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nX-Apple-ProcessingTime: 40\r\nX-Apple-RequestReceivedTimestamp: 20220944\r\n\r\n\x06\x01\x04\x04@q\xbb\x04Zn\xaaW\xc2\x96$\x0f\x9af\xff\xb4\xe5T\xa29\x81\xd2\r~\x8b\x1f\x98\xa6\xf0\xb0;\xbdT\xd5\x81\x87\x99`\x83:/(/lB\x08<\x88-\xaae\xc4\xb9d\xe0\x98l\xa8\xf4D\x89\x0c\x85\xe7\xa6'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got HTTP response: HttpResponse(protocol='HTTP', version='1.1', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '69', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'X-Apple-ProcessingTime': '40', 'X-Apple-RequestReceivedTimestamp': '20220944'}, body=b'\x06\x01\x04\x04@q\xbb\x04Zn\xaaW\xc2\x96$\x0f\x9af\xff\xb4\xe5T\xa29\x81\xd2\r~\x8b\x1f\x98\xa6\xf0\xb0;\xbdT\xd5\x81\x87\x99`\x83:/(/lB\x08<\x88-\xaae\xc4\xb9d\xe0\x98l\xa8\xf4D\x89\x0c\x85\xe7\xa6'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth.hap_transient]: Keys (Input=f7ed56087acdfe2ac16a3cb7a3c711c1b116168e51f14584af9689dfd90b0885, Output=42a0498a7eaf2225cbe9e0d3c6c9361f6772b2df06737a324e7f60911f1ebc78)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SETUP rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Length: 455\r\nCSeq: 1\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\nContent-Type: application/x-apple-binary-plist\r\n\r\nbplist00\xdf\x10\x0f\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x10\x13\x14\x15\x16\x17\x11\x18\x19\x11\x1a\x1bXdeviceID_\x10\x18groupContainsGroupLeader_\x10\x14isMultiSelectAirPlayZmacAddressUmodelTname^osBuildVersionVosNameYosVersion_\x10\x13senderSupportsRelay[sessionUUID]sourceVersion_\x10\x16statsCollectionEnabledZtimingPort^timingProtocol_\x10\x11AA:BB:CC:DD:EE:FF\x08\tZiPhone14,3UpyatvU20F66YiPhone OST16.5_\x10$7068C8CB-F822-4FD6-ADAE-790D6C2D00B3W690.7.1\x11\xd8YSNTP\x00\x08\x00)\x002\x00M\x00d\x00o\x00u\x00z\x00\x89\x00\x90\x00\x9a\x00\xb0\x00\xbc\x00\xca\x00\xe3\x00\xee\x00\xfd\x01\x11\x01\x12\x01\x13\x01\x1e\x01$\x01*\x014\x019\x01`\x01h\x01k\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00\x1c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01o'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 59\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 1\r\nX-Apple-ProcessingTime: 47\r\nX-Apple-RequestReceivedTimestamp: 20220990\r\n\r\nbplist00\xd1\x01\x02YeventPort\x11\xc1\r\x08\x0b\x15\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '59', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '1', 'X-Apple-ProcessingTime': '47', 'X-Apple-RequestReceivedTimestamp': '20220990'}, body=b'bplist00\xd1\x01\x02YeventPort\x11\xc1\r\x08\x0b\x15\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.protocols.airplayv2]: Setup response body: {'eventPort': 49421}
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth.hap_transient]: Keys (Input=c318c7cd0ddbd5fcc1c5a697425e5364e78d18dd74d028a615c666623af9d605, Output=73934567885935c0cae8e420c8c831b808d8d3cb14035b3556c4fe997b72ed0a)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Connected to 192.168.1.68:49421
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.auth.hap_transient]: Keys (Input=73934567885935c0cae8e420c8c831b808d8d3cb14035b3556c4fe997b72ed0a, Output=c318c7cd0ddbd5fcc1c5a697425e5364e78d18dd74d028a615c666623af9d605)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SETUP rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Length: 314\r\nCSeq: 2\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\nContent-Type: application/x-apple-binary-plist\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa1\x03\xdd\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d[audioFormatYaudioMode[controlPortRctWisMediaZlatencyMaxZlatencyMinSshkSspfRsr_\x10\x12streamConnectionID_\x10\x17supportsDynamicStreamIDTtype\x11\x08\x00Wdefault\x11\xd5\x92\x10\x01\t\x12\x00\x01X\x88\x11+\x11O\x10 \xc3\x18\xc7\xcd\r\xdb\xd5\xfc\xc1\xc5\xa6\x97B^Sd\xe7\x8d\x18\xddt\xd0(\xa6\x15\xc6fb:\xf9\xd6\x05\x11\x01`\x11\xacD\x12)\xfc\x82\x19\x08\x10`\x08\x0b\x13\x150<FRU]hsw{~\x93\xad\xb2\xb5\xbd\xc0\xc2\xc3\xc8\xcb\xee\xf1\xf4\xf9\xfa\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x1e\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\xfc'
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=0004e4f0e8c2d593989909f41b133a87bbb1d6a3801f44941eff8c322199d05d7b7b7c708cb601bdc60aded671e5e4c4e8b35374cffe2054f6f5230e2847ad22a04f5e263a1e0269306e9b67ebb3b1ee592d80bf8ed4091df57ad6a8e5c4da66fe046da7374f79dbe55689e4424155853885355af74fe87be47c4b8cc8434dbd6c84cdd1ab67c09c0ed9eeb0164e3a5e7e40d4d81f657666d95165be1e9fd234aa2096339cf8d67f76b43e86761f7c4873a2dbe2db7f316e1bb225bf0bbe6785b2dade6113922e6a82ad76431c5765651d3c3bc4f0197b2903e0479472b4ab51ae120993ef975382e5076d0e35c90b5446e59da16dce913a156f3d3bbb928...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.channels]: Got message on event channel: HttpRequest(method='POST', path='/command', protocol='RTSP', version='1.0', headers={'CSeq': '2', 'Content-Length': '1902', 'Content-Type': 'application/x-apple-binary-plist'}, body=b'bplist00\xd2\x01\x02\x03\x04TtypeUvalueZupdateInfo\xdf\x10\x1c\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"DEEGHIJK\\]^E`abcdHfgnopqrsSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesExZtxtAirPlay]sourceVersion_\x10\x16hasUDPMirroringSupportUmodel_\x10\x10supportedFormatsRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1#$\\bufferStream\xaf\x10\x1f%&\'()*+,-./0123456789:;<=>?@ABC\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\x0b\x84\x04\t\\Main BedroomS1.1\xd8LMNOPQRSHEEEEEEE_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58183_\x10\x10AMp/StBLNTwQoS54O\x11\x01\x93\x05acl=0\x18btaddr=7E:ED:6D:F0:13:6B\x1adeviceid=BE:59:DC:75:6A:36\x03c=2\x14fex=AMp/StBLNTwQoS54\x1efeatures=0x4A7FCA00,0x3C354BD0\rflags=0xb8404(gid=62A0127C-70FA-4881-8427-4807102AA07E\x05igl=1\x06gcgl=1\x17model=AudioAccessory5,1\rprotovers=1.1\'pi=12f7589f-cbbc-465d-9947-fea755312956(psi=BE59DC75-6A36-41DF-8725-DE846CF55691Cpk=58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d\x10srcvers=960.13.1\x0bosvers=26.6\x04vv=1X960.13.1\t_\x10\x11AudioAccessory5,1\xd4hij#kllm_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00\r\x00\x12\x00\x18\x00#\x00^\x00b\x00\x82\x00\x85\x00\x9c\x00\xb4\x00\xc0\x00\xdb\x00\xe0\x00\xf2\x01\t\x01\x1d\x01&\x01)\x018\x01F\x01T\x01_\x01j\x01x\x01\x91\x01\x97\x01\xaa\x01\xad\x01\xb8\x01\xc7\x01\xdf\x01\xe8\x01\xff\x02&\x02)\x026\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02r\x02t\x02v\x02x\x02z\x02|\x02~\x02\x80\x02\x82\x02\x84\x02\x86\x02\x88\x02\x8a\x02\x8c\x02\x8e\x02\x90\x02\x92\x02\x94\x02\x96\x02\x98\x02\x99\x02\x9a\x02\x9f\x02\xa0\x02\xad\x02\xb1\x02\xc2\x02\xe6\x02\xfb\x03\x13\x033\x03N\x03k\x03\x87\x03\x9f\x03\xa0\x03\xa1\x03\xa2\x03\xa3\x03\xa4\x03\xa5\x03\xa6\x03\xa7\x03\xa9\x03\xbd\x03\xe4\x03\xe5\x03\xee\x04\x03\x04\x16\x05\xad\x05\xb6\x05\xb7\x05\xcb\x05\xd4\x05\xec\x05\xf9\x06\x05\x06\n\x06\x0f\x06\x18\x06;\x06O\x06V\x06[\x06d\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00t\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06f')
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=5b00fb5dcc88811ef7f590eb9234fe762e7de7e2b4ad7c20315ac738a0f7e134e6ec7ebbd53fc53c2f8e038c6400ea0f11bce6e07f0a475646037563fb451542972a2d7d15742c75f17ef8f638df3218fc3bd35607977d58c44ed4580f9695126066ba68772258ead4471a75d6)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=0004a31ada1d6b8e4ba13e4cf0bd2468b896816acbba7ae4a3bf72d99c14664bb82c07fca8e044e56931b77c9ef9b5fc1f152facfbccc20a15ae7755a30aacfbb311f2a109d0d4708dc37794ca0f73cdf474ab2891812b939cdd0e40d00ced0fc1dea1300e6943aab590aef42fbc4f7a869f663c06d921fa4b1e212477f206c27b0ecc3de7e56b146b3e0db864ddd7f9582e6060e048099567f6be39334d0bd9ebba72ce6dfd47853257cad31c4ee6cf78125776ea46291ed629a7675ae85e69233a9f036022454ba65e5f0fd7049c5a5daab82f06dc87de2005994a62b24699369ac72b5b9360c83d67538ee1f703d368a0b950022b795a7ebae6e6dab2d...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.channels]: Not enough data to parse request on event channel
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=d703cc255a4395f66bf0e5da38aae689a7bd83a7a3bcaa336f4cc05eba7b13c9c3ed590a97eb6873cdb087d469548a20da887e27e7bbca2b76704f8240380000592036c2719fbeadcd43c837cff947e94844ebc9ee112d237802825181c50adb8bcf95fe24e28cccd3a10e6f33ae14616ff0dbc20df9f384e32bf976029df8c2cead03ed420c84ba748e892f1f2d51d024c8aa1c5d9db843443d71716a61cfa687476bdb8e552e334b201e589b25981fb0df5712e9eac33feeed9e384a1cb9888b08897b4aad95734ff1c592c779dd159c991cc6d090ebd63253b50684b732df21c87a67227d1c79e4f7f82cbd0149b409422d4a6190f861260d4e8c21e9d...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.channels]: Got message on event channel: HttpRequest(method='POST', path='/command', protocol='RTSP', version='1.0', headers={'CSeq': '3', 'Content-Length': '1902', 'Content-Type': 'application/x-apple-binary-plist'}, body=b'bplist00\xd2\x01\x02\x03\x04TtypeUvalueZupdateInfo\xdf\x10\x1c\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"DEEGHIJK\\]^E`abcdHfgnopqrsSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesExZtxtAirPlay]sourceVersion_\x10\x16hasUDPMirroringSupportUmodel_\x10\x10supportedFormatsRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1#$\\bufferStream\xaf\x10\x1f%&\'()*+,-./0123456789:;<=>?@ABC\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\x0b\x84\x04\t\\Main BedroomS1.1\xd8LMNOPQRSHEEEEEEE_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58183_\x10\x10AMp/StBLNTwQoS54O\x11\x01\x93\x05acl=0\x18btaddr=7E:ED:6D:F0:13:6B\x1adeviceid=BE:59:DC:75:6A:36\x03c=2\x14fex=AMp/StBLNTwQoS54\x1efeatures=0x4A7FCA00,0x3C354BD0\rflags=0xb8404(gid=62A0127C-70FA-4881-8427-4807102AA07E\x05igl=1\x06gcgl=1\x17model=AudioAccessory5,1\rprotovers=1.1\'pi=12f7589f-cbbc-465d-9947-fea755312956(psi=BE59DC75-6A36-41DF-8725-DE846CF55691Cpk=58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d\x10srcvers=960.13.1\x0bosvers=26.6\x04vv=1X960.13.1\t_\x10\x11AudioAccessory5,1\xd4hij#kllm_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00\r\x00\x12\x00\x18\x00#\x00^\x00b\x00\x82\x00\x85\x00\x9c\x00\xb4\x00\xc0\x00\xdb\x00\xe0\x00\xf2\x01\t\x01\x1d\x01&\x01)\x018\x01F\x01T\x01_\x01j\x01x\x01\x91\x01\x97\x01\xaa\x01\xad\x01\xb8\x01\xc7\x01\xdf\x01\xe8\x01\xff\x02&\x02)\x026\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02r\x02t\x02v\x02x\x02z\x02|\x02~\x02\x80\x02\x82\x02\x84\x02\x86\x02\x88\x02\x8a\x02\x8c\x02\x8e\x02\x90\x02\x92\x02\x94\x02\x96\x02\x98\x02\x99\x02\x9a\x02\x9f\x02\xa0\x02\xad\x02\xb1\x02\xc2\x02\xe6\x02\xfb\x03\x13\x033\x03N\x03k\x03\x87\x03\x9f\x03\xa0\x03\xa1\x03\xa2\x03\xa3\x03\xa4\x03\xa5\x03\xa6\x03\xa7\x03\xa9\x03\xbd\x03\xe4\x03\xe5\x03\xee\x04\x03\x04\x16\x05\xad\x05\xb6\x05\xb7\x05\xcb\x05\xd4\x05\xec\x05\xf9\x06\x05\x06\n\x06\x0f\x06\x18\x06;\x06O\x06V\x06[\x06d\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00t\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06f')
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=5b002687360392f2f7bc8b3cd87bb44875273cd67a18d6b02bc1da0d1834d8ee8945cefb1227340b98b41b2c2a0e49d753663c0e27e95d7ad3f9593fac16052b4ec86889497a7fe68956530bf0725e840b24f3805c4732d20f7d82ea3d2bf0613d96d4db33e737f5cb69533ca4)
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=72025e78ea78bd6a8da5a8bc9c53d32f8bed8880c2269c73753b0e57c9cd1e4139836c72efa77f5adeb91e8fe5826334c4181cee4a22e5f6eaa22a181a563450a3da1838c1dad82c897618f6a49485600c00e672abb06950c0dfb41ca49e355b169a26136b18b4711d04aeb285910cca11bcfc2811b56cde848dfc63bb1015918c63629e2eaf8610d9ac2a3c0984b0b8773e84ca116137f55c032319107be9ee875c90046807611828f354d8700d2ebbcdfd12bde1e7fbad1a3fde572349055c4e32d1604150ac90abbe3184949610041f8cf5f1bf32d726e585aea8374ca432803ec29a6184a06f5e7aac262eb28369e12dd74365c8875f798a006eb9ea2...)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: DEVICE_INFO_UPDATE_MESSAGE
+[deviceInfoMessage] {
+  uniqueIdentifier: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+  name: "Main Bedroom"
+  localizedModelName: "HomePod"
+  systemBuildVersion: "23L773"
+  applicationBundleIdentifier: "com.apple.mediaremoted"
+  protocolVersion: 1
+  lastSupportedMessageType: 139
+  supportsSystemPairing: true
+  allowsPairing: true
+  systemMediaApplication: "com.apple.Music"
+  supportsACL: true
+  supportsSharedQueue: true
+  sharedQueueVersion: 3
+  deviceUID: "BE59DC75-6A36-41DF-8725-DE846CF55691"
+  managedConfigDeviceID: "e0:2b:96:92:1f:a0"
+  deviceClass: Accessory
+  logicalDeviceCount: 1
+  isProxyGroupPlayer: false
+  groupUID: "62A0127C-70FA-4881-8427-4807102AA07E"
+  isGroupLeader: true
+  isAirplayActive: true
+  systemPodcastApplication: "com.apple.podcasts"
+  senderDefaultGroupUID: "62A0127C-70FA-4881-8427-4807102AA07E"
+  airplayReceivers: "tvairplayd"
+  clusterType: 0
+  isClusterAware: true
+  modelID: "AudioAccessory5,1"
+  supportsMultiplayer: true
+  routingContextID: "B8AF1942-CAB6-413F-8496-59B8FC246681"
+  airPlayGroupID: "62A0127C-70FA-4881-8427-4807102AA07E"
+  systemBooksApplication: "com.apple.TVBooks"
+  parentGroupContainsDiscoverableGroupLeader: 0
+  groupContainsDiscoverableGroupLeader: 1
+  lastKnownClusterType: 2
+  supportsOutputContextSync: true
+  computerName: "Main Bedroom"
+  configuredClusterSize: 0
+  57: 0
+  58: 0
+}
+uniqueIdentifier: "8CFD50CE-4E47-4555-BA83-08832AD0B18B"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 37 to <bound method MrpPower._update_power_state of <pyatv.protocols.mrp.MrpPower object at 0x10c7d1e80>>
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 37 to <bound method MrpAudio._update_output_devices of <pyatv.protocols.mrp.MrpAudio object at 0x10c7d13d0>>
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=20008fb16b349485782ca38407782310fd8bff1573435370eec13a14f7fe3e6334505284e0503c54eff6365d5d65aa51b78c)
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type UpdatedState.OutputDevices to <bound method FacadeAudio._output_devices_changed of <pyatv.core.facade.FacadeAudio object at 0x10c81cb20>>
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=ec009ab4e4ec6acaf3fd7a438e6315e3e68cf47b9d0b3600a91851cd402aa0654852c5db842fc05787794a9b43352e7a05d8d317ab22047c7e719c9a32e82fba8154c6feb95992d65b7cf0f4ae89c1b332d6d9a12aed9b91428fea8d75f97dcdcd989b00a7c490e39bd399f34f255f9cf21362a8ab157867e9885e8895f82cb7fd96f92792e59419b712d2fd9c07349d5374dad43711d4939f670fef5405eafc307d2682be9c18b5acf5b7c17c5232c6abbc54a7beb7113f3f3e3daf2040844d1c45963abd011d0c07a501b6eeb782504783901db608a6f28e46d1ca256e021133932e2d0f7c1474876a57d74314dc8a6fb2ed3998cb207345011ee6e365)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_NOW_PLAYING_PLAYER_MESSAGE
+[setNowPlayingPlayerMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 73
+      bundleIdentifier: "com.apple.tvairplayd"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+}
+uniqueIdentifier: "F93BA33F-BE42-407B-B708-C6EF89569DD6"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 47 to <bound method PlayerStateManager._handle_set_now_playing_player of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=200027569f2e357503f69dbef41c481a559b1158d844529e2842695afbc4bab1fd1c31952bfe89e11c1546896f6b861f4532)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.mrp.player_state]: Active player is now MediaRemote-DefaultPlayer (Default Player)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 137\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 2\r\nX-Apple-ProcessingTime: 309\r\nX-Apple-RequestReceivedTimestamp: 20221091\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa1\x03\xd4\x04\x05\x06\x07\x08\t\n\x0b_\x10\x18arrivalToRenderLatencyMsTtype[controlPortXdataPort\x10F\x10`\x11\xe3L\x11\xd5\xb5\x08\x0b\x13\x15\x1e9>JSUWZ\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00]'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '137', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '2', 'X-Apple-ProcessingTime': '309', 'X-Apple-RequestReceivedTimestamp': '20221091'}, body=b'bplist00\xd1\x01\x02Wstreams\xa1\x03\xd4\x04\x05\x06\x07\x08\t\n\x0b_\x10\x18arrivalToRenderLatencyMsTtype[controlPortXdataPort\x10F\x10`\x11\xe3L\x11\xd5\xb5\x08\x0b\x13\x15\x1e9>JSUWZ\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x0c\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00]'):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.protocols.airplayv2]: Setup stream response: {'streams': [{'arrivalToRenderLatencyMs': 70, 'type': 96, 'controlPort': 58188, 'dataPort': 54709}]}
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SET_PARAMETER rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Type: text/parameters\r\nContent-Length: 27\r\nCSeq: 3\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\nvolume: -2.5799999999999983'
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Received data (Data=a9004fd749a79272e24486fe934a7b9642ab0311b5be0ad60deec5937bb9a6dab6c269d923a00b7d3b3ee27deb112c25a78aa234c52c41c09627328b4f5679c88efcfefa761495e6200a1838ecb18d0eb90bff4de8f83793bc5dac4d47d2374eabddba8a092890deab0fac06e4e81104db42764ff7e9cd2254f49f00678324041f492289d2f11320de317cb3234b7b76e27836574296c0140d81cd8677128a5fab53ff3118e7de6b76cc6c853d7963ce7b5de4defadc34e1943075)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_NOW_PLAYING_CLIENT_MESSAGE
+[setNowPlayingClientMessage] {
+  client {
+    processIdentifier: 73
+    bundleIdentifier: "com.apple.tvairplayd"
+  }
+}
+uniqueIdentifier: "E558AF11-F752-44EE-BC22-4B4A34292220"
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type 46 to <bound method PlayerStateManager._handle_set_now_playing_client of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:29 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=20002d1db7a74ef69df5a060ee8d1044f8feb209d61de4acd5994afbff96fd7d2722961cf016537f132149d389d3e51f0d3f)
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.mrp.player_state]: Active client is now com.apple.tvairplayd
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nServer: AirTunes/960.13.1\r\nCSeq: 3\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20221414\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Server': 'AirTunes/960.13.1', 'CSeq': '3', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20221414'}, body=''):
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type UpdatedState.Volume to <bound method FacadeAudio._volume_changed of <pyatv.core.facade.FacadeAudio object at 0x10c81cb20>>
+2026-12-18 20:03:29 DEBUG [pyatv.core.protocol]: Dispatching message with type UpdatedState.Volume to <bound method RaopAudio._volume_changed of <pyatv.protocols.raop.RaopAudio object at 0x10c7f6910>>
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop]: Protocol RAOP changed volume to 91.400000
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Starting periodic sync task
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SET_PARAMETER rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Type: text/parameters\r\nContent-Length: 28\r\nCSeq: 4\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\nprogress: 66150/66150/595350'
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=4131586048, RtpTime=66150, Sec=4006593209, SyncPacket=90d4000700000000eecfc2b9f643000000010266)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nServer: AirTunes/960.13.1\r\nCSeq: 4\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20221434\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Server': 'AirTunes/960.13.1', 'CSeq': '4', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20221434'}, body=''):
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.stream_client]: Playing with metadata: MediaMetadata(title=None, artist=None, album=None, artwork=None, duration=12.0)
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'SET_PARAMETER rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nContent-Type: application/x-dmap-tagged\r\nContent-Length: 8\r\nCSeq: 5\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\nSession: 0\r\nRTP-Info: seq=7556;rtptime=66150\r\n\r\nmlit\x00\x00\x00\x00'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nServer: AirTunes/960.13.1\r\nCSeq: 5\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20221439\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Server': 'AirTunes/960.13.1', 'CSeq': '5', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20221439'}, body=''):
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'RECORD rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 6\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:29 DEBUG [pyatv.protocols.raop.protocols.airplayv2]: Starting feedback task
+2026-12-18 20:03:29 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 7\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=000497faf484c0f4a5b752df6995c519bf0dc5a0d7479d81e88cb1c9818822979ce6b9014dbfab2ac32e755dd2cd033ca142ef0ded4b7591b75185f62d249976980002c1e08ef447e25c6e1782531d268c9880f683ddf357d55a1290264d45310a153109199c78ec9bf65ee925aaf5171d75069576b84a170857e2a66a15c62dfe99e70314c2acdf6240acda6a9df62f4f546964abf6363487fa10cfd197adb21aecabc3ff1e360bf46ac7ccef43e3bd70bb6423577fc213e027d698b901f20891bcd29852657fcf482d7d928107113e9e820caf4e9812792c65c57484a9c6cd6f17cfd0d09bf179ffd694f6ea7594959c1efb795200712fe43b902d2fbd5...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.channels]: Not enough data to parse request on event channel
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nAudio-Latency: 1886\r\nServer: AirTunes/960.13.1\r\nCSeq: 6\r\nX-Apple-ProcessingTime: 13\r\nX-Apple-RequestReceivedTimestamp: 20221445\r\n\r\n'
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'Audio-Latency': '1886', 'Server': 'AirTunes/960.13.1', 'CSeq': '6', 'X-Apple-ProcessingTime': '13', 'X-Apple-RequestReceivedTimestamp': '20221445'}, body=''):
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'FLUSH rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 8\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\nRange: npt=0-\r\nSession: 0\r\nRTP-Info: seq=7556;rtptime=66150\r\n\r\n'
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 7\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20221459\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=d7037ff1780d5356b3c9d1bd71eaf390d7ac9a9257fc5a3b555cb850238692366e3fe1ad8b2a9ba0600eff66f9118d130059b83156aac7c5d6fe624c31468db5067aa6e751e7a49ff5ea4062fcc23bfca5127c0c15462b7fbee933e8ae6cd680b629277b8f3d0a3cfeeb8009ea55f37cde56962a4047859fc25381e92e6db5e8afec37234f025e19714083513d05ed7d7d96ec3babe25e7f66261d4b563d3f5f303fd64e9716ddeacb4f51c74e34d291e5a80da7390c25bc70ddf98a012ebbc6c36fa05e734d950e301141d0db4c69019b52abce48a86d324a54f4edfa196780bde817dd8f3dd69d84bb327563df1f39729d7af33530c04224b1ec9ffba89...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.channels]: Got message on event channel: HttpRequest(method='POST', path='/command', protocol='RTSP', version='1.0', headers={'CSeq': '1', 'Content-Length': '1902', 'Content-Type': 'application/x-apple-binary-plist'}, body=b'bplist00\xd2\x01\x02\x03\x04TtypeUvalueZupdateInfo\xdf\x10\x1c\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"DEEGHIJK\\]^E`abcdHfgnopqrsSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesExZtxtAirPlay]sourceVersion_\x10\x16hasUDPMirroringSupportUmodel_\x10\x10supportedFormatsRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1#$\\bufferStream\xaf\x10\x1f%&\'()*+,-./0123456789:;<=>?@ABC\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\x0b\x84\x04\t\\Main BedroomS1.1\xd8LMNOPQRSHEEEEEEE_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58186_\x10\x10AMp/StBLNTwQoS54O\x11\x01\x93\x05acl=0\x18btaddr=7E:ED:6D:F0:13:6B\x1adeviceid=BE:59:DC:75:6A:36\x03c=2\x14fex=AMp/StBLNTwQoS54\x1efeatures=0x4A7FCA00,0x3C354BD0\rflags=0xb8404(gid=62A0127C-70FA-4881-8427-4807102AA07E\x05igl=1\x06gcgl=1\x17model=AudioAccessory5,1\rprotovers=1.1\'pi=12f7589f-cbbc-465d-9947-fea755312956(psi=BE59DC75-6A36-41DF-8725-DE846CF55691Cpk=58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d\x10srcvers=960.13.1\x0bosvers=26.6\x04vv=1X960.13.1\t_\x10\x11AudioAccessory5,1\xd4hij#kllm_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00\r\x00\x12\x00\x18\x00#\x00^\x00b\x00\x82\x00\x85\x00\x9c\x00\xb4\x00\xc0\x00\xdb\x00\xe0\x00\xf2\x01\t\x01\x1d\x01&\x01)\x018\x01F\x01T\x01_\x01j\x01x\x01\x91\x01\x97\x01\xaa\x01\xad\x01\xb8\x01\xc7\x01\xdf\x01\xe8\x01\xff\x02&\x02)\x026\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02r\x02t\x02v\x02x\x02z\x02|\x02~\x02\x80\x02\x82\x02\x84\x02\x86\x02\x88\x02\x8a\x02\x8c\x02\x8e\x02\x90\x02\x92\x02\x94\x02\x96\x02\x98\x02\x99\x02\x9a\x02\x9f\x02\xa0\x02\xad\x02\xb1\x02\xc2\x02\xe6\x02\xfb\x03\x13\x033\x03N\x03k\x03\x87\x03\x9f\x03\xa0\x03\xa1\x03\xa2\x03\xa3\x03\xa4\x03\xa5\x03\xa6\x03\xa7\x03\xa9\x03\xbd\x03\xe4\x03\xe5\x03\xee\x04\x03\x04\x16\x05\xad\x05\xb6\x05\xb7\x05\xcb\x05\xd4\x05\xec\x05\xf9\x06\x05\x06\n\x06\x0f\x06\x18\x06;\x06O\x06V\x06[\x06d\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00t\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06f')
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=5b0047c672de9ade242dcd698f1fd36733bd16780f1a20fa3a1252d33e33e28b6daea321150160252b921e20309b20aaa07dea73fabc4098e2ece5ea414fddb377cd5b48536b71fa90852aea699f46c5022c44f7b87c25c2f200db652fe2891e6cb110acf5f1529b227a2d4e87)
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '7', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20221459'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:29 GMT\r\nContent-Length: 0\r\nRTP-Info: rtptime=0\r\nServer: AirTunes/960.13.1\r\nCSeq: 8\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20221474\r\n\r\n'
+2026-12-18 20:03:30 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:29 GMT', 'Content-Length': '0', 'RTP-Info': 'rtptime=0', 'Server': 'AirTunes/960.13.1', 'CSeq': '8', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20221474'}, body=''):
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=0004612e86ca75e78a1b1834c58fdb7f02b586bfadf1a9c2d173d3d7f964d7d6ad42f9970455d8c3cee1654140cfcf047b85672e650612716f8261354eccc7ad918d16d7a2f5d4aba8df6e01173fe62069e39f489d4a2b6b623faccbeca026418e0d0375484562d10dc9cd3e4cb0d6bf58a6ceb823815f098b38c7ad009bde0b1db5d9aa2c5999abb7726ea7b53ea0977575194a89b8aa7fa952c627dcb8d42f9a7dccf1b288b1d38d29a5746f6488a9c6e9d6745ebecbb24411fb404e1b8cc294e8e52580661551258f2f7e17fe3e5a637eaf5e807bd7a08a1d390bf0275ca2d4c428be616d60064cfe7ef5ceaeafdcdc0f81f6aeca207d851a3d0dfef67...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.channels]: Not enough data to parse request on event channel
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=d8032c7d0fff2a8320a9256f64dabfda414f5b985cc2cb8cccaf3aa8c844cf402c1d6fc38c717ed44c95f086beba2ad94ae5c6bbccca8fa985ab6db4db428887f973126b2365e6509d32901fd4f996f8b0fee2fa5cec3c576e21802d40b255d2609c8d1ba5ef2aae9af75878a5c9185bcea64611ed1dc02bbfe9d0924f4db96244de0e2fd69b4b77666929d9c91080736b9970d8cb025e1da9236533ed062051e480793ffefb9f078bf35ecf4fa666852696676c36ce959dc0b2299735d64d0c8c51e869830c955421d77dc84a46957b0aad2b84ddb95b1015078b3dd5b6ba1328a0976da7bcd3c2644cf3b1e793e1b305b621f8682c4aad973d8ce840510...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.channels]: Got message on event channel: HttpRequest(method='POST', path='/command', protocol='RTSP', version='1.0', headers={'CSeq': '4', 'Content-Length': '1903', 'Content-Type': 'application/x-apple-binary-plist'}, body=b'bplist00\xd2\x01\x02\x03\x04TtypeUvalueZupdateInfo\xdf\x10\x1c\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"DEEGHIJK\\]^E`abcdHfgnopqrsSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesExZtxtAirPlay]sourceVersion_\x10\x16hasUDPMirroringSupportUmodel_\x10\x10supportedFormatsRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1#$\\bufferStream\xaf\x10\x1f%&\'()*+,-./0123456789:;<=>?@ABC\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\x1b\x84\x04\t\\Main BedroomS1.1\xd8LMNOPQRSHEEEEEEE_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58183_\x10\x10AMp/StBLNTwQoS54O\x11\x01\x94\x05acl=0\x18btaddr=7E:ED:6D:F0:13:6B\x1adeviceid=BE:59:DC:75:6A:36\x03c=2\x14fex=AMp/StBLNTwQoS54\x1efeatures=0x4A7FCA00,0x3C354BD0\x0eflags=0x1b8404(gid=62A0127C-70FA-4881-8427-4807102AA07E\x05igl=1\x06gcgl=1\x17model=AudioAccessory5,1\rprotovers=1.1\'pi=12f7589f-cbbc-465d-9947-fea755312956(psi=BE59DC75-6A36-41DF-8725-DE846CF55691Cpk=58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d\x10srcvers=960.13.1\x0bosvers=26.6\x04vv=1X960.13.1\t_\x10\x11AudioAccessory5,1\xd4hij#kllm_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00\r\x00\x12\x00\x18\x00#\x00^\x00b\x00\x82\x00\x85\x00\x9c\x00\xb4\x00\xc0\x00\xdb\x00\xe0\x00\xf2\x01\t\x01\x1d\x01&\x01)\x018\x01F\x01T\x01_\x01j\x01x\x01\x91\x01\x97\x01\xaa\x01\xad\x01\xb8\x01\xc7\x01\xdf\x01\xe8\x01\xff\x02&\x02)\x026\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02r\x02t\x02v\x02x\x02z\x02|\x02~\x02\x80\x02\x82\x02\x84\x02\x86\x02\x88\x02\x8a\x02\x8c\x02\x8e\x02\x90\x02\x92\x02\x94\x02\x96\x02\x98\x02\x99\x02\x9a\x02\x9f\x02\xa0\x02\xad\x02\xb1\x02\xc2\x02\xe6\x02\xfb\x03\x13\x033\x03N\x03k\x03\x87\x03\x9f\x03\xa0\x03\xa1\x03\xa2\x03\xa3\x03\xa4\x03\xa5\x03\xa6\x03\xa7\x03\xa9\x03\xbd\x03\xe4\x03\xe5\x03\xee\x04\x03\x04\x16\x05\xae\x05\xb7\x05\xb8\x05\xcc\x05\xd5\x05\xed\x05\xfa\x06\x06\x06\x0b\x06\x10\x06\x19\x06<\x06P\x06W\x06\\\x06e\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00t\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06g')
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=5b0081e3f2ed3b5c713cad04c1e5b03fca3d7fb0569401e90f4162ce79a3a329adeb8ac01bf682b09deef28db127f6ee745160fcd4370c9ece50bc6b70d703a32c195e00a3a1de5eb20c70574ce43fd3809d6d34ca5a4cf0895ff611ccb106912c7e9d17a641d34d26333ab033)
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=00044040e104293a07fe1635421a10926702822ea24805f6736fb1608def7e0b72c6f720ba79c7f0a1e4d3ce9f5e07c3b3c004fe86e241d62d1553c3f5d21f4431b5468705a2190d05ceaf235e5a08f9caab29b5d48bc4cf33bdaee1702445890bf81b24bc2e601bde71ed6b30ee852baa5faa1a7c1d28f9db215bc41e2ddecb98f6bb254d308154eafe80c95bcc1464b463b48434ebb6deadd05b4325fee80a15f82eff0c40f015c33d07cbdeb0c5aafa963c6177754115a5fed246c1acd497b6b92b40da09c5298105161ac5ad8ff7db4a105b578c7959d4fb6a8c57b89d7ab97e58f8bf831c2da00285b7ad71c0bde2f5d428e1188e36ee47a47261fcc...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.channels]: Not enough data to parse request on event channel
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=d803c689465dd73f52c9c70e41b02f2f9161bff3a37a69081417a9f59dfa17da0269aba39172d51c600c93a4a47346c000ad378e3914dff910cadbf32d76e5008bb8cf5f8e2423749c06736f0df183a6fd79628eaea035db2aaf1efc9b991d81941f0b2c587e35d066a76d37c2c097e239fcd3d3656da9b208d3e4529c7403d97b587b588a9084c38cbe720ac6c0c7058732d72729f65b6112c2ce1f59930859a551d89ab04b2867ef46cf9419be851eb33eb4a2aa8d9cd9dcda062d05de86aac19312bd7b9bee7c112e025057bb63029a904dca6635c34be5704d10de20cd2c9338f8dd098b98a946adf7a1be675f4dce6c363f2aec20694f7b4e77cb19f...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.channels]: Got message on event channel: HttpRequest(method='POST', path='/command', protocol='RTSP', version='1.0', headers={'CSeq': '2', 'Content-Length': '1903', 'Content-Type': 'application/x-apple-binary-plist'}, body=b'bplist00\xd2\x01\x02\x03\x04TtypeUvalueZupdateInfo\xdf\x10\x1c\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"DEEGHIJK\\]^E`abcdHfgnopqrsSpsi_\x10\x1dsupportedAudioFormatsExtendedRvv_\x10\x14forwardFrameUserData_\x10\x15canRecordScreenStream[statusFlags_\x10\x18keepAliveSendStatsAsBodyTname_\x10\x0fprotocolVersion_\x10\x14playbackCapabilities_\x10\x11volumeControlTypeXdeviceIDRpi^screenDemoMode]initialVolume]senderAddressZfeaturesExZtxtAirPlay]sourceVersion_\x10\x16hasUDPMirroringSupportUmodel_\x10\x10supportedFormatsRpkZmacAddress^osBuildVersion_\x10\x15receiverHDRCapabilityXfeatures_\x10\x14deviceEnclosureColor_\x10$BE59DC75-6A36-41DF-8725-DE846CF55691\xd1#$\\bufferStream\xaf\x10\x1f%&\'()*+,-./0123456789:;<=>?@ABC\x101\x102\x103\x104\x105\x106\x107\x108\x109\x10:\x10<\x10=\x10>\x10\x13\x10\x17\x10\x15\x10\x16\x10?\x10A\x10B\x10F\x10G\x10H\x10I\x10!\x10"\x10#\x10J\x10K\x10\'\x10(\x10\x01\x08\x08\x12\x00\x1b\x84\x04\t\\Main BedroomS1.1\xd8LMNOPQRSHEEEEEEE_\x10!supportsAirPlayVideoWithSharePlay_\x10\x12supportsOfflineHLS_\x10\x15supportsInterstitials_\x10\x1dsupportsUIForAudioOnlyContent_\x10\x18supportsStopAtEndOfQueue_\x10\x1asupportsIntegratedTimeline_\x10\x19supportsV2ArtworkMetadata_\x10\x15supportsFPSSecureStop\t\x08\x08\x08\x08\x08\x08\x08\x10\x03_\x10\x11BE:59:DC:75:6A:36_\x10$12f7589f-cbbc-465d-9947-fea755312956\x08#\xc0\x04\xafG@\x00\x00\x00_\x10\x12192.168.1.67:58186_\x10\x10AMp/StBLNTwQoS54O\x11\x01\x94\x05acl=0\x18btaddr=7E:ED:6D:F0:13:6B\x1adeviceid=BE:59:DC:75:6A:36\x03c=2\x14fex=AMp/StBLNTwQoS54\x1efeatures=0x4A7FCA00,0x3C354BD0\x0eflags=0x1b8404(gid=62A0127C-70FA-4881-8427-4807102AA07E\x05igl=1\x06gcgl=1\x17model=AudioAccessory5,1\rprotovers=1.1\'pi=12f7589f-cbbc-465d-9947-fea755312956(psi=BE59DC75-6A36-41DF-8725-DE846CF55691Cpk=58adece56d6ac00b2e60383319656cbd7dfdc49ef79648fd6c4877c953c0769d\x10srcvers=960.13.1\x0bosvers=26.6\x04vv=1X960.13.1\t_\x10\x11AudioAccessory5,1\xd4hij#kllm_\x10\x15lowLatencyAudioStream\\screenStream[audioStream\x12\x02\x00\x00\x00\x12\x01D\x08\x00\x13\xf7\xfe\x01\x8e\x00\xe8\x00\x00O\x10 X\xad\xec\xe5mj\xc0\x0b.`83\x19el\xbd}\xfd\xc4\x9e\xf7\x96H\xfdlHw\xc9S\xc0v\x9d_\x10\x11E0:2B:96:92:1F:A0V23L773T4k60\x13<5K\xd0J\x7f\xca\x00Q2\x00\x08\x00\r\x00\x12\x00\x18\x00#\x00^\x00b\x00\x82\x00\x85\x00\x9c\x00\xb4\x00\xc0\x00\xdb\x00\xe0\x00\xf2\x01\t\x01\x1d\x01&\x01)\x018\x01F\x01T\x01_\x01j\x01x\x01\x91\x01\x97\x01\xaa\x01\xad\x01\xb8\x01\xc7\x01\xdf\x01\xe8\x01\xff\x02&\x02)\x026\x02X\x02Z\x02\\\x02^\x02`\x02b\x02d\x02f\x02h\x02j\x02l\x02n\x02p\x02r\x02t\x02v\x02x\x02z\x02|\x02~\x02\x80\x02\x82\x02\x84\x02\x86\x02\x88\x02\x8a\x02\x8c\x02\x8e\x02\x90\x02\x92\x02\x94\x02\x96\x02\x98\x02\x99\x02\x9a\x02\x9f\x02\xa0\x02\xad\x02\xb1\x02\xc2\x02\xe6\x02\xfb\x03\x13\x033\x03N\x03k\x03\x87\x03\x9f\x03\xa0\x03\xa1\x03\xa2\x03\xa3\x03\xa4\x03\xa5\x03\xa6\x03\xa7\x03\xa9\x03\xbd\x03\xe4\x03\xe5\x03\xee\x04\x03\x04\x16\x05\xae\x05\xb7\x05\xb8\x05\xcc\x05\xd5\x05\xed\x05\xfa\x06\x06\x06\x0b\x06\x10\x06\x19\x06<\x06P\x06W\x06\\\x06e\x00\x00\x00\x00\x00\x00\x02\x01\x00\x00\x00\x00\x00\x00\x00t\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06g')
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=5b00ffb80773eef413230d4d17ae6efb70149b375153f4491a637be2d2a2b0104bb780335185f20c70fe62dbe825d995c5a02f367eb09b3be4cbce34688edd5f048d6fbf30d935c9429f4876d29e7d9ea264edc78e435cae1b6e71878861f69f9014e3bf6a18cdd0503b416262)
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Received data (Data=d802f8492e89f175725b71f908bb2f09307545ccfb23fcd35b23300a4dbdd1322115a92dddc1bd566f3cb8fc1b4153ae574532ab8094a36d1b867324cb47ab273dd1b77481fb76bea7d95d058593e868408d0bd98d2010351734077f29c4110ecbbcc30fc64f084f48cedd63640c26fdec78034b9ae6a2da1be3467ede7678a49c1db8d7123d03f893b55b8da0dbb3d9368bf70744aae4907511710146720379f9e01a4d15ba21b08a17ec5892b5fe108531282eb892dccab9d72b61c07e3218961f3836330f20a289db017c288fed389a3fcce78d522948d3bc98b374881625aa2aad1014bbbe72d34662b25f02288345ad5616be6bab30382b77e22add4...)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: UPDATE_PLAYER_MESSAGE
+[updatePlayerMessage] {
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 73
+      bundleIdentifier: "com.apple.tvairplayd"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+}
+uniqueIdentifier: "13277241-ED2A-4842-A34D-BE8F55BF1E6B"
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.airplay.mrp_connection]: << Receive: Protobuf: type: SET_STATE_MESSAGE
+[setStateMessage] {
+  playbackQueue {
+    location: 0
+    contentItems {
+      identifier: "F564B230-A3CD-484B-BC0F-66245B0EA6DB"
+      metadata {
+        duration: 12.0
+        artworkAvailable: false
+        elapsedTime: 0.0
+        mediaType: Audio
+        mediaSubType: Music
+        nowPlayingInfoData: "bplist00\324\001\002\003\004\005\006\007\nX$versionY$archiverT$topX$objects\022\000\001\206\240_\020\017NSKeyedArchive...
+        elapsedTimeTimestamp: 819297209.938501
+        legacyUniqueIdentifier: 0
+      }
+    }
+    10 {
+    }
+    11 {
+    }
+  }
+  playbackState: Playing
+  playbackQueueCapabilities {
+  }
+  playerPath {
+    origin {
+      displayName: "HomePod"
+      identifier: 1280262988
+    }
+    client {
+      processIdentifier: 73
+      bundleIdentifier: "com.apple.tvairplayd"
+    }
+    player {
+      identifier: "MediaRemote-DefaultPlayer"
+      displayName: "Default Player"
+      audioSessionID: 0
+    }
+  }
+  playbackStateTimestamp: 819297210.214978
+}
+uniqueIdentifier: "F01A34F5-84FC-475C-91F1-C6C6D9A35279"
+2026-12-18 20:03:30 DEBUG [pyatv.core.protocol]: Dispatching message with type 4 to <bound method PlayerStateManager._handle_set_state of <pyatv.protocols.mrp.player_state.PlayerStateManager object at 0x10c81c310>>
+2026-12-18 20:03:30 DEBUG [pyatv.auth.hap_channel]: Sending data (Encrypted=2000a5463c6155d8011664bef4e5f1af7f9ce82363f49f6fff3864c3d314bb14818eff07a2189d7212af1c91c20b4ff6612a)
+2026-12-18 20:03:30 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3916169216, RtpTime=108038, Sec=4006593210, SyncPacket=80d400070000a3a0eecfc2bae96c00000001a606)
+2026-12-18 20:03:31 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 0.998887s (current frames: 44352, expected: 44051)
+2026-12-18 20:03:31 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 0 (AirPlay:192.168.1.68)
+2026-12-18 20:03:31 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 3\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:31 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:31 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 3\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20222781\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:31 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:31 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '3', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20222781'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:31 DEBUG [pyatv.core.protocol]: Got heartbeat 0 (AirPlay:192.168.1.68)
+2026-12-18 20:03:31 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3906469888, RtpTime=152038, Sec=4006593211, SyncPacket=80d4000700014f80eecfc2bbe8d80000000251e6)
+2026-12-18 20:03:32 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 9\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:32 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:31 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 9\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20223467\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:32 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:31 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '9', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20223467'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:32 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005794s (current frames: 88704, expected: 88406)
+2026-12-18 20:03:32 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3896705024, RtpTime=196038, Sec=4006593212, SyncPacket=80d400070001fb60eecfc2bce84300000002fdc6)
+2026-12-18 20:03:33 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005650s (current frames: 133056, expected: 132755)
+2026-12-18 20:03:33 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 1 (AirPlay:192.168.1.68)
+2026-12-18 20:03:33 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 4\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:33 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:33 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 4\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20224789\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:33 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:33 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '4', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20224789'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:33 DEBUG [pyatv.core.protocol]: Got heartbeat 1 (AirPlay:192.168.1.68)
+2026-12-18 20:03:33 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3921215488, RtpTime=240390, Sec=4006593213, SyncPacket=80d400070002a8a0eecfc2bde9b900000003ab06)
+2026-12-18 20:03:34 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 10\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:34 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:33 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 10\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20225474\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:34 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:33 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '10', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20225474'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:34 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005675s (current frames: 177408, expected: 177106)
+2026-12-18 20:03:34 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3911516160, RtpTime=284390, Sec=4006593214, SyncPacket=80d4000700035480eecfc2bee9250000000456e6)
+2026-12-18 20:03:35 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005679s (current frames: 221760, expected: 221456)
+2026-12-18 20:03:35 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 2 (AirPlay:192.168.1.68)
+2026-12-18 20:03:35 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 5\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:35 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:35 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 5\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20226797\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:35 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:35 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '5', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20226797'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:35 DEBUG [pyatv.core.protocol]: Got heartbeat 2 (AirPlay:192.168.1.68)
+2026-12-18 20:03:35 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3901751296, RtpTime=328390, Sec=4006593215, SyncPacket=80d4000700040060eecfc2bfe8900000000502c6)
+2026-12-18 20:03:36 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 11\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:36 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:35 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 11\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20227481\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:36 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:35 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '11', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20227481'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:36 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005794s (current frames: 266112, expected: 265812)
+2026-12-18 20:03:36 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3926327296, RtpTime=372742, Sec=4006593216, SyncPacket=80d400070004ada0eecfc2c0ea0700000005b006)
+2026-12-18 20:03:37 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005653s (current frames: 310464, expected: 310161)
+2026-12-18 20:03:37 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 3 (AirPlay:192.168.1.68)
+2026-12-18 20:03:37 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 6\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:37 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:37 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 6\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20228804\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:37 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:37 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '6', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20228804'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:37 DEBUG [pyatv.core.protocol]: Got heartbeat 3 (AirPlay:192.168.1.68)
+2026-12-18 20:03:37 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3916562432, RtpTime=416742, Sec=4006593217, SyncPacket=80d4000700055980eecfc2c1e972000000065be6)
+2026-12-18 20:03:38 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 12\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:38 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:37 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 12\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20229489\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:38 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:37 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '12', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20229489'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:38 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005617s (current frames: 354816, expected: 354509)
+2026-12-18 20:03:38 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3941138432, RtpTime=461094, Sec=4006593218, SyncPacket=80d40007000606c0eecfc2c2eae9000000070926)
+2026-12-18 20:03:39 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005694s (current frames: 399168, expected: 398860)
+2026-12-18 20:03:39 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 4 (AirPlay:192.168.1.68)
+2026-12-18 20:03:39 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 7\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:39 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:39 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 7\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20230811\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:39 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:39 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '7', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20230811'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:39 DEBUG [pyatv.core.protocol]: Got heartbeat 4 (AirPlay:192.168.1.68)
+2026-12-18 20:03:39 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3931373568, RtpTime=505094, Sec=4006593219, SyncPacket=80d400070006b2a0eecfc2c3ea5400000007b506)
+2026-12-18 20:03:40 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 13\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:40 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:40 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 13\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20231501\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:40 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:40 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '13', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20231501'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:40 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005843s (current frames: 443520, expected: 443217)
+2026-12-18 20:03:40 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3921608704, RtpTime=549094, Sec=4006593220, SyncPacket=80d4000700075e80eecfc2c4e9bf0000000860e6)
+2026-12-18 20:03:41 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005719s (current frames: 487872, expected: 487570)
+2026-12-18 20:03:41 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 5 (AirPlay:192.168.1.68)
+2026-12-18 20:03:41 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 8\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:41 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:41 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 8\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20232819\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:41 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:41 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '8', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20232819'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:41 DEBUG [pyatv.core.protocol]: Got heartbeat 5 (AirPlay:192.168.1.68)
+2026-12-18 20:03:41 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3946184704, RtpTime=593446, Sec=4006593221, SyncPacket=80d4000700080bc0eecfc2c5eb36000000090e26)
+2026-12-18 20:03:42 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 14\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\n\r\n'
+2026-12-18 20:03:42 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:42 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 14\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20233510\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:42 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:42 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '14', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20233510'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:42 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005610s (current frames: 532224, expected: 531917)
+2026-12-18 20:03:42 DEBUG [pyatv.protocols.raop.stream_client]: Sending sync packet (Frac=3936419840, RtpTime=637446, Sec=4006593222, SyncPacket=80d400070008b7a0eecfc2c6eaa100000009ba06)
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.raop.stream_client]: Sent 44352 frames in 1.005740s (current frames: 576576, expected: 576270)
+2026-12-18 20:03:43 DEBUG [pyatv.core.protocol]: Sending periodic heartbeat 6 (AirPlay:192.168.1.68)
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'POST /feedback RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 9\r\nDACP-ID: 8A08D7307D14163B\r\nActive-Remote: 3466429832\r\nClient-Instance: 8A08D7307D14163B\r\n\r\n'
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:43 GMT\r\nContent-Length: 55\r\nContent-Type: application/x-apple-binary-plist\r\nServer: AirTunes/960.13.1\r\nCSeq: 9\r\nX-Apple-ProcessingTime: 0\r\nX-Apple-RequestReceivedTimestamp: 20234830\r\n\r\nbplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:43 GMT', 'Content-Length': '55', 'Content-Type': 'application/x-apple-binary-plist', 'Server': 'AirTunes/960.13.1', 'CSeq': '9', 'X-Apple-ProcessingTime': '0', 'X-Apple-RequestReceivedTimestamp': '20234830'}, body=b'bplist00\xd1\x01\x02Wstreams\xa0\x08\x0b\x13\x00\x00\x00\x00\x00\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14'):
+2026-12-18 20:03:43 DEBUG [pyatv.core.protocol]: Got heartbeat 6 (AirPlay:192.168.1.68)
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.raop.stream_client]: Audio finished sending in 13.506278s
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Sending RTSP/1.0 message: b'TEARDOWN rtsp://192.168.1.67/704414233 RTSP/1.0\r\nUser-Agent: AirPlay/550.10\r\nCSeq: 15\r\nDACP-ID: E1324F39345FA99A\r\nActive-Remote: 565132766\r\nClient-Instance: E1324F39345FA99A\r\nSession: 0\r\n\r\n'
+2026-12-18 20:03:43 DEBUG [pyatv.auth.hap_channel]: Connection was lost to remote
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Received: b'RTSP/1.0 200 OK\r\nDate: Fri, 18 Dec 2026 14:33:43 GMT\r\nContent-Length: 0\r\nServer: AirTunes/960.13.1\r\nCSeq: 15\r\nX-Apple-ProcessingTime: 169\r\nX-Apple-RequestReceivedTimestamp: 20234987\r\n\r\n'
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Got RTSP response: HttpResponse(protocol='RTSP', version='1.0', code=200, message='OK', headers={'Date': 'Fri, 18 Dec 2026 14:33:43 GMT', 'Content-Length': '0', 'Server': 'AirTunes/960.13.1', 'CSeq': '15', 'X-Apple-ProcessingTime': '169', 'X-Apple-RequestReceivedTimestamp': '20234987'}, body=''):
+2026-12-18 20:03:43 DEBUG [pyatv.core.facade]: Release (<class 'pyatv.interface.Audio'>, <class 'pyatv.interface.Metadata'>, <class 'pyatv.interface.PushUpdater'>, <class 'pyatv.interface.RemoteControl'>) by Protocol.RAOP
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.airplay.mrp_connection]: Closing connection
+2026-12-18 20:03:43 DEBUG [pyatv.scripts.atvremote]: Waiting for 2 remaining tasks
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.raop.stream_client]: Audio connection lost (None)
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.raop.stream_client]: Control connection lost (None)
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Connection closed
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.airplay.mrp_connection]: Disconnected from device: None
+2026-12-18 20:03:43 DEBUG [pyatv.scripts.atvremote]: Connection was closed properly
+2026-12-18 20:03:43 DEBUG [pyatv.core.protocol]: Stopping heartbeat loop at 8 (AirPlay:192.168.1.68)
+2026-12-18 20:03:43 DEBUG [pyatv.support.http]: Connection closed
+2026-12-18 20:03:43 DEBUG [pyatv.auth.hap_channel]: Connection was lost to remote
+2026-12-18 20:03:43 DEBUG [pyatv.protocols.raop.stream_client]: Periodic sync task ended

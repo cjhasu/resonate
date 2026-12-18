@@ -1,0 +1,7 @@
+build/
+.gradle/
+platform/android/.gradle/
+platform/android/**/build/
+platform/android/local.properties
+*.o
+*.a
