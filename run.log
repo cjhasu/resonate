@@ -1,34 +1,168 @@
-source: sample.wav, 44100 Hz, 2 ch, 12.0s
-[I] stream     local ports timing=61409 control=54708 data=54103
-PTP: not started (NTP mode)
-
-PTP unavailable: 
-Continuing without it, but the receiver will probably stay
-silent: it schedules playback against the PTP clock.
-
+########## AAD 1 ##########
+encoding to AAC 48kHz... (afconvert) AAC frames: 564  bytes min 286 max 747 mean 504  (~189 kbps)  [dropped 1 priming frame(s)]
+564 frames (12.0s)
+[I] stream     PTP grandmaster on 319/320
 [I] rtsp       connected to 192.168.1.68:7000
 GET /info... ok
 pairing... [I] pairing    transient pair-setup complete
 [I] rtsp       transient pairing complete; channel encrypted
 ok
+SETUP session... ok eventPort=49516
+event channel... connected
+audio key: first 32 bytes of the 64-byte pairing secret
 
-SETUP session (NTP)... 
---- request body ---
-{
-  deviceID = "AA:BB:CC:DD:EE:FF"
-  sessionUUID = "802CA926-A658-4AC2-8160-7F953E84FDAB"
-  macAddress = "AA:BB:CC:DD:EE:FF"
-  name = "pyatv"
-  model = "iPhone14,3"
-  sourceVersion = "690.7.1"
-  osName = "iPhone OS"
-  osVersion = "16.5"
-  osBuildVersion = "20F66"
-  statsCollectionEnabled = false
-  timingProtocol = "NTP"
-  timingPort = 61409
-  isMultiSelectAirPlay = true
-  groupContainsGroupLeader = false
-  senderSupportsRelay = false
-}-------------------
-failed: recv: Resource temporarily unavailable (nothing received)
+SETUP stream (type 103), sweeping 1 formats:
+  bit 23  encrypted ACCEPTED  dataPort=53763
+using bit 23, encrypted
+AAD mode 1 (timestamp+rate)
+connecting audio TCP... [I] buffered   buffered audio connected to 192.168.1.68:53763
+ok
+RECORD ok
+volume -> 0 dB (full) (accepted)
+SETRATEANCHORTIME... ok
+
+streaming 564 frames over TCP (one dot = 50 frames)
+sending frame 0 (286 bytes)... [I] resonate   loop: top of iteration 0
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=286
+[I] buffered   send_frame: built wire=329
+[I] buffered   send_frame: wire=329 sent=0 spin=1
+accepted
+  [event @ after frame 0] POST /command RTSP/1.0 (CSeq 1, body 1902 B)
+    type=updateInfo statusFlags=0xb8404 name="Main Bedroom"
+progress: .[I] resonate   loop: top of iteration 1
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=368
+[I] buffered   send_frame: built wire=411
+[I] buffered   send_frame: wire=411 sent=0 spin=1
+
+stopped at frame 1/564: receiver closed the connection after 329 bytes / 1 frames
+event channel: 1 requests, 1 answered
+sent 1 frames, 329 bytes
+receiver sent back 0 bytes on the audio connection (nothing)
+########## AAD 0 ##########
+encoding to AAC 48kHz... (afconvert) AAC frames: 564  bytes min 286 max 747 mean 504  (~189 kbps)  [dropped 1 priming frame(s)]
+564 frames (12.0s)
+[I] stream     PTP grandmaster on 319/320
+[I] rtsp       connected to 192.168.1.68:7000
+GET /info... ok
+pairing... [I] pairing    transient pair-setup complete
+[I] rtsp       transient pairing complete; channel encrypted
+ok
+SETUP session... ok eventPort=49519
+event channel... connected
+audio key: first 32 bytes of the 64-byte pairing secret
+
+SETUP stream (type 103), sweeping 1 formats:
+  bit 23  encrypted ACCEPTED  dataPort=53764
+using bit 23, encrypted
+AAD mode 0 (none)
+connecting audio TCP... [I] buffered   buffered audio connected to 192.168.1.68:53764
+ok
+RECORD ok
+volume -> 0 dB (full) (accepted)
+SETRATEANCHORTIME... ok
+
+streaming 564 frames over TCP (one dot = 50 frames)
+sending frame 0 (286 bytes)... [I] resonate   loop: top of iteration 0
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=286
+[I] buffered   send_frame: built wire=329
+[I] buffered   send_frame: wire=329 sent=0 spin=1
+accepted
+  [event @ after frame 0] POST /command RTSP/1.0 (CSeq 1, body 1902 B)
+    type=updateInfo statusFlags=0xb8404 name="Main Bedroom"
+progress: .[I] resonate   loop: top of iteration 1
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=368
+[I] buffered   send_frame: built wire=411
+[I] buffered   send_frame: wire=411 sent=0 spin=1
+
+stopped at frame 1/564: receiver closed the connection after 329 bytes / 1 frames
+event channel: 1 requests, 1 answered
+sent 1 frames, 329 bytes
+receiver sent back 0 bytes on the audio connection (nothing)
+########## AAD 2 ##########
+encoding to AAC 48kHz... (afconvert) AAC frames: 564  bytes min 286 max 747 mean 504  (~189 kbps)  [dropped 1 priming frame(s)]
+564 frames (12.0s)
+[I] stream     PTP grandmaster on 319/320
+[I] rtsp       connected to 192.168.1.68:7000
+GET /info... ok
+pairing... [I] pairing    transient pair-setup complete
+[I] rtsp       transient pairing complete; channel encrypted
+ok
+SETUP session... ok eventPort=49520
+event channel... connected
+audio key: first 32 bytes of the 64-byte pairing secret
+
+SETUP stream (type 103), sweeping 1 formats:
+  bit 23  encrypted ACCEPTED  dataPort=53765
+using bit 23, encrypted
+AAD mode 2 (frame header)
+connecting audio TCP... [I] buffered   buffered audio connected to 192.168.1.68:53765
+ok
+RECORD ok
+volume -> 0 dB (full) (accepted)
+SETRATEANCHORTIME... ok
+
+streaming 564 frames over TCP (one dot = 50 frames)
+sending frame 0 (286 bytes)... [I] resonate   loop: top of iteration 0
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=286
+[I] buffered   send_frame: built wire=329
+[I] buffered   send_frame: wire=329 sent=0 spin=1
+accepted
+  [event @ after frame 0] POST /command RTSP/1.0 (CSeq 1, body 1902 B)
+    type=updateInfo statusFlags=0xb8404 name="Main Bedroom"
+progress: .[I] resonate   loop: top of iteration 1
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=368
+[I] buffered   send_frame: built wire=411
+[I] buffered   send_frame: wire=411 sent=0 spin=1
+
+stopped at frame 1/564: receiver closed the connection after 329 bytes / 1 frames
+event channel: 1 requests, 1 answered
+sent 1 frames, 329 bytes
+receiver sent back 0 bytes on the audio connection (nothing)
+########## AAD 3 ##########
+encoding to AAC 48kHz... (afconvert) AAC frames: 564  bytes min 286 max 747 mean 504  (~189 kbps)  [dropped 1 priming frame(s)]
+564 frames (12.0s)
+[I] stream     PTP grandmaster on 319/320
+[I] rtsp       connected to 192.168.1.68:7000
+GET /info... ok
+pairing... [I] pairing    transient pair-setup complete
+[I] rtsp       transient pairing complete; channel encrypted
+ok
+SETUP session... ok eventPort=49521
+event channel... connected
+audio key: first 32 bytes of the 64-byte pairing secret
+
+SETUP stream (type 103), sweeping 1 formats:
+  bit 23  encrypted ACCEPTED  dataPort=53766
+using bit 23, encrypted
+AAD mode 3 (head counter)
+connecting audio TCP... [I] buffered   buffered audio connected to 192.168.1.68:53766
+ok
+RECORD ok
+  [event @ after RECORD] POST /command RTSP/1.0 (CSeq 1, body 1902 B)
+    type=updateInfo statusFlags=0xb8404 name="Main Bedroom"
+volume -> 0 dB (full) (accepted)
+SETRATEANCHORTIME... ok
+
+streaming 564 frames over TCP (one dot = 50 frames)
+sending frame 0 (286 bytes)... [I] resonate   loop: top of iteration 0
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=286
+[I] buffered   send_frame: built wire=329
+[I] buffered   send_frame: wire=329 sent=0 spin=1
+accepted
+progress: .[I] resonate   loop: top of iteration 1
+[I] resonate   loop: slept, calling send_frame
+[I] buffered   send_frame: entered, payload=368
+[I] buffered   send_frame: built wire=411
+[I] buffered   send_frame: wire=411 sent=0 spin=1
+
+stopped at frame 1/564: receiver closed the connection after 329 bytes / 1 frames
+event channel: 1 requests, 1 answered
+sent 1 frames, 329 bytes
+receiver sent back 0 bytes on the audio connection (nothing)

@@ -1158,6 +1158,16 @@ int play_buffered(const std::string& host, uint16_t port,
     printf("%s\n", probe_info ? "ok" : client.last_error().c_str());
   }
 
+  {
+    const std::string dacp = hex(crypto::random_bytes(8), false);
+    std::string dacp_up;
+    for (char c : dacp) dacp_up.push_back(static_cast<char>(toupper(c)));
+    uint32_t active = 0;
+    const Bytes r = crypto::random_bytes(4);
+    for (int k = 0; k < 4; ++k) active = (active << 8) | r[k];
+    client.set_client_headers("AirPlay/550.10", dacp_up,
+                              std::to_string(active));
+  }
   printf("pairing... ");
   fflush(stdout);
   if (client.pair_setup("resonate-cli", crypto::PairSetup::kTransientPin) !=
