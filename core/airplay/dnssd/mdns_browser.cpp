@@ -5,6 +5,7 @@
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <ifaddrs.h>
 #include <net/if.h>
 #include <netinet/in.h>
 #include <string.h>
@@ -55,11 +56,19 @@ bool MdnsBrowser::open_socket() {
   sockaddr_in addr{};
   addr.sin_family = AF_INET;
   addr.sin_addr.s_addr = htonl(INADDR_ANY);
+  // Port choice is a trade-off with no clean answer when mDNSResponder is
+  // running. On 5353 we share the port via SO_REUSEPORT and the kernel hands
+  // each datagram to just one socket -- often the system responder. On an
+  // ephemeral port we get unicast (QU) replies reliably but miss the
+  // multicast answers that Apple devices send regardless of the QU bit.
+  // 5353 is the lesser evil: it catches multicast answers and announcements,
+  // and discovery is best-effort anyway -- a known receiver is addressed by
+  // IP. If this machine sees only its own services, that is this contention,
+  // not an absent speaker: compare against `dns-sd -B _airplay._tcp`.
   addr.sin_port = htons(kMdnsPort);
   if (::bind(fd_, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0) {
-    // Port 5353 is often already held by a system responder. Fall back to an
-    // ephemeral port: queries still work, we just miss unsolicited announces.
-    RS_DEBUG("port 5353 busy (%s), using an ephemeral port", strerror(errno));
+    RS_WARN("port 5353 busy (%s); on an ephemeral port we miss multicast "
+            "responses", strerror(errno));
     addr.sin_port = 0;
     if (::bind(fd_, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0) {
       set_error(std::string("bind: ") + strerror(errno));
@@ -69,11 +78,56 @@ bool MdnsBrowser::open_socket() {
     }
   }
 
-  ip_mreq mreq{};
-  mreq.imr_multiaddr.s_addr = inet_addr(kMdnsGroupV4);
-  mreq.imr_interface.s_addr = htonl(INADDR_ANY);
-  if (::setsockopt(fd_, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mreq, sizeof(mreq)) < 0) {
-    RS_DEBUG("IP_ADD_MEMBERSHIP: %s", strerror(errno));
+  // Join on EVERY usable interface, not INADDR_ANY. With INADDR_ANY the
+  // kernel picks one, and on a machine with virtual adapters (Parallels,
+  // VPNs) that is routinely not the one the speakers are on -- the browser
+  // then sees only services advertised locally, while `dns-sd -B` on the
+  // same machine lists every device. Joining each interface costs nothing
+  // and makes discovery independent of interface ordering.
+  int joined = 0;
+  ifaddrs* ifa_list = nullptr;
+  if (::getifaddrs(&ifa_list) == 0) {
+    for (ifaddrs* ifa = ifa_list; ifa != nullptr; ifa = ifa->ifa_next) {
+      if (ifa->ifa_addr == nullptr) continue;
+      if (ifa->ifa_addr->sa_family != AF_INET) continue;
+      if ((ifa->ifa_flags & IFF_UP) == 0) continue;
+      if ((ifa->ifa_flags & IFF_LOOPBACK) != 0) continue;
+      if ((ifa->ifa_flags & IFF_MULTICAST) == 0) continue;
+
+      const auto* sin = reinterpret_cast<const sockaddr_in*>(ifa->ifa_addr);
+      ip_mreq mreq{};
+      mreq.imr_multiaddr.s_addr = inet_addr(kMdnsGroupV4);
+      mreq.imr_interface = sin->sin_addr;
+      if (::setsockopt(fd_, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mreq,
+                       sizeof(mreq)) == 0) {
+        ++joined;
+        if (send_if_.s_addr == 0) send_if_ = sin->sin_addr;
+        RS_INFO("joined mDNS group on %s (%s)", ifa->ifa_name,
+                inet_ntoa(sin->sin_addr));
+      } else if (errno != EADDRINUSE) {
+        RS_DEBUG("IP_ADD_MEMBERSHIP on %s: %s", ifa->ifa_name,
+                 strerror(errno));
+      }
+    }
+    ::freeifaddrs(ifa_list);
+  }
+  if (joined == 0) {
+    // Nothing enumerated -- fall back to letting the kernel choose.
+    ip_mreq mreq{};
+    mreq.imr_multiaddr.s_addr = inet_addr(kMdnsGroupV4);
+    mreq.imr_interface.s_addr = htonl(INADDR_ANY);
+    if (::setsockopt(fd_, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mreq,
+                     sizeof(mreq)) < 0) {
+      RS_DEBUG("IP_ADD_MEMBERSHIP: %s", strerror(errno));
+    }
+  } else {
+    RS_INFO("mDNS: joined on %d interface(s)", joined);
+    if (send_if_.s_addr != 0) {
+      if (::setsockopt(fd_, IPPROTO_IP, IP_MULTICAST_IF, &send_if_,
+                       sizeof(send_if_)) < 0) {
+        RS_DEBUG("IP_MULTICAST_IF: %s", strerror(errno));
+      }
+    }
   }
 
   const unsigned char ttl = 255;  // required by RFC 6762
@@ -148,7 +202,13 @@ void MdnsBrowser::run() {
   while (running_.load()) {
     const auto now = std::chrono::steady_clock::now();
     if (now >= next_query || query_requested_.exchange(false)) {
-      send_queries(first);
+      // Always set the QU bit, not just on the first query. Sharing port
+      // 5353 with the system responder via SO_REUSEPORT means the kernel
+      // hands each inbound multicast packet to only one socket, and that is
+      // usually mDNSResponder -- so a multicast reply may never reach us.
+      // A unicast reply is addressed to this socket and always does.
+      (void)first;
+      send_queries(true);
       first = false;
       next_query = now + std::chrono::milliseconds(backoff_ms);
       if (backoff_ms < 60000) backoff_ms *= 2;

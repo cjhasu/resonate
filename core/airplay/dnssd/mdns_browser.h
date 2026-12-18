@@ -5,6 +5,8 @@
 // Wi-Fi chip filters the group out while the screen is off.
 #pragma once
 
+#include <netinet/in.h>
+
 #include <atomic>
 #include <chrono>
 #include <functional>
@@ -59,6 +61,8 @@ class MdnsBrowser {
   void set_error(const std::string& err);
 
   int fd_ = -1;
+  // The interface we joined the group on; queries go out from it too.
+  in_addr send_if_{};
   std::atomic<bool> running_{false};
   std::atomic<bool> query_requested_{false};
   std::thread thread_;

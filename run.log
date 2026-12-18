@@ -1,42 +1,10 @@
-##### NTP, no PTP at all #####
 source: sample.wav, 44100 Hz, 2 ch, 12.0s
-[I] stream     local ports timing=57549 control=56539 data=65343
-PTP: not started (NTP mode)
+[I] stream     local ports timing=59125 control=60334 data=59186
 
-PTP unavailable: 
+PTP unavailable: could not bind UDP port 319: Address already in use
 Continuing without it, but the receiver will probably stay
 silent: it schedules playback against the PTP clock.
 
-[I] rtsp       connected to 192.168.1.68:7000
-GET /info... ok
-pairing... [I] pairing    transient pair-setup complete
-[I] rtsp       transient pairing complete; channel encrypted
-ok
-
-SETUP session (NTP)... 
---- request body ---
-{
-  deviceID = "AA:BB:CC:DD:EE:FF"
-  sessionUUID = "5388926E-1429-4155-B855-FBFFE153BF54"
-  macAddress = "AA:BB:CC:DD:EE:FF"
-  name = "pyatv"
-  model = "iPhone14,3"
-  sourceVersion = "690.7.1"
-  osName = "iPhone OS"
-  osVersion = "16.5"
-  osBuildVersion = "20F66"
-  statsCollectionEnabled = false
-  timingProtocol = "NTP"
-  timingPort = 57549
-  isMultiSelectAirPlay = true
-  groupContainsGroupLeader = false
-  senderSupportsRelay = false
-}-------------------
-failed: recv: Resource temporarily unavailable (nothing received)
-##### PTP (control) #####
-source: sample.wav, 44100 Hz, 2 ch, 12.0s
-[I] stream     local ports timing=50517 control=60912 data=61119
-[I] stream     PTP grandmaster on 319/320
 [I] rtsp       connected to 192.168.1.68:7000
 GET /info... ok
 pairing... [I] pairing    transient pair-setup complete
@@ -47,7 +15,7 @@ SETUP session (PTP)...
 --- request body ---
 {
   deviceID = "AA:BB:CC:DD:EE:FF"
-  sessionUUID = "9D07B34A-A3EA-4B05-BACE-F63AC92C6AC0"
+  sessionUUID = "98406CE0-0066-47CF-BFBF-9B98A4BEF80E"
   macAddress = "AA:BB:CC:DD:EE:FF"
   name = "Resonate"
   model = "Resonate1,1"
@@ -81,8 +49,27 @@ SETUP session (PTP)...
   groupContainsGroupLeader = false
   senderSupportsRelay = false
 }-------------------
-ok  eventPort=49499 timingPort=0
+ok  eventPort=49506 timingPort=0
   receiver timing peers: 192.168.1.68 fe80::472:34a9:a341:3b12 fd3b:8a50:17ac:4261:2:fd65:e5eb:bbf8 fd3b:8a50:17ac:4261:45f:31b1:ca00:f488
 event channel... connected
 audio key: first 32 bytes of the 64-byte pairing secret
-SETUP stream (bit 11)... failed: recv: Resource temporarily unavailable (nothing received)
+SETUP stream (bit 11)... ok (dataPort=64197 controlPort=56613)
+payload: raw PCM 1408 B (352 x 2ch x 2B)
+volume -> -2.6 dB (accepted)
+progress -> accepted
+DMAP -> accepted
+RECORD... ok (Audio-Latency=1834)
+  [event @ after RECORD] POST /command RTSP/1.0 (CSeq 1, body 1902 B)
+    type=updateInfo statusFlags=0xb8404 name="Main Bedroom"
+feedback -> accepted
+FLUSH (seq=44769;rtptime=66150) -> accepted (reply RTP-Info=rtptime=0)
+
+streaming 529200 frames...
+[I] stream     sync[0] dest=192.168.1.68:56613 rtp=66150 delayed=0 ntp=0xeecff945567296f6 (ptp=0 has_offset=0)
+[I] stream     audio[0] dest=192.168.1.68:64197 len=1444 head=80e0aee100010266422703ea tail=0000000000000000
+event channel: 2 requests, 2 answered
+sent 1568 packets, 13 sync packets, 0 timing replies, 65 underruns
+receiver sent back: 0 packets (nothing)
+  Nothing at all came back. A receiver that is reading the
+  stream asks for retransmits; silence means it is discarding
+  our packets before RTP processing, or never seeing them.
