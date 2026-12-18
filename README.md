@@ -440,6 +440,44 @@ HomePod still answers our PTP session SETUP immediately and ignores the NTP
 one. Running both back to back in the same batch confirms the device is
 healthy and the refusal is specific. That difference is still unexplained.
 
+### The event channel gates the session
+
+The receiver answers a session SETUP and then **ignores every subsequent
+request on that connection until the event channel it named is connected**.
+This was visible for a long time without being understood: the audio
+connection worked because we happened to connect the event channel straight
+after SETUP, while a second connection that skipped that step had its
+RECORD and stream SETUP silently dropped -- no error, no close. Connecting
+the channel turned both into `200 OK` with no other change.
+
+The port can be named before it is listening, so connect with retries
+(pyatv uses five).
+
+This is worth knowing beyond this bug: a request going unanswered on this
+receiver usually means a missing precondition, not a malformed request.
+
+### A remote-control session can be established
+
+pyatv opens two connections: a remote-control session and then the audio
+session. Both are reproducible against this HomePod:
+
+```
+SETUP   isRemoteControlOnly=true, timingProtocol="None"   -> 200 OK (eventPort)
+        connect the event channel                          <- required
+RECORD                                                     -> 200 OK
+SETUP   streams[{controlType:2, type:130, channelID,
+                 clientTypeUUID, clientUUID, seed,
+                 wantsDedicatedSocket:true}]               -> 200 OK
+```
+
+`clientTypeUUID` is a fixed identifier (`1910A70F-DBC0-4242-AF95-115DB30604E1`);
+the other UUIDs and the seed are fresh per session. Note there is no
+`GET /info` on this connection and no timing port in the body.
+
+Having a complete remote-control session alongside does **not** make the
+receiver answer an NTP audio session SETUP, so the two-connection structure
+is not the gate either.
+
 ### The NTP refusal: what has been eliminated
 
 This HomePod answers `timingProtocol: PTP` immediately and returns
@@ -469,7 +507,17 @@ Ruled out, each by measurement:
 - **Request order.** `GET /info` before pairing, as pyatv does.
 - **Stray PTP.** NTP mode now binds nothing on 319/320 and emits no PTP at
   all; verified with `lsof` that the ports were free first.
-- **CSeq.** Aligned to 1, matching a sender whose pairing POSTs carry none.
+- **CSeq.** Aligned to 1 on the audio connection and 0 on the remote-control
+  one, matching a sender whose pairing POSTs carry none. On the
+  remote-control connection a SETUP at CSeq 0 followed by RECORD at 1 was
+  still ignored until the event channel was connected, which is what
+  actually mattered.
+- **The record layer.** pyatv's is identical to ours, confirmed by reading
+  its source: `[2-byte LE length][ciphertext+tag]`, AAD is the length bytes,
+  1024-byte blocks, nonce is four zero bytes prepended to an 8-byte
+  little-endian counter, separate in/out counters per record.
+- **A missing remote-control session.** Now established in full; the NTP
+  audio session is still ignored.
 - **The firewall.** Enabled, but `resonate_cli` is explicitly allowed
   incoming connections.
 - **Reachability.** Both devices answer ping; the capture shows the receiver

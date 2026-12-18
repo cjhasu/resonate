@@ -11,6 +11,7 @@
 #include <fcntl.h>
 
 #include <atomic>
+#include <memory>
 #include <iterator>
 #include <csignal>
 #include <type_traits>
@@ -580,6 +581,138 @@ void generate_tone(std::vector<int16_t>* pcm, uint32_t rate, int seconds) {
   }
 }
 
+
+// pyatv opens TWO connections to this receiver: a remote-control session
+// first, then the audio session. The remote-control one is a session SETUP
+// with isRemoteControlOnly and timingProtocol "None", a RECORD, and a
+// stream SETUP of type 130 / controlType 2. We have never created one, and
+// it is the last structural difference between our connection and one whose
+// NTP audio session the receiver answers. Returns the client, which must
+// stay alive for as long as the audio session does.
+std::unique_ptr<rtsp::RtspClient> establish_remote_control(
+    const std::string& host, const std::string& local) {
+  auto client = std::make_unique<rtsp::RtspClient>();
+  if (!client->connect(host, 7000)) {
+    printf("remote control: connect failed: %s\n", client->last_error().c_str());
+    return nullptr;
+  }
+
+  {
+    const std::string dacp = hex(crypto::random_bytes(8), false);
+    std::string dacp_up;
+    for (char c : dacp) dacp_up.push_back(static_cast<char>(toupper(c)));
+    uint32_t active = 0;
+    const Bytes r = crypto::random_bytes(4);
+    for (int k = 0; k < 4; ++k) active = (active << 8) | r[k];
+    client->set_client_headers("AirPlay/550.10", dacp_up,
+                               std::to_string(active));
+  }
+
+  rtsp::RtspClient::PairingOptions opts;
+  opts.hkp = 4;
+  opts.transient = true;
+  opts.user_agent = "AirPlay/320.20";
+  client->set_pairing_options(opts);
+  if (client->pair_setup("resonate-cli", crypto::PairSetup::kTransientPin) !=
+      rtsp::ConnectStatus::kOk) {
+    printf("remote control: pairing failed: %s\n", client->last_error().c_str());
+    return nullptr;
+  }
+
+  // pyatv's pairing POSTs carry no CSeq, so on this connection the session
+  // SETUP is CSeq 0, RECORD is 1 and the stream SETUP is 2. Ours counts the
+  // pairing exchanges, which put the SETUP at 3 -- the receiver answered it
+  // but then stopped answering RECORD.
+  client->reset_cseq(0);
+
+  uint32_t session_num = 0;
+  {
+    const Bytes r = crypto::random_bytes(4);
+    for (int i = 0; i < 4; ++i) session_num = (session_num << 8) | r[i];
+    session_num &= 0x7FFFFFFF;
+  }
+  const std::string uri =
+      "rtsp://" + local + "/" + std::to_string(session_num);
+
+  // Session SETUP: eleven fields, no timing port, timingProtocol "None".
+  auto root = plist::Value::dict();
+  root->set("deviceID", "FF:70:79:61:74:76");
+  root->set("isRemoteControlOnly", true);
+  root->set("macAddress", "02:70:79:61:74:76");
+  root->set("model", "iPhone14,3");
+  root->set("name", "pyatv");
+  root->set("osBuildVersion", "20F66");
+  root->set("osName", "iPhone OS");
+  root->set("osVersion", "16.5");
+  root->set("sessionUUID", random_uuid().c_str());
+  root->set("sourceVersion", "690.7.1");
+  root->set("timingProtocol", "None");
+
+  printf("remote control: SETUP session... ");
+  fflush(stdout);
+  auto reply = client->post_plist("SETUP", uri, root);
+  if (!reply) {
+    printf("failed: %s\n", client->last_error().c_str());
+    return nullptr;
+  }
+  const auto parsed = airplay::parse_session_setup(*reply);
+  printf("ok eventPort=%u\n", parsed ? parsed->event_port : 0);
+
+  // The receiver will not answer anything further on this connection until
+  // the event channel it just named is connected. On the audio connection we
+  // do this and every subsequent request is answered; here we did not, and
+  // RECORD went unanswered. pyatv connects it with retries because the
+  // receiver can name the port before it is listening.
+  int rc_event_fd = -1;
+  if (parsed && parsed->event_port) {
+    for (int attempt = 0; attempt < 5 && rc_event_fd < 0; ++attempt) {
+      rc_event_fd = connect_event_channel(host, parsed->event_port);
+      if (rc_event_fd < 0) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+      }
+    }
+  }
+  printf("remote control: event channel... %s\n",
+         rc_event_fd >= 0 ? "connected" : "could not connect");
+
+  printf("remote control: RECORD... ");
+  fflush(stdout);
+  {
+    rtsp::Request rec;
+    rec.method = "RECORD";
+    rec.uri = uri;
+    auto rr = client->exchange(rec);
+    printf("%s\n", rr && rr->ok() ? "ok" : "no answer");
+  }
+
+  // Stream SETUP: the remote-control channel itself.
+  auto stream = plist::Value::dict();
+  stream->set("channelID", random_uuid().c_str());
+  // pyatv sends a fixed client-type identifier here.
+  stream->set("clientTypeUUID", "1910A70F-DBC0-4242-AF95-115DB30604E1");
+  stream->set("clientUUID", random_uuid().c_str());
+  stream->set("controlType", static_cast<int64_t>(2));
+  uint64_t seed = 0;
+  {
+    const Bytes r = crypto::random_bytes(8);
+    for (int i = 0; i < 8; ++i) seed = (seed << 8) | r[i];
+    seed >>= 1;  // keep it positive as a signed integer
+  }
+  stream->set("seed", static_cast<int64_t>(seed));
+  stream->set("type", static_cast<int64_t>(130));
+  stream->set("wantsDedicatedSocket", true);
+  auto streams = plist::Value::array();
+  streams->push(stream);
+  auto sroot = plist::Value::dict();
+  sroot->set("streams", streams);
+
+  printf("remote control: SETUP stream (type 130)... ");
+  fflush(stdout);
+  auto sreply = client->post_plist("SETUP", uri, sroot);
+  printf("%s\n", sreply ? "ok" : client->last_error().c_str());
+  return client;
+}
+
 int play(const std::string& host, uint16_t port, const std::string& wav,
          int timing_mode,
          int format_bit) {
@@ -686,6 +819,11 @@ int play(const std::string& host, uint16_t port, const std::string& wav,
   const bool use_ntp = (timing_mode == 1);  // 2 = PTP session, NTP sync clock
   // Make the session SETUP the second RTSP request, as a working sender's is.
   if (use_ntp) client.reset_cseq(1);
+  std::unique_ptr<rtsp::RtspClient> rc;
+  if (use_ntp) {
+    rc = establish_remote_control(host, local);
+    printf("remote control session: %s\n", rc ? "up" : "unavailable");
+  }
   if (use_ntp) {
     // Our PTP never synchronises with this receiver -- it elects itself
     // master, we see no delay requests, and the resulting offset is ~195
