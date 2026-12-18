@@ -2,11 +2,85 @@
 
 #include "core/airplay/session.h"
 
-#include <cmath>
+#include <arpa/inet.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+#include <unistd.h>
 
+#include <cmath>
+#include <cstdio>
+#include <thread>
+
+#include "core/airplay/stream_setup.h"
 #include "core/util/log.h"
 
 namespace resonate::airplay {
+namespace {
+
+// Our address on the interface that reaches the receiver. A connected UDP
+// socket makes the kernel pick the route for us without sending anything.
+std::string local_address_for(const std::string& host) {
+  const int fd = ::socket(AF_INET, SOCK_DGRAM, 0);
+  if (fd < 0) return {};
+  sockaddr_in to{};
+  to.sin_family = AF_INET;
+  to.sin_port = htons(7000);
+  if (inet_pton(AF_INET, host.c_str(), &to.sin_addr) != 1) {
+    ::close(fd);
+    return {};
+  }
+  std::string out;
+  if (::connect(fd, reinterpret_cast<sockaddr*>(&to), sizeof(to)) == 0) {
+    sockaddr_in me{};
+    socklen_t len = sizeof(me);
+    if (::getsockname(fd, reinterpret_cast<sockaddr*>(&me), &len) == 0) {
+      char buf[INET_ADDRSTRLEN] = {};
+      if (inet_ntop(AF_INET, &me.sin_addr, buf, sizeof(buf))) out = buf;
+    }
+  }
+  ::close(fd);
+  return out;
+}
+
+int connect_tcp(const std::string& host, uint16_t port) {
+  if (port == 0) return -1;
+  const int fd = ::socket(AF_INET, SOCK_STREAM, 0);
+  if (fd < 0) return -1;
+  sockaddr_in addr{};
+  addr.sin_family = AF_INET;
+  addr.sin_port = htons(port);
+  if (inet_pton(AF_INET, host.c_str(), &addr.sin_addr) != 1) {
+    ::close(fd);
+    return -1;
+  }
+  if (::connect(fd, reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0) {
+    ::close(fd);
+    return -1;
+  }
+  return fd;
+}
+
+// A real RFC 4122 v4 UUID: version nibble 4, variant bits 10xx. A receiver
+// that validates this field drops the request without answering.
+std::string random_uuid() {
+  Bytes b = crypto::random_bytes(16);
+  b[6] = static_cast<uint8_t>((b[6] & 0x0F) | 0x40);
+  b[8] = static_cast<uint8_t>((b[8] & 0x3F) | 0x80);
+  const std::string h = hex(b, false);
+  std::string up;
+  for (char c : h) up.push_back(static_cast<char>(toupper(c)));
+  return up.substr(0, 8) + "-" + up.substr(8, 4) + "-" + up.substr(12, 4) +
+         "-" + up.substr(16, 4) + "-" + up.substr(20, 12);
+}
+
+uint32_t random_u32() {
+  const Bytes r = crypto::random_bytes(4);
+  uint32_t v = 0;
+  for (int i = 0; i < 4; ++i) v = (v << 8) | r[i];
+  return v;
+}
+
+}  // namespace
 
 const char* to_string(SessionState s) {
   switch (s) {
@@ -143,6 +217,38 @@ SessionState Session::connect(const Receiver& receiver) {
     return SessionState::kError;
   }
 
+  // Identify as a RAOP client on every request. Without these the receiver
+  // ignores some requests outright rather than answering with an error.
+  {
+    std::string dacp = hex(crypto::random_bytes(8), false);
+    for (auto& c : dacp) c = static_cast<char>(toupper(c));
+    rtsp_.set_client_headers("AirPlay/550.10", dacp,
+                             std::to_string(random_u32()));
+  }
+
+  // A working sender asks for /info on this connection before it pairs.
+  (void)rtsp_.get_info_plist();
+
+  // Transient pairing first: HomePods advertise "pairing not needed" and
+  // accept it with a fixed PIN, so there is nothing for the user to type.
+  // Receivers that demand a real pairing (Apple TV) fall through to the
+  // stored-credential path and then to a PIN.
+  {
+    rtsp::RtspClient::PairingOptions opts;
+    opts.hkp = 4;
+    opts.transient = true;
+    opts.user_agent = "AirPlay/320.20";
+    rtsp_.set_pairing_options(opts);
+    if (rtsp_.pair_setup(device_id_, crypto::PairSetup::kTransientPin) ==
+        rtsp::ConnectStatus::kOk) {
+      set_state(SessionState::kReady);
+      return SessionState::kReady;
+    }
+    RS_INFO("transient pairing refused (%s); trying stored credentials",
+            rtsp_.last_error().c_str());
+    rtsp_.set_pairing_options(rtsp::RtspClient::PairingOptions{});
+  }
+
   return authenticate();
 }
 
@@ -181,20 +287,200 @@ void Session::disconnect() {
   if (state() != SessionState::kIdle) set_state(SessionState::kIdle);
 }
 
+// The receiver enforces several preconditions and reports a failed one by
+// not answering at all -- no error, no close. The ordering below is what it
+// requires, and each step is load-bearing:
+//
+//   1. the timing responder must be ANSWERING before the session SETUP that
+//      advertises its port, or the SETUP is never answered;
+//   2. the event channel must be connected after the session SETUP, or every
+//      later request on that connection is dropped;
+//   3. the declared codec must match the bytes we send (ct=1 PCM, bit 11),
+//      or the stream is accepted and then discarded;
+//   4. the first RTP timestamp must equal the latency we advertise, so the
+//      first sync packet reads "buffered up to 0".
 bool Session::start_stream() {
   if (state() != SessionState::kReady) {
     set_state(SessionState::kError, "not ready to stream");
     return false;
   }
-  // SETUP/RECORD and the UDP data path are wired up by the platform layer
-  // once it has bound its own sockets; the session owns the encoder, the
-  // buffer and the sequence state so that path stays thin.
+
+  std::string host;
+  {
+    std::lock_guard<std::mutex> lock(mu_);
+    host = receiver_.address;
+  }
+  const std::string local = local_address_for(host);
+  if (local.empty()) {
+    set_state(SessionState::kError, "no route to the receiver");
+    return false;
+  }
+
+  streamer_ = std::make_unique<rtp::AudioStreamer>();
+  if (!streamer_->bind_local()) {
+    set_state(SessionState::kError, streamer_->last_error());
+    return false;
+  }
+  // (1) Live before we advertise the port below.
+  if (!streamer_->start_timing_responder()) {
+    set_state(SessionState::kError, streamer_->last_error());
+    return false;
+  }
+
+  session_uri_ = "rtsp://" + local + "/" + std::to_string(random_u32() >> 1);
+
+  SessionSetupRequest session;
+  session.identity.device_id = "AA:BB:CC:DD:EE:FF";
+  session.identity.mac_address = "AA:BB:CC:DD:EE:FF";
+  session.identity.session_uuid = random_uuid();
+  session.identity.name = "pyatv";
+  session.identity.model = "iPhone14,3";
+  session.identity.os_name = "iPhone OS";
+  session.identity.os_version = "16.5";
+  session.identity.os_build_version = "20F66";
+  session.identity.source_version = "690.7.1";
+  session.timing = TimingProtocol::kNtp;
+  session.timing_port = streamer_->local_timing_port();
+  session.include_peer_list = false;
+
+  auto reply = rtsp_.post_plist("SETUP", session_uri_,
+                                build_session_setup(session));
+  if (!reply) {
+    set_state(SessionState::kError,
+              "session SETUP unanswered: " + rtsp_.last_error());
+    return false;
+  }
+  const auto sess = parse_session_setup(*reply);
+  if (!sess) {
+    set_state(SessionState::kError, "session SETUP reply was unusable");
+    return false;
+  }
+
+  // (2) Without this the receiver drops everything that follows. The port
+  // can be named before it is listening, so retry.
+  for (int attempt = 0; attempt < 5 && event_fd_ < 0; ++attempt) {
+    event_fd_ = connect_tcp(host, sess->event_port);
+    if (event_fd_ < 0) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    }
+  }
+  if (event_fd_ < 0) {
+    set_state(SessionState::kError, "could not connect the event channel");
+    return false;
+  }
+
+  // The audio key is not ours to choose: it is the first 32 bytes of the
+  // pairing shared secret, raw. Transient pairing yields 64, so clamp.
+  const Bytes& secret = rtsp_.session_keys().shared_secret;
+  if (secret.size() < 32) {
+    set_state(SessionState::kError, "pairing secret too short for an audio key");
+    return false;
+  }
+  const Bytes shk(secret.begin(), secret.begin() + 32);
+
+  // (3) PCM/44100/16/2 is format bit 11 with ct=1. Announcing ALAC here and
+  // sending PCM is accepted at SETUP and then silently discarded.
+  StreamSetupRequest stream;
+  stream.type = StreamType::kRealtimeAudio;
+  stream.compression = CompressionType::kPcm;
+  stream.audio_format_bit = kAudioFormatPcm44100;
+  stream.sample_rate = 44100;
+  stream.samples_per_frame = 352;
+  stream.control_port = streamer_->local_control_port();
+  stream.shared_key = shk;
+  stream.stream_connection_id = random_u32();
+
+  auto sreply = rtsp_.post_plist("SETUP", session_uri_,
+                                 build_stream_setup(stream));
+  if (!sreply) {
+    set_state(SessionState::kError, "stream SETUP: " + rtsp_.last_error());
+    return false;
+  }
+  const auto sinfo = parse_stream_setup(*sreply);
+  if (!sinfo) {
+    set_state(SessionState::kError, "stream SETUP reply was unusable");
+    return false;
+  }
+
+  rtp::AudioStreamer::Config cfg;
+  cfg.receiver_address = host;
+  cfg.receiver_data_port = sinfo->data_port;
+  cfg.receiver_control_port = sinfo->control_port;
+  cfg.local_address = local;
+  cfg.sample_rate = 44100;
+  cfg.channels = 2;
+  cfg.frames_per_packet = 352;
+  cfg.raw_pcm = true;          // (3) matches ct=1
+  cfg.use_ptp = false;         // NTP: no privileged ports, works on Android
+  cfg.keys.cipher = rtp::StreamCipher::kChaCha20Poly1305;
+  cfg.keys.key = shk;
+  if (!streamer_->start(cfg)) {
+    set_state(SessionState::kError, streamer_->last_error());
+    return false;
+  }
+
+  // (4) start() anchors the first timestamp at the advertised latency.
+  const uint32_t start_rtp = streamer_->start_timestamp();
+  const uint16_t start_seq = streamer_->start_sequence();
+  const std::string rtp_info = "seq=" + std::to_string(start_seq) +
+                               ";rtptime=" + std::to_string(start_rtp);
+
+  set_volume_db(percent_to_db(80));
+
+  {
+    rtsp::Request prog;
+    prog.method = "SET_PARAMETER";
+    prog.uri = session_uri_;
+    prog.headers["Content-Type"] = "text/parameters";
+    const std::string body = "progress: " + std::to_string(start_rtp) + "/" +
+                             std::to_string(start_rtp) + "/" +
+                             std::to_string(start_rtp + 44100u * 60u);
+    prog.body.assign(body.begin(), body.end());
+    (void)rtsp_.exchange(prog);
+  }
+
+  if (!rtsp_.record(session_uri_, start_seq, start_rtp)) {
+    set_state(SessionState::kError, "RECORD: " + rtsp_.last_error());
+    return false;
+  }
+
+  {
+    rtsp::Request fb;
+    fb.method = "POST";
+    fb.uri = "/feedback";
+    (void)rtsp_.exchange(fb);
+  }
+
+  {
+    rtsp::Request fl;
+    fl.method = "FLUSH";
+    fl.uri = session_uri_;
+    fl.headers["Range"] = "npt=0-";
+    fl.headers["Session"] = "0";
+    fl.headers["RTP-Info"] = rtp_info;
+    (void)rtsp_.exchange(fl);
+  }
+
   ring_->clear();
   set_state(SessionState::kStreaming);
   return true;
 }
 
 void Session::stop_stream() {
+  if (streamer_) {
+    streamer_->stop();
+    streamer_.reset();
+  }
+  if (event_fd_ >= 0) {
+    ::close(event_fd_);
+    event_fd_ = -1;
+  }
+  if (!session_uri_.empty() && rtsp_.connected()) {
+    // Leaving the session open costs the receiver a slot; it holds only a
+    // few and starts refusing new ones once they are used up.
+    rtsp_.teardown(session_uri_);
+  }
+  session_uri_.clear();
   if (state() == SessionState::kStreaming) {
     ring_->clear();
     set_state(SessionState::kReady);
@@ -218,7 +504,11 @@ bool Session::set_volume_db(float db) {
   if (!rtsp_.connected()) return false;
   rtsp::Request req;
   req.method = "SET_PARAMETER";
-  req.uri = "rtsp://" + receiver_.address + "/stream";
+  // The real session URI. "rtsp://<addr>/stream" was invented and a
+  // receiver answers SET_PARAMETER only for a session it knows.
+  req.uri = session_uri_.empty()
+                ? ("rtsp://" + receiver_.address + "/stream")
+                : session_uri_;
   req.headers["Content-Type"] = "text/parameters";
   const std::string body = "volume: " + std::to_string(db) + "\r\n";
   req.body.assign(body.begin(), body.end());

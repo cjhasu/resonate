@@ -292,3 +292,41 @@ TEST("setup/session uuid carries the version and variant bits") {
     CHECK_EQ((v[8] >> 6) & 0x3, 2);      // variant 10xx
   }
 }
+
+// The configuration that actually plays to a HomePod mini, pinned so the
+// Android path cannot drift from the one the CLI proved.
+TEST("setup/the working realtime configuration") {
+  StreamSetupRequest stream;
+  stream.type = StreamType::kRealtimeAudio;
+  stream.compression = CompressionType::kPcm;
+  stream.audio_format_bit = kAudioFormatPcm44100;
+  stream.sample_rate = 44100;
+  stream.samples_per_frame = 352;
+  stream.control_port = 6002;
+  stream.shared_key = Bytes(32, 0x5a);
+  stream.stream_connection_id = 12345;
+
+  auto root = build_stream_setup(stream);
+  const auto& s = root->get("streams")->as_array()[0];
+
+  CHECK_EQ(s->get("type")->as_int(), int64_t{96});
+  CHECK_EQ(s->get("ct")->as_int(), int64_t{1});          // LPCM, not ALAC
+  CHECK_EQ(s->get("audioFormat")->as_int(), int64_t{0x800});
+  CHECK_EQ(s->get("sr")->as_int(), int64_t{44100});
+  CHECK_EQ(s->get("spf")->as_int(), int64_t{352});
+  CHECK_EQ(s->get("shk")->as_data().size(), 32u);
+  CHECK(s->get("streamConnectionID") != nullptr);
+  CHECK(s->get("audioFormatIndex") == nullptr);
+
+  // An NTP session advertises a timing port and carries no peer list.
+  SessionSetupRequest session;
+  session.timing = TimingProtocol::kNtp;
+  session.timing_port = 51000;
+  session.include_peer_list = false;
+  session.identity.session_uuid = "0EF57F53-FF70-45DD-87A4-5748A82A6E3A";
+
+  auto sroot = build_session_setup(session);
+  CHECK_EQ(sroot->get("timingProtocol")->as_string(), std::string("NTP"));
+  CHECK_EQ(sroot->get("timingPort")->as_int(), int64_t{51000});
+  CHECK(sroot->get("timingPeerList") == nullptr);
+}

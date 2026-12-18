@@ -15,6 +15,7 @@
 #include "core/airplay/crypto/pairing.h"
 #include "core/airplay/dnssd/mdns_browser.h"
 #include "core/airplay/receiver.h"
+#include "core/airplay/rtp/audio_streamer.h"
 #include "core/airplay/rtp/ptp_clock.h"
 #include "core/airplay/rtp/rtp_sender.h"
 #include "core/airplay/rtsp/rtsp_client.h"
@@ -73,6 +74,8 @@ class Session {
   void disconnect();
 
   // Audio. Push interleaved signed 16-bit frames; the sender paces them.
+  // start_stream() performs the whole negotiation the receiver requires --
+  // see the comment on its definition for the ordering that matters.
   bool start_stream();
   void stop_stream();
   size_t push_audio(const int16_t* samples, size_t frames);
@@ -106,6 +109,12 @@ class Session {
   std::unique_ptr<audio::RingBuffer> ring_;
   std::unique_ptr<rtp::RtpSender> sender_;
   rtp::PtpClock clock_;
+
+  // The audio path. Owned here so the platform layer stays a thin shim: it
+  // pushes PCM and nothing else.
+  std::unique_ptr<rtp::AudioStreamer> streamer_;
+  std::string session_uri_;
+  int event_fd_ = -1;
 };
 
 }  // namespace resonate::airplay

@@ -50,6 +50,7 @@ enum class CompressionType : int64_t {
 //   21 0x00200000 ALAC/48000/24/2
 //   22 0x00400000 AAC-LC/44100/2
 //   23 0x00800000 AAC-LC/48000/2
+inline constexpr int kAudioFormatPcm44100 = 11;   // PCM/44100/16/2
 inline constexpr int kAudioFormatAlac44100 = 18;
 inline constexpr int kAudioFormatAacLc44100 = 22;
 inline constexpr int kAudioFormatAacLc48000 = 23;
