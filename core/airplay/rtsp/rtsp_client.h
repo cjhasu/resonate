@@ -141,6 +141,12 @@ class RtspClient {
   // the DACP-ID / Active-Remote / Client-Instance trio. A HomePod answers
   // pyatv's NTP session SETUP and ignores ours, and these are among the few
   // remaining differences -- AirPlay gates behaviour on client identity.
+  // A working sender sends no CSeq on its pairing POSTs, so its session
+  // SETUP arrives as CSeq 1. Ours counts every exchange and arrives at 4 or
+  // 5. The receiver answers our PTP setup at any CSeq, so this is a long
+  // shot -- but it is the last difference left in the request.
+  void reset_cseq(uint32_t next) { cseq_ = next; }
+
   void set_client_headers(const std::string& user_agent,
                           const std::string& dacp_id,
                           const std::string& active_remote);

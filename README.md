@@ -440,6 +440,56 @@ HomePod still answers our PTP session SETUP immediately and ignores the NTP
 one. Running both back to back in the same batch confirms the device is
 healthy and the refusal is specific. That difference is still unexplained.
 
+### The NTP refusal: what has been eliminated
+
+This HomePod answers `timingProtocol: PTP` immediately and returns
+*nothing at all* for `timingProtocol: NTP` -- not a 400, not a close, no
+reply within a 5 s timeout, with the connection left open. pyatv negotiates
+NTP against the same speaker and plays. Both were run back to back in one
+batch to prove the device was healthy at the time.
+
+Ruled out, each by measurement:
+
+- **The body.** Decoded from pyatv's own bytes with `plistlib`: fifteen
+  fields, identical names, types and values to ours (`deviceID` and
+  `macAddress` as `AA:BB:CC:DD:EE:FF`, three booleans, `timingPort` an int,
+  `timingProtocol` the string `NTP`). Printing our request confirmed the
+  match field for field.
+- **Too few fields.** A four-field minimal body (owntone's shape) is also
+  ignored.
+- **Client identity.** `User-Agent: AirPlay/550.10` plus the
+  `DACP-ID` / `Active-Remote` / `Client-Instance` trio took the request from
+  ignored to parsed (a numeric `sessionUUID` then drew a prompt 400), so the
+  receiver does read it -- but a correct body still gets silence.
+- **sessionUUID.** Both a non-UUID (32 random hex digits) and a proper
+  RFC 4122 v4 UUID; the URI path carries a numeric id separately, as pyatv's
+  does.
+- **Dictionary key order.** Now sorted, as Apple writes them; plistlib
+  still round-trips our output.
+- **Request order.** `GET /info` before pairing, as pyatv does.
+- **Stray PTP.** NTP mode now binds nothing on 319/320 and emits no PTP at
+  all; verified with `lsof` that the ports were free first.
+- **CSeq.** Aligned to 1, matching a sender whose pairing POSTs carry none.
+- **The firewall.** Enabled, but `resonate_cli` is explicitly allowed
+  incoming connections.
+- **Reachability.** Both devices answer ping; the capture shows the receiver
+  reaching us on 319/320 and no ICMP rejections beyond two at startup before
+  our sockets bound.
+
+What has NOT been compared: the **sealed bytes**. Our RTSP record layer and
+pyatv's are both ChaCha20-Poly1305 with a 2-byte LE length prefix, but
+neither the capture (encrypted) nor `--debug` (pre-encryption) shows the
+record framing. That is the only layer left where a difference can hide --
+chunk boundaries, counter handling, AAD. The next step is to instrument
+pyatv's transport to dump what it writes to the socket, and diff that
+against ours for the same logical request.
+
+Until then, PTP is the usable path: its control plane is fully accepted
+(RECORD with `Audio-Latency`, DMAP, feedback, FLUSH, event channel
+answered), and our audio and sync packets are byte-identical to pyatv's.
+The receiver accepts all of it and plays nothing, which is consistent with
+a sender whose clock domain it will not schedule against.
+
 ### Still missing from the control sequence
 
 pyatv's order after the stream SETUP, from its own log:

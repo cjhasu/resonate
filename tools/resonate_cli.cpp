@@ -684,6 +684,8 @@ int play(const std::string& host, uint16_t port, const std::string& wav,
   session.identity.session_uuid = random_uuid();
   session.identity.mac_address = device_mac;
   const bool use_ntp = (timing_mode == 1);  // 2 = PTP session, NTP sync clock
+  // Make the session SETUP the second RTSP request, as a working sender's is.
+  if (use_ntp) client.reset_cseq(1);
   if (use_ntp) {
     // Our PTP never synchronises with this receiver -- it elects itself
     // master, we see no delay requests, and the resulting offset is ~195
