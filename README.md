@@ -290,7 +290,35 @@ Making it play means implementing the buffered path:
    sync packets the realtime path uses.
 5. 48 kHz rather than 44.1 kHz.
 
-## Open: no audio yet
+## It plays
+
+Audio plays to a HomePod mini over the realtime path (stream type 96),
+PCM/44100/16/2, transient pairing, NTP timing.
+
+```
+resonate_cli play 192.168.1.68 sample.wav 11 1
+```
+
+The last missing piece was ordering, not content: **the NTP timing responder
+must be answering before the session SETUP that advertises its port.** The
+receiver probes the clock source it has been given and, finding nothing,
+withholds its reply entirely -- no error, no close. Our timing port was bound
+from the start (so it appeared in the SETUP) but the responder thread only
+began inside `start()`, which runs after the stream SETUP. pyatv brings its
+`TimingServer` up before calling setup; that single difference accounted for
+six hours of a silently refused request.
+
+`sent 1567 packets, 13 sync packets, 7 timing replies` -- a non-zero timing
+reply count is the signal that the receiver has accepted the clock and the
+stream. Nothing arriving on the control port is normal: a receiver only
+writes there to ask for a retransmit.
+
+PTP remains implemented and its control plane is fully accepted, but the
+receiver schedules nothing against it from this sender; NTP is the working
+path. The buffered path (type 103) still closes after one frame and its AAD
+construction is still unknown.
+
+## Open: the buffered path
 
 Every control-plane step succeeds against a real HomePod mini
 (AudioAccessory5,1, 192.168.1.68): discovery, `/info`, transient pairing,

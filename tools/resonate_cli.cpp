@@ -1152,9 +1152,11 @@ int play(const std::string& host, uint16_t port, const std::string& wav,
          static_cast<unsigned long long>(streamer.control_packets_received()),
          streamer.control_activity().c_str());
   if (streamer.control_packets_received() == 0) {
-    printf("  Nothing at all came back. A receiver that is reading the\n"
-           "  stream asks for retransmits; silence means it is discarding\n"
-           "  our packets before RTP processing, or never seeing them.\n");
+    printf("  Nothing came back on the control port, which is normal when\n"
+           "  no packet is lost: a receiver only writes there to ask for a\n"
+           "  retransmit. The figure that matters is \"timing replies\"\n"
+           "  above -- non-zero means the receiver is querying our clock,\n"
+           "  so it has accepted the stream.\n");
   }
 
   if (ptp && !streamer.ptp_has_offset()) {
