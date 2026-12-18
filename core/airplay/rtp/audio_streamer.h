@@ -113,6 +113,15 @@ class AudioStreamer {
   // underrun that sounds like a stutter.
   bool start(const Config& config);
 
+  // Starts ONLY the NTP timing responder, before the session SETUP. A
+  // receiver asked to use NTP timing probes the timing port named in that
+  // SETUP, and this receiver withholds its reply when a precondition is not
+  // met -- exactly as it does until the event channel is connected. Our
+  // timing port was bound from the start but nothing answered on it until
+  // start(), which runs after the stream SETUP. A working sender has its
+  // timing server live before it asks for the session.
+  bool start_timing_responder();
+
   // Releases the pacing thread. Call after RECORD succeeds.
   void begin_playback();
   void stop();
@@ -170,6 +179,9 @@ class AudioStreamer {
   std::atomic<bool> playing_{false};
   std::thread pacing_thread_;
   std::thread timing_thread_;
+  // The timing responder can run before the stream does, so it needs its own
+  // flag: setting running_ early made start() return as a no-op.
+  std::atomic<bool> timing_running_{false};
 
   std::unique_ptr<audio::RingBuffer> ring_;
   std::unique_ptr<audio::AlacEncoder> encoder_;

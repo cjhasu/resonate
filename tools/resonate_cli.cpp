@@ -819,6 +819,13 @@ int play(const std::string& host, uint16_t port, const std::string& wav,
   const bool use_ntp = (timing_mode == 1);  // 2 = PTP session, NTP sync clock
   // Make the session SETUP the second RTSP request, as a working sender's is.
   if (use_ntp) client.reset_cseq(1);
+  if (use_ntp) {
+    // Answer timing probes before we advertise the port in the SETUP.
+    if (!streamer.start_timing_responder()) {
+      printf("could not start the timing responder: %s\n",
+             streamer.last_error().c_str());
+    }
+  }
   std::unique_ptr<rtsp::RtspClient> rc;
   if (use_ntp) {
     rc = establish_remote_control(host, local);

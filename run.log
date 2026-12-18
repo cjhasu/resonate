@@ -1,5 +1,5 @@
 source: sample.wav, 44100 Hz, 2 ch, 12.0s
-[I] stream     local ports timing=54638 control=55850 data=58988
+[I] stream     local ports timing=52008 control=61277 data=49945
 PTP: not started (NTP mode)
 
 PTP unavailable: 
@@ -11,10 +11,11 @@ GET /info... ok
 pairing... [I] pairing    transient pair-setup complete
 [I] rtsp       transient pairing complete; channel encrypted
 ok
+[I] stream     NTP timing responder live on port 52008
 [I] rtsp       connected to 192.168.1.68:7000
 [I] pairing    transient pair-setup complete
 [I] rtsp       transient pairing complete; channel encrypted
-remote control: SETUP session... ok eventPort=49530
+remote control: SETUP session... ok eventPort=49550
 remote control: event channel... connected
 remote control: RECORD... ok
 remote control: SETUP stream (type 130)... ok
@@ -24,7 +25,7 @@ SETUP session (NTP)...
 --- request body ---
 {
   deviceID = "AA:BB:CC:DD:EE:FF"
-  sessionUUID = "83CB92D2-1973-4FC7-8D5E-085E8E108B4A"
+  sessionUUID = "1C9B6D92-F98B-4270-A880-C3FA5B002B99"
   macAddress = "AA:BB:CC:DD:EE:FF"
   name = "pyatv"
   model = "iPhone14,3"
@@ -34,9 +35,32 @@ SETUP session (NTP)...
   osBuildVersion = "20F66"
   statsCollectionEnabled = false
   timingProtocol = "NTP"
-  timingPort = 54638
+  timingPort = 52008
   isMultiSelectAirPlay = true
   groupContainsGroupLeader = false
   senderSupportsRelay = false
 }-------------------
-failed: recv: Resource temporarily unavailable (nothing received)
+ok  eventPort=49552 timingPort=0
+  receiver returned no timing peer addresses
+event channel... connected
+audio key: first 32 bytes of the 64-byte pairing secret
+SETUP stream (bit 11)... ok (dataPort=63753 controlPort=49790)
+payload: raw PCM 1408 B (352 x 2ch x 2B)
+volume -> -2.6 dB (accepted)
+progress -> accepted
+DMAP -> accepted
+RECORD... ok (Audio-Latency=1886)
+feedback -> accepted
+  [event @ after feedback] POST /command RTSP/1.0 (CSeq 1, body 1902 B)
+    type=updateInfo statusFlags=0xb8404 name="Main Bedroom"
+FLUSH (seq=6254;rtptime=66150) -> accepted (reply RTP-Info=rtptime=0)
+
+streaming 529200 frames...
+[I] stream     sync[0] dest=192.168.1.68:49790 rtp=66150 delayed=0 ntp=0xeecffe35cf573eab (ptp=0 has_offset=0)
+[I] stream     audio[0] dest=192.168.1.68:63753 len=1444 head=80e0186e00010266dc93f8a1 tail=0000000000000000
+event channel: 2 requests, 2 answered
+sent 1567 packets, 13 sync packets, 7 timing replies, 64 underruns
+receiver sent back: 0 packets (nothing)
+  Nothing at all came back. A receiver that is reading the
+  stream asks for retransmits; silence means it is discarding
+  our packets before RTP processing, or never seeing them.

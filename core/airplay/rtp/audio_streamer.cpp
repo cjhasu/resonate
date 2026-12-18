@@ -351,6 +351,21 @@ void AudioStreamer::ptp_loop() {
   }
 }
 
+bool AudioStreamer::start_timing_responder() {
+  if (timing_fd_ < 0) {
+    last_error_ = "timing port is not bound";
+    return false;
+  }
+  if (timing_thread_.joinable()) return true;  // already serving
+  // NOT running_: start() begins with `if (running_) return true`, so setting
+  // it here made start() a no-op -- no sender, no audio thread, and a FLUSH
+  // advertising seq=0 rtptime=0.
+  timing_running_.store(true);
+  timing_thread_ = std::thread([this] { timing_loop(); });
+  RS_INFO("NTP timing responder live on port %u", timing_port_);
+  return true;
+}
+
 bool AudioStreamer::start(const Config& config) {
   if (running_.load()) return true;
   config_ = config;
@@ -395,7 +410,10 @@ bool AudioStreamer::start(const Config& config) {
   if (config_.use_ptp && ptp_event_fd_ >= 0) {
     ptp_thread_ = std::thread([this] { ptp_loop(); });
   }
-  timing_thread_ = std::thread([this] { timing_loop(); });
+  // The responder may already own this thread.
+  if (!timing_thread_.joinable()) {
+    timing_thread_ = std::thread([this] { timing_loop(); });
+  }
   control_thread_ = std::thread([this] { control_loop(); });
   pacing_thread_ = std::thread([this] { pacing_loop(); });
   return true;
@@ -404,6 +422,7 @@ bool AudioStreamer::start(const Config& config) {
 void AudioStreamer::stop() {
   if (!running_.exchange(false)) return;
   if (pacing_thread_.joinable()) pacing_thread_.join();
+  timing_running_.store(false);
   if (timing_thread_.joinable()) timing_thread_.join();
   if (control_thread_.joinable()) control_thread_.join();
   if (ptp_thread_.joinable()) ptp_thread_.join();
@@ -626,7 +645,7 @@ void AudioStreamer::timing_loop() {
   // The receiver asks us for the time; we answer with our clock. Without
   // this it has nothing to schedule playback against and stays silent.
   uint8_t buf[256];
-  while (running_.load()) {
+  while (running_.load() || timing_running_.load()) {
     sockaddr_in from{};
     socklen_t from_len = sizeof(from);
     const ssize_t n = ::recvfrom(timing_fd_, buf, sizeof(buf), 0,
