@@ -38,11 +38,9 @@ class CaptureFeeder(
 
     @SuppressLint("MissingPermission")  // RECORD_AUDIO is requested by the UI
     fun start(): Boolean {
+        // PlaybackService opens the stream before calling this: only it can
+        // tell a live session from one the receiver closed while idle.
         if (running) return true
-        if (!bridge.startStream()) {
-            Log.w(TAG, "sender refused to start; not capturing")
-            return false
-        }
 
         val config = AudioPlaybackCaptureConfiguration.Builder(projection)
             .addMatchingUsage(AudioAttributes.USAGE_MEDIA)

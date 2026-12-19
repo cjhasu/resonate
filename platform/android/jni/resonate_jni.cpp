@@ -72,7 +72,10 @@ AapHandle* aap_from(jlong h) { return reinterpret_cast<AapHandle*>(h); }
 
 struct AirplayHandle {
   std::unique_ptr<resonate::airplay::Session> session;
+  // listener is what the callbacks read; pending_listener owns the global
+  // ref. Teardown clears the first and releases the second afterwards.
   jobject listener = nullptr;
+  jobject pending_listener = nullptr;
   jmethodID on_state = nullptr;
   jmethodID on_receiver = nullptr;
 };
@@ -207,6 +210,7 @@ Java_dev_resonate_core_AirPlayBridge_nativeCreate(JNIEnv* env, jobject,
 
   if (listener) {
     h->listener = env->NewGlobalRef(listener);
+    h->pending_listener = h->listener;  // released last, in nativeDestroy
     jclass cls = env->GetObjectClass(listener);
     h->on_state = env->GetMethodID(cls, "onState", "(ILjava/lang/String;)V");
     h->on_receiver = env->GetMethodID(
@@ -254,7 +258,25 @@ Java_dev_resonate_core_AirPlayBridge_nativeDestroy(JNIEnv* env, jobject,
                                                    jlong handle) {
   auto* h = airplay_from(handle);
   if (!h) return;
-  if (h->listener) env->DeleteGlobalRef(h->listener);
+
+  // Order matters, and getting it wrong aborts the process.
+  //
+  // ~Session() calls disconnect(), which calls set_state(), which calls the
+  // state callback -- which calls back into Java through this listener. If
+  // the global ref is deleted first, that call lands on a dead reference and
+  // CheckJNI aborts with SIGABRT and no Java stack trace. Detach the
+  // callbacks, destroy the session while they are still safe to run, and only
+  // then release the reference.
+  h->session->set_state_callback(nullptr);
+  h->session->set_discovery_callback(nullptr);
+  h->listener = nullptr;
+  h->on_state = nullptr;
+  h->on_receiver = nullptr;
+  h->session.reset();
+
+  jobject listener = nullptr;
+  std::swap(listener, h->pending_listener);
+  if (listener) env->DeleteGlobalRef(listener);
   delete h;
 }
 

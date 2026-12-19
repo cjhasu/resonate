@@ -11,7 +11,9 @@ import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.net.wifi.WifiManager
 import android.os.Binder
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.PowerManager
 import android.util.Log
 import dev.resonate.core.AirPlayBridge
@@ -42,6 +44,16 @@ class PlaybackService : Service(), AirPlayListener {
     private var capture: CaptureFeeder? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var wifiLock: WifiManager.WifiLock? = null
+
+    /** What should be playing, so a dropped session can restore it. */
+    private enum class Resume { NONE, TONE, CAPTURE }
+
+    private var resume = Resume.NONE
+    private var target: Pair<String, Int>? = null
+    private var projection: MediaProjection? = null
+    private var attempts = 0
+    private var reconnecting = false
+    private val handler = Handler(Looper.getMainLooper())
 
     var onStateChanged: ((SessionState, String) -> Unit)? = null
     var onReceiver: ((String, String, Int, String) -> Unit)? = null
@@ -74,6 +86,8 @@ class PlaybackService : Service(), AirPlayListener {
     override fun onBind(intent: Intent?): IBinder = binder
 
     override fun onDestroy() {
+        resume = Resume.NONE
+        handler.removeCallbacksAndMessages(null)
         releaseLocks()
         feeder?.stop()
         feeder = null
@@ -87,7 +101,11 @@ class PlaybackService : Service(), AirPlayListener {
     }
 
     fun startDiscovery() = bridge?.startDiscovery() ?: false
-    fun connect(address: String, port: Int) = bridge?.connect(address, port)
+    fun connect(address: String, port: Int): SessionState? {
+        target = address to port
+        attempts = 0
+        return bridge?.connect(address, port)
+    }
     fun pairWithPin(pin: String) = bridge?.pairWithPin(pin)
     fun setVolume(percent: Int) = bridge?.setVolumePercent(percent)
 
@@ -101,11 +119,6 @@ class PlaybackService : Service(), AirPlayListener {
     fun pushAudio(samples: ShortArray, frames: Int): Int =
         bridge?.pushAudio(samples, frames) ?: 0
 
-    /**
-     * Plays a test tone to the connected receiver. This is the end-to-end
-     * check: it exercises the whole negotiation and the audio path with no
-     * decoder or file access in the way.
-     */
     /**
      * Held only while audio is actually flowing.
      *
@@ -154,12 +167,41 @@ class PlaybackService : Service(), AirPlayListener {
     fun startTone(): Boolean {
         val b = bridge ?: return false
         holdLocks()
+        resume = Resume.TONE
+        if (!ensureLive()) {
+            scheduleReconnect()
+            return false
+        }
         if (feeder == null) feeder = AudioFeeder(b)
         feeder?.startTone()
         return true
     }
 
+    /**
+     * Make sure the RTSP session is still alive before trying to stream on it.
+     *
+     * A receiver closes an idle session after a while, and nothing tells us:
+     * the socket stays open at our end and the failure only appears on the
+     * next write. That is harmless when the user connects and immediately
+     * plays, and routine now that the app connects by itself at launch and
+     * may sit untouched for minutes.
+     *
+     * A real sender avoids this with periodic POST /feedback. Until the core
+     * grows that, reconnecting on demand costs a few hundred milliseconds and
+     * is invisible.
+     */
+    private fun ensureLive(): Boolean {
+        val b = bridge ?: return false
+        if (b.startStream()) return true
+        val (address, port) = target ?: return false
+        Log.i(TAG, "session was stale; redialling $address")
+        if (b.connect(address, port) != SessionState.READY) return false
+        return b.startStream()
+    }
+
     fun stopTone() {
+        // An explicit stop ends the intent to play: do not reconnect.
+        if (resume == Resume.TONE) resume = Resume.NONE
         feeder?.stop()
         feeder = null
         if (capture == null) releaseLocks()
@@ -184,8 +226,16 @@ class PlaybackService : Service(), AirPlayListener {
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION,
         )
         val mgr = getSystemService(MediaProjectionManager::class.java)
+        // Kept in a field: consent is granted once, and a reconnect must not
+        // ask for it again. Only an explicit stop tears it down.
         val projection = mgr.getMediaProjection(resultCode, data) ?: run {
             demoteToPlayback()
+            return false
+        }
+        this.projection = projection
+        if (!ensureLive()) {
+            demoteToPlayback()
+            scheduleReconnect()
             return false
         }
         // Android stops a projection when the user revokes it; without a
@@ -202,13 +252,17 @@ class PlaybackService : Service(), AirPlayListener {
             demoteToPlayback()
             return false
         }
+        resume = Resume.CAPTURE
         return true
     }
 
     fun stopCapture() {
         val had = capture != null
+        if (resume == Resume.CAPTURE) resume = Resume.NONE
         capture?.stop()
         capture = null
+        runCatching { projection?.stop() }
+        projection = null
         if (had) demoteToPlayback()
         if (feeder == null) releaseLocks()
     }
@@ -222,9 +276,69 @@ class PlaybackService : Service(), AirPlayListener {
             .onFailure { Log.e(TAG, "startForeground(type=$type) failed", it) }
     }
 
+    /**
+     * Re-establish a session that dropped on its own.
+     *
+     * Only when something was playing: a connection the user ended, or one
+     * that never succeeded, is left alone. Backoff doubles from a second to
+     * thirty so a speaker that is simply off does not get hammered, and the
+     * whole thing gives up after a while rather than retrying all night.
+     */
+    private fun scheduleReconnect() {
+        if (reconnecting || resume == Resume.NONE) return
+        val (address, port) = target ?: return
+        if (attempts >= MAX_ATTEMPTS) {
+            Log.w(TAG, "giving up after $attempts reconnect attempts")
+            resume = Resume.NONE
+            releaseLocks()
+            return
+        }
+
+        reconnecting = true
+        val delayMs = (1L shl attempts).coerceAtMost(30L) * 1000L
+        attempts++
+        Log.i(TAG, "reconnecting to $address in ${delayMs / 1000}s (try $attempts)")
+
+        handler.postDelayed({
+            Thread {
+                val b = bridge
+                val ok = b != null && b.connect(address, port) == SessionState.READY
+                handler.post {
+                    reconnecting = false
+                    if (!ok) {
+                        scheduleReconnect()
+                        return@post
+                    }
+                    attempts = 0
+                    when (resume) {
+                        Resume.TONE -> {
+                            feeder?.stop()
+                            feeder = null
+                            startTone()  // reopens the stream via ensureLive
+                        }
+                        Resume.CAPTURE -> {
+                            // Reuse the projection: consent is still ours.
+                            val p = projection
+                            val bridgeRef = bridge
+                            capture?.stop()
+                            capture = null
+                            if (p != null && bridgeRef != null && ensureLive()) {
+                                capture = CaptureFeeder(p, bridgeRef).also {
+                                    if (!it.start()) capture = null
+                                }
+                            }
+                        }
+                        Resume.NONE -> Unit
+                    }
+                }
+            }.start()
+        }, delayMs)
+    }
+
     override fun onState(state: Int, detail: String) {
         val s = SessionState.fromOrdinal(state)
         Log.i(TAG, "state=$s $detail")
+        if (s == SessionState.ERROR) scheduleReconnect()
         updateNotification(
             when (s) {
                 SessionState.STREAMING -> "Playing"
@@ -281,5 +395,7 @@ class PlaybackService : Service(), AirPlayListener {
         private const val TAG = "PlaybackService"
         private const val CHANNEL_ID = "resonate.playback"
         private const val NOTIFICATION_ID = 1
+        // 1+2+4+8+16+30+30... roughly two minutes before giving up.
+        private const val MAX_ATTEMPTS = 7
     }
 }

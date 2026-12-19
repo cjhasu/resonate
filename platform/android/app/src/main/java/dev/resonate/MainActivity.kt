@@ -108,7 +108,12 @@ class MainActivity : ComponentActivity(), AapListener {
             // Dial the usual speaker straight away rather than waiting for
             // discovery: we already know its address, and on a network where
             // multicast does not reach us that wait would never end.
-            remembered?.let { device ->
+            // Once per process. Even with configChanges set, the Activity can
+            // still be recreated (the system may kill it, or a change we did
+            // not declare arrives), and redialling a speaker we are already
+            // connected to would drop the stream and start over.
+            remembered?.takeIf { !autoConnected }?.let { device ->
+                autoConnected = true
                 offered = true          // no "connect?" sheet over the top
                 connectedTo = device.name
                 connectedKind = device.kind
@@ -507,6 +512,9 @@ class MainActivity : ComponentActivity(), AapListener {
     }
 
     companion object {
+        /** Survives Activity recreation; reset only when the process dies. */
+        private var autoConnected = false
+
         const val EXTRA_AUTO_CAPTURE = "dev.resonate.AUTO_CAPTURE"
         const val EXTRA_ADDRESS = "dev.resonate.ADDRESS"
         const val EXTRA_PORT = "dev.resonate.PORT"

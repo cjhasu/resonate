@@ -23,8 +23,10 @@ class AudioFeeder(private val bridge: AirPlayBridge) {
 
     /** 44.1 kHz stereo, matching what the session negotiates. */
     fun startTone(hz: Double = 440.0) {
+        // The stream is opened by PlaybackService before this is called: it
+        // is the only place that knows whether the session is still alive and
+        // can redial a stale one.
         if (running) return
-        if (!bridge.startStream()) return
         running = true
         worker = thread(name = "resonate-feeder", isDaemon = true) {
             val frames = 1024

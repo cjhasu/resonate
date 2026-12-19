@@ -11,10 +11,8 @@
 > Task :app:parseDebugLocalResources UP-TO-DATE
 > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
 > Task :app:extractDeepLinksDebug UP-TO-DATE
-> Task :app:processDebugMainManifest UP-TO-DATE
-> Task :app:processDebugManifest UP-TO-DATE
-> Task :app:processDebugManifestForPackage UP-TO-DATE
-> Task :app:processDebugResources UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
 > Task :app:javaPreCompileDebug UP-TO-DATE
 > Task :app:mergeDebugShaders UP-TO-DATE
 > Task :app:compileDebugShaders NO-SOURCE
@@ -27,13 +25,25 @@
 > Task :app:mergeLibDexDebug UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:configureCMakeRelease[arm64-v8a]
+
 > Task :app:buildCMakeRelease[arm64-v8a]
+C/C++: ninja: Entering directory `/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a'
+C/C++: /Users/sumit/resonate/platform/android/jni/resonate_jni.cpp:16:9: warning: 'RS_LOG_TAG' macro redefined [-Wmacro-redefined]
+C/C++:    16 | #define RS_LOG_TAG "jni"
+C/C++:       |         ^
+C/C++: /Users/sumit/resonate/platform/android/../../core/util/log.h:25:9: note: previous definition is here
+C/C++:    25 | #define RS_LOG_TAG "resonate"
+C/C++:       |         ^
+C/C++: 1 warning generated.
+
 > Task :app:mergeDebugJniLibFolders UP-TO-DATE
-> Task :app:mergeDebugNativeLibs UP-TO-DATE
-> Task :app:stripDebugDebugSymbols UP-TO-DATE
 > Task :app:validateSigningDebug UP-TO-DATE
 > Task :app:writeDebugAppMetadata UP-TO-DATE
 > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:processDebugResources
 > Task :app:compileDebugKotlin
 > Task :app:compileDebugJavaWithJavac NO-SOURCE
 > Task :app:dexBuilderDebug
@@ -45,5 +55,5 @@
 > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
 > Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 1s
-38 actionable tasks: 7 executed, 31 up-to-date
+BUILD SUCCESSFUL in 2s
+38 actionable tasks: 13 executed, 25 up-to-date
