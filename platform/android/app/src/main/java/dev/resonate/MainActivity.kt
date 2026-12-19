@@ -57,13 +57,30 @@ class MainActivity : ComponentActivity(), AapListener {
     private var volume by mutableStateOf(80f)
     private var pendingOffer by mutableStateOf<Found?>(null)
     private var offered = false
+    private var pendingAutoCapture = false
+    // What we are currently dialling, kept so a successful connection can be
+    // remembered. The state callback knows nothing about which device it is.
+    private var lastAttempt by mutableStateOf<Found?>(null)
+    private var remembered by mutableStateOf<Found?>(null)
     private var connectedKind by mutableStateOf<DeviceKind?>(null)
     private var audioProfile by mutableStateOf(AudioProfile.FLAT)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             val svc = (binder as PlaybackService.LocalBinder).service
-            svc.onStateChanged = { s, d -> state = s; detail = d }
+            svc.onStateChanged = { s, d ->
+                state = s
+                detail = d
+                // Save only once a connection has actually succeeded: an
+                // address that fails is worse than none, because it would be
+                // retried on every launch.
+                if (s == SessionState.READY) {
+                    lastAttempt?.let { device ->
+                        LastReceiver.save(this@MainActivity, device)
+                        remembered = device
+                    }
+                }
+            }
             svc.onReceiver = { n, a, p, m ->
                 // A device answers on both _airplay._tcp and _raop._tcp, so the
                 // address is the join key; the later record usually knows more.
@@ -83,6 +100,21 @@ class MainActivity : ComponentActivity(), AapListener {
             }
             service = svc
             svc.startDiscovery()
+            if (pendingAutoCapture) {
+                pendingAutoCapture = false
+                startPhoneAudio()
+                return
+            }
+            // Dial the usual speaker straight away rather than waiting for
+            // discovery: we already know its address, and on a network where
+            // multicast does not reach us that wait would never end.
+            remembered?.let { device ->
+                offered = true          // no "connect?" sheet over the top
+                connectedTo = device.name
+                connectedKind = device.kind
+                lastAttempt = device
+                svc.connect(device.address, device.port)
+            }
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
@@ -96,6 +128,8 @@ class MainActivity : ComponentActivity(), AapListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        handleRouteLaunch(intent)
+        remembered = LastReceiver.load(this)
 
         permissions.launch(
             arrayOf(
@@ -106,6 +140,28 @@ class MainActivity : ComponentActivity(), AapListener {
         )
 
         setContent { ResonateTheme { Screen() } }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleRouteLaunch(intent)
+    }
+
+    /**
+     * Launched by the route provider when the user picked our speaker in the
+     * system output switcher. The provider has already asked the service to
+     * connect; what it cannot do is show the screen-capture consent dialog,
+     * which only an Activity may do.
+     */
+    private fun handleRouteLaunch(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_AUTO_CAPTURE, false) != true) return
+        intent.getStringExtra(EXTRA_ADDRESS)?.let { address ->
+            connectedTo = address
+            connectedKind = DeviceKind.SPEAKER
+            pendingOffer = null
+        }
+        pendingAutoCapture = true
     }
 
     // The projection consent dialog. Its result is only valid for one
@@ -199,6 +255,7 @@ class MainActivity : ComponentActivity(), AapListener {
                     onConnect = {
                         connectedTo = device.name
                         connectedKind = device.kind
+                        lastAttempt = device
                         service?.connect(device.address, device.port)
                         pendingOffer = null
                     },
@@ -356,9 +413,30 @@ class MainActivity : ComponentActivity(), AapListener {
                             onClick = {
                                 connectedTo = device.name
                                 connectedKind = device.kind
+                                lastAttempt = device
                                 service?.connect(device.address, device.port)
                             },
                         )
+                    }
+                }
+
+                remembered?.let { saved ->
+                    Panel {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                SectionLabel("Reconnects automatically")
+                                Spacer(Modifier.height(4.dp))
+                                Text(
+                                    saved.name,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = Ink.Text,
+                                )
+                            }
+                            TextButton(onClick = {
+                                LastReceiver.clear(this@MainActivity)
+                                remembered = null
+                            }) { Text("Forget", color = Ink.Muted) }
+                        }
                     }
                 }
 
@@ -384,6 +462,7 @@ class MainActivity : ComponentActivity(), AapListener {
                                     .toIntOrNull() ?: 7000
                                 connectedTo = host
                                 connectedKind = DeviceKind.SPEAKER
+                                lastAttempt = Found(host, host, p)
                                 service?.connect(host, p)
                             },
                         ) { Text("Go") }
@@ -425,6 +504,12 @@ class MainActivity : ComponentActivity(), AapListener {
                     }
                 }
         }
+    }
+
+    companion object {
+        const val EXTRA_AUTO_CAPTURE = "dev.resonate.AUTO_CAPTURE"
+        const val EXTRA_ADDRESS = "dev.resonate.ADDRESS"
+        const val EXTRA_PORT = "dev.resonate.PORT"
     }
 
     private fun connectAirPods() {

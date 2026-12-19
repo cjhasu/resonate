@@ -346,7 +346,15 @@ void MdnsBrowser::handle_packet(const uint8_t* data, size_t len) {
   }
 
   if (!cb) return;
+  const std::string self = send_if_.s_addr != 0 ? inet_ntoa(send_if_) : "";
   for (const auto& r : changed) {
+    // Phones advertise AirPlay-ish services of their own, so the sweep finds
+    // this device too. Reporting ourselves as a receiver is at best noise and
+    // at worst a route the user can select that loops back here.
+    if (!self.empty() && r.address == self) {
+      RS_DEBUG("skipping %s: that is this device", r.address.c_str());
+      continue;
+    }
     RS_INFO("found %s", r.describe().c_str());
     cb(r);
   }

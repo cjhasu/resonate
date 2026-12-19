@@ -246,6 +246,10 @@ class PlaybackService : Service(), AirPlayListener {
         model: String,
     ) {
         Log.i(TAG, "found $name at $address:$port homepod=$isHomePod model=$model")
+        // The route provider has its own lifecycle and may be running with
+        // no Activity bound, so receivers go to the registry regardless of
+        // whether anyone is listening on the callback below.
+        RouteRegistry.put(Found(name, address, port, model))
         onReceiver?.invoke(name, address, port, model)
     }
 

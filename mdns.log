@@ -1,14 +1,27 @@
 --------- beginning of main
-12-19 12:28:23.418 29237 29237 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
-12-19 12:28:23.418 29237 29237 I mdns    : mDNS: joined on 1 interface(s)
-12-19 12:28:23.418 29237 29237 I mdns    : mDNS querier on port 41526
-12-19 12:28:23.426 29237 29449 I mdns    : unicast sweep: asked 253 addresses on this subnet directly
-12-19 12:28:23.440 29237 29449 I mdns    : found [LG] webOS TV OLED55C5XLA (OLED55C5XLA.DTRQLJL) 192.168.1.70:7000 [airplay2,buffered,ptp]
-12-19 12:28:23.443 29237 29449 I mdns    : found Main Bedroom 192.168.1.68:7000 [airplay2,buffered,ptp]
-12-19 12:28:23.443 29237 29449 I mdns    : found Main Bedroom (AudioAccessory5,1) 192.168.1.68:7000 [airplay2,buffered,ptp]
-12-19 12:28:23.480 29237 29449 I mdns    : found sumit’s MacBook Pro 192.168.1.67:7000 [airplay2,buffered,ptp]
-12-19 12:28:23.481 29237 29449 I mdns    : found sumit’s MacBook Pro (Mac16,1) 192.168.1.67:7000 [airplay2,buffered,ptp]
-12-19 12:28:25.138 29237 29449 I mdns    : found Main Bedroom (2) 192.168.1.66:7000 [airplay2,buffered,ptp]
-12-19 12:28:25.140 29237 29449 I mdns    : found Main Bedroom (2) (AppleTV14,1) 192.168.1.66:7000 [airplay2,buffered,ptp]
-12-19 12:28:27.324 29237 29449 I mdns    : found OLED55C5XLA.DTRQLJL-0356da2f1c5e84cbc9a671057156f861 192.168.1.70:8009 [airplay1]
-12-19 12:28:28.678 29237 29449 I mdns    : found I0I0Wln8n14AAA 192.168.1.71:53601 [airplay1]
+12-19 20:41:04.095 30090 30090 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 20:41:04.095 30090 30090 I mdns    : mDNS: joined on 1 interface(s)
+12-19 20:41:04.095 30090 30090 I mdns    : mDNS querier on port 57363
+12-19 20:41:04.095 30090 30090 I PlaybackService: state=DISCOVERING 
+12-19 20:41:04.100 30090 30166 I mdns    : unicast sweep: asked 253 addresses on this subnet directly
+12-19 20:41:04.124 30090 30166 I mdns    : found Main Bedroom (2) 192.168.1.66:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.124 30090 30166 I PlaybackService: found Main Bedroom (2) at 192.168.1.66:7000 homepod=false model=
+12-19 20:41:04.125 30090 30166 I mdns    : found Main Bedroom (2) (AppleTV14,1) 192.168.1.66:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.125 30090 30166 I PlaybackService: found Main Bedroom (2) at 192.168.1.66:7000 homepod=false model=AppleTV14,1
+12-19 20:41:04.125 30090 30166 I mdns    : found [LG] webOS TV OLED55C5XLA (OLED55C5XLA.DTRQLJL) 192.168.1.70:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.125 30090 30166 I PlaybackService: found [LG] webOS TV OLED55C5XLA at 192.168.1.70:7000 homepod=false model=OLED55C5XLA.DTRQLJL
+12-19 20:41:04.128 30090 30166 I mdns    : found Main Bedroom 192.168.1.68:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.128 30090 30166 I PlaybackService: found Main Bedroom at 192.168.1.68:7000 homepod=false model=
+12-19 20:41:04.128 30090 30166 I mdns    : found Main Bedroom (AudioAccessory5,1) 192.168.1.68:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.128 30090 30166 I PlaybackService: found Main Bedroom at 192.168.1.68:7000 homepod=true model=AudioAccessory5,1
+12-19 20:41:04.198 30090 30166 I mdns    : found sumit’s MacBook Pro 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.198 30090 30166 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false model=
+12-19 20:41:04.199 30090 30166 I mdns    : found sumit’s MacBook Pro (Mac16,1) 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 20:41:04.199 30090 30166 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false model=Mac16,1
+12-19 20:41:08.909 30090 30166 I mdns    : found OLED55C5XLA.DTRQLJL-0356da2f1c5e84cbc9a671057156f861 192.168.1.70:8009 [airplay1]
+12-19 20:41:08.909 30090 30166 I PlaybackService: found OLED55C5XLA.DTRQLJL-0356da2f1c5e84cbc9a671057156f861 at 192.168.1.70:8009 homepod=false model=
+12-19 20:41:10.757 30090 30090 I PlaybackService: state=IDLE 
+12-19 20:41:10.760 30090 30090 I PlaybackService: state=CONNECTING 
+12-19 20:41:10.934 30090 30090 I PlaybackService: state=READY 
+12-19 20:41:16.752 30090 30090 I PlaybackService: state=DISCOVERING 
+12-19 20:41:16.786 30090 30090 I PlaybackService: state=DISCOVERING 
