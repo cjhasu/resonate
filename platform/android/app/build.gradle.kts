@@ -6,6 +6,9 @@ plugins {
 android {
     namespace = "dev.resonate"
     compileSdk = 35
+    // Pinned so a future SDK update cannot silently switch toolchains under
+    // the prebuilt OpenSSL, which is compiled against this exact NDK.
+    ndkVersion = "27.1.12297006"
 
     defaultConfig {
         applicationId = "dev.resonate"
@@ -19,7 +22,10 @@ android {
         ndk {
             // 64-bit only: every device that can run this has an arm64 ABI,
             // and dropping armeabi-v7a halves build time.
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            // The Z Fold 8 is arm64. x86_64 only matters for the emulator,
+            // and each ABI costs its own OpenSSL cross-compile, so leave it
+            // out until an emulator build is actually wanted.
+            abiFilters += listOf("arm64-v8a")
         }
 
         externalNativeBuild {

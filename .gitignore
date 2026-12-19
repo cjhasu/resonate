@@ -1,7 +1,9 @@
 build/
-.gradle/
-platform/android/.gradle/
-platform/android/**/build/
 platform/android/local.properties
-*.o
-*.a
+platform/android/.gradle/
+platform/android/app/build/
+platform/android/.cxx/
+third_party/openssl-android/
+resonate_stream.aac
+*.pcap
+run.log

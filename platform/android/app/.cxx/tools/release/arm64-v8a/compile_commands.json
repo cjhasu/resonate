@@ -1,0 +1,112 @@
+[
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -Dresonate_jni_EXPORTS -I/Users/sumit/resonate/platform/android/../.. -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o -c /Users/sumit/resonate/platform/android/jni/resonate_jni.cpp",
+  "file": "/Users/sumit/resonate/platform/android/jni/resonate_jni.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/util/bytes.cpp.o -c /Users/sumit/resonate/core/util/bytes.cpp",
+  "file": "/Users/sumit/resonate/core/util/bytes.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/util/log.cpp.o -c /Users/sumit/resonate/core/util/log.cpp",
+  "file": "/Users/sumit/resonate/core/util/log.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/aap/aap_codec.cpp.o -c /Users/sumit/resonate/core/aap/aap_codec.cpp",
+  "file": "/Users/sumit/resonate/core/aap/aap_codec.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/aap/aap_session.cpp.o -c /Users/sumit/resonate/core/aap/aap_session.cpp",
+  "file": "/Users/sumit/resonate/core/aap/aap_session.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/dns_message.cpp.o -c /Users/sumit/resonate/core/airplay/dnssd/dns_message.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/dnssd/dns_message.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/mdns_browser.cpp.o -c /Users/sumit/resonate/core/airplay/dnssd/mdns_browser.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/dnssd/mdns_browser.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/crypto/primitives.cpp.o -c /Users/sumit/resonate/core/airplay/crypto/primitives.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/crypto/primitives.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/crypto/tlv8.cpp.o -c /Users/sumit/resonate/core/airplay/crypto/tlv8.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/crypto/tlv8.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/crypto/srp.cpp.o -c /Users/sumit/resonate/core/airplay/crypto/srp.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/crypto/srp.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/crypto/pairing.cpp.o -c /Users/sumit/resonate/core/airplay/crypto/pairing.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/crypto/pairing.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/plist.cpp.o -c /Users/sumit/resonate/core/airplay/rtsp/plist.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/rtsp/plist.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/rtsp_client.cpp.o -c /Users/sumit/resonate/core/airplay/rtsp/rtsp_client.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/rtsp/rtsp_client.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/rtp/ptp_clock.cpp.o -c /Users/sumit/resonate/core/airplay/rtp/ptp_clock.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/rtp/ptp_clock.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/rtp/rtp_sender.cpp.o -c /Users/sumit/resonate/core/airplay/rtp/rtp_sender.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/rtp/rtp_sender.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/rtp/audio_streamer.cpp.o -c /Users/sumit/resonate/core/airplay/rtp/audio_streamer.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/rtp/audio_streamer.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/rtp/buffered_sender.cpp.o -c /Users/sumit/resonate/core/airplay/rtp/buffered_sender.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/rtp/buffered_sender.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/receiver.cpp.o -c /Users/sumit/resonate/core/airplay/receiver.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/receiver.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/stream_setup.cpp.o -c /Users/sumit/resonate/core/airplay/stream_setup.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/stream_setup.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o -c /Users/sumit/resonate/core/airplay/session.cpp",
+  "file": "/Users/sumit/resonate/core/airplay/session.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/audio/alac_encoder.cpp.o -c /Users/sumit/resonate/core/audio/alac_encoder.cpp",
+  "file": "/Users/sumit/resonate/core/audio/alac_encoder.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/audio/ring_buffer.cpp.o -c /Users/sumit/resonate/core/audio/ring_buffer.cpp",
+  "file": "/Users/sumit/resonate/core/audio/ring_buffer.cpp"
+}
+]

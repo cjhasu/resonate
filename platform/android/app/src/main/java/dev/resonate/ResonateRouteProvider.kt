@@ -36,7 +36,10 @@ class ResonateRouteProvider : MediaRoute2ProviderService() {
         notifyRoutes(routes.values.toList())
     }
 
-    override fun onSelectRoute(requestId: Long, routeId: String, sessionId: String?) {
+    // The framework signature is (requestId, sessionId, routeId) with both
+    // strings non-null; getting the order or nullability wrong means this
+    // overrides nothing and the class stays abstract.
+    override fun onSelectRoute(requestId: Long, sessionId: String, routeId: String) {
         // Hand off to PlaybackService; see README for the binding sequence.
     }
 

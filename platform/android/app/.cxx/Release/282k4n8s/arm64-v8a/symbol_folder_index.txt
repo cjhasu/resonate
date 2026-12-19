@@ -1,0 +1,1 @@
+/Users/sumit/resonate/platform/android/app/build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a

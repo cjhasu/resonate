@@ -1,0 +1,2 @@
+/Users/sumit/resonate/core/CMakeLists.txt
+/Users/sumit/resonate/platform/android/CMakeLists.txt

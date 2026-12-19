@@ -6,6 +6,8 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.media.projection.MediaProjection
+import android.media.projection.MediaProjectionManager
 import android.net.wifi.WifiManager
 import android.os.Binder
 import android.os.IBinder
@@ -34,6 +36,8 @@ class PlaybackService : Service(), AirPlayListener {
     private val binder = LocalBinder()
     private var bridge: AirPlayBridge? = null
     private var multicastLock: WifiManager.MulticastLock? = null
+    private var feeder: AudioFeeder? = null
+    private var capture: CaptureFeeder? = null
 
     var onStateChanged: ((SessionState, String) -> Unit)? = null
     var onReceiver: ((String, String, Int) -> Unit)? = null
@@ -57,6 +61,10 @@ class PlaybackService : Service(), AirPlayListener {
     override fun onBind(intent: Intent?): IBinder = binder
 
     override fun onDestroy() {
+        feeder?.stop()
+        feeder = null
+        capture?.stop()
+        capture = null
         bridge?.close()
         bridge = null
         runCatching { multicastLock?.release() }
@@ -72,6 +80,55 @@ class PlaybackService : Service(), AirPlayListener {
     /** Feeds decoded PCM to the sender. Returns frames accepted. */
     fun pushAudio(samples: ShortArray, frames: Int): Int =
         bridge?.pushAudio(samples, frames) ?: 0
+
+    /**
+     * Plays a test tone to the connected receiver. This is the end-to-end
+     * check: it exercises the whole negotiation and the audio path with no
+     * decoder or file access in the way.
+     */
+    fun startTone(): Boolean {
+        val b = bridge ?: return false
+        if (feeder == null) feeder = AudioFeeder(b)
+        feeder?.startTone()
+        return true
+    }
+
+    fun stopTone() {
+        feeder?.stop()
+        feeder = null
+    }
+
+    /**
+     * Streams whatever other apps are playing. [resultCode] and [data] come
+     * straight from the MediaProjection consent dialog; the service must
+     * already be in the foreground with the mediaProjection type before the
+     * projection is created, which it is.
+     */
+    fun startCapture(resultCode: Int, data: Intent): Boolean {
+        val b = bridge ?: return false
+        stopCapture()
+        val mgr = getSystemService(MediaProjectionManager::class.java)
+        val projection = mgr.getMediaProjection(resultCode, data) ?: return false
+        // Android stops a projection when the user revokes it; without a
+        // callback registered, newer releases throw on creation.
+        projection.registerCallback(object : MediaProjection.Callback() {
+            override fun onStop() {
+                Log.i(TAG, "projection revoked")
+                stopCapture()
+            }
+        }, null)
+        capture = CaptureFeeder(projection, b)
+        if (capture?.start() != true) {
+            capture = null
+            return false
+        }
+        return true
+    }
+
+    fun stopCapture() {
+        capture?.stop()
+        capture = null
+    }
 
     override fun onState(state: Int, detail: String) {
         val s = SessionState.fromOrdinal(state)

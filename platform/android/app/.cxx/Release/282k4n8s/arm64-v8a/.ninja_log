@@ -1,0 +1,25 @@
+# ninja log v5
+1	686	1797620883325666994	core_build/CMakeFiles/resonate_core.dir/util/log.cpp.o	aff5f189d0179943
+1	895	1797620883533295096	core_build/CMakeFiles/resonate_core.dir/util/bytes.cpp.o	84dd93febdaba28d
+2	1196	1797620883826244451	core_build/CMakeFiles/resonate_core.dir/aap/aap_codec.cpp.o	2708980bea588f5c
+3	1216	1797620883838807552	core_build/CMakeFiles/resonate_core.dir/aap/aap_session.cpp.o	8512f0c1884ae4ed
+5	1277	1797620883911891537	core_build/CMakeFiles/resonate_core.dir/airplay/crypto/primitives.cpp.o	63ed87857b56e36d
+8	1309	1797620883936227115	core_build/CMakeFiles/resonate_core.dir/airplay/crypto/srp.cpp.o	3deede504d2c6fc6
+7	1350	1797620883987932557	core_build/CMakeFiles/resonate_core.dir/airplay/crypto/tlv8.cpp.o	ddeabdbc50965294
+4	1540	1797620884177241861	core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/mdns_browser.cpp.o	3faad4fa0b01594b
+3	1643	1797620884277645835	core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/dns_message.cpp.o	f9a87f859380c4e0
+0	1660	1797620884297449631	CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o	38b1ebd6f14d9b78
+10	1662	1797620884299855251	core_build/CMakeFiles/resonate_core.dir/airplay/crypto/pairing.cpp.o	1949d36fe5999099
+1661	1917	1797620884548633982	core_build/CMakeFiles/resonate_core.dir/audio/ring_buffer.cpp.o	55350789aa887d86
+895	1986	1797620884621424676	core_build/CMakeFiles/resonate_core.dir/airplay/rtp/ptp_clock.cpp.o	c7c1f918f541e9f0
+1196	2095	1797620884732332130	core_build/CMakeFiles/resonate_core.dir/airplay/rtp/rtp_sender.cpp.o	39c42b0d7e6b8e8
+1644	2116	1797620884753825630	core_build/CMakeFiles/resonate_core.dir/audio/alac_encoder.cpp.o	eec481ee88824841
+1277	2157	1797620884794892968	core_build/CMakeFiles/resonate_core.dir/airplay/rtp/buffered_sender.cpp.o	4da02f7c079d339e
+1350	2217	1797620884854679187	core_build/CMakeFiles/resonate_core.dir/airplay/stream_setup.cpp.o	fe4b4e139ea5d89b
+1309	2279	1797620884916891776	core_build/CMakeFiles/resonate_core.dir/airplay/receiver.cpp.o	e655fcd03eadfe2d
+688	2359	1797620884995274377	core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/rtsp_client.cpp.o	66f1b47abaae9a8b
+11	2392	1797620885027208607	core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/plist.cpp.o	2015b4f35d96b6e5
+1216	2498	1797620885132562572	core_build/CMakeFiles/resonate_core.dir/airplay/rtp/audio_streamer.cpp.o	8b6264a20c0de3a7
+1540	2539	1797620885175057865	core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o	1fc940f2814ddc3b
+2539	2586	1797620885228149000	core_build/libresonate_core.a	5f2035760236e2e6
+2586	2667	1797620885297446255	../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.so	f5ad9761b3173d71

@@ -1,0 +1,6 @@
+/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a/CMakeFiles/resonate_jni.dir
+/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a/CMakeFiles/edit_cache.dir
+/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a/CMakeFiles/rebuild_cache.dir
+/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a/core_build/CMakeFiles/resonate_core.dir
+/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a/core_build/CMakeFiles/edit_cache.dir
+/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a/core_build/CMakeFiles/rebuild_cache.dir

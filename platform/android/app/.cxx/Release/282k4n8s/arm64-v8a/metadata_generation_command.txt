@@ -1,0 +1,20 @@
+                        -H/Users/sumit/resonate/platform/android
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_SYSTEM_VERSION=30
+-DANDROID_PLATFORM=android-30
+-DANDROID_ABI=arm64-v8a
+-DCMAKE_ANDROID_ARCH_ABI=arm64-v8a
+-DANDROID_NDK=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006
+-DCMAKE_ANDROID_NDK=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006
+-DCMAKE_TOOLCHAIN_FILE=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake
+-DCMAKE_MAKE_PROGRAM=/Users/sumit/Library/Android/sdk/cmake/3.22.1/bin/ninja
+-DCMAKE_CXX_FLAGS=-std=c++17
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/Users/sumit/resonate/platform/android/app/build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=/Users/sumit/resonate/platform/android/app/build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a
+-B/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a
+-GNinja
+-DANDROID_STL=c++_shared
+-DCMAKE_BUILD_TYPE=Release
+                        Build command args: []
+                        Version: 2

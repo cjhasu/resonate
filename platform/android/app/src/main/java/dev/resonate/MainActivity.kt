@@ -10,6 +10,10 @@ import android.os.IBinder
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import android.Manifest
+import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionManager
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -39,6 +43,7 @@ class MainActivity : ComponentActivity(), AapListener {
     private var noise by mutableStateOf<NoiseControl?>(null)
     private var battery by mutableStateOf("—")
     private var ancBlocked by mutableStateOf(false)
+    private var capturing by mutableStateOf(false)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -74,9 +79,43 @@ class MainActivity : ComponentActivity(), AapListener {
         setContent { MaterialTheme { Screen() } }
     }
 
+    // The projection consent dialog. Its result is only valid for one
+    // session, so it is requested each time capture starts.
+    private val projectionLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val data = result.data
+        if (result.resultCode == RESULT_OK && data != null) {
+            capturing = service?.startCapture(result.resultCode, data) == true
+        } else {
+            capturing = false
+        }
+    }
+
+    private val audioPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) requestProjection()
+    }
+
+    private fun requestProjection() {
+        val mgr = getSystemService(MediaProjectionManager::class.java)
+        projectionLauncher.launch(mgr.createScreenCaptureIntent())
+    }
+
+    private fun startPhoneAudio() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) !=
+            PackageManager.PERMISSION_GRANTED) {
+            audioPermission.launch(Manifest.permission.RECORD_AUDIO)
+        } else {
+            requestProjection()
+        }
+    }
+
     @Composable
     private fun Screen() {
         var pin by remember { mutableStateOf("") }
+        var playing by remember { mutableStateOf(false) }
 
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Text("Receivers", style = MaterialTheme.typography.titleMedium)
@@ -102,6 +141,41 @@ class MainActivity : ComponentActivity(), AapListener {
                     label = { Text("PIN shown on the speaker") },
                 )
                 Button(onClick = { service?.pairWithPin(pin) }) { Text("Pair") }
+            }
+
+            // End-to-end check: a tone needs no decoder and no file access,
+            // so if this plays, the whole negotiation and audio path work.
+            if (state == SessionState.READY || state == SessionState.STREAMING) {
+                Spacer(Modifier.height(12.dp))
+                Row {
+                    Button(onClick = {
+                        if (playing) {
+                            service?.stopTone()
+                            playing = false
+                        } else {
+                            playing = service?.startTone() == true
+                        }
+                    }) { Text(if (playing) "Stop tone" else "Play test tone") }
+                    Spacer(Modifier.width(8.dp))
+                    Button(onClick = { service?.setVolume(80) }) { Text("Vol 80%") }
+                }
+                Spacer(Modifier.height(8.dp))
+                Button(onClick = {
+                    if (capturing) {
+                        service?.stopCapture()
+                        capturing = false
+                    } else {
+                        startPhoneAudio()
+                    }
+                }) {
+                    Text(if (capturing) "Stop phone audio" else "Stream phone audio")
+                }
+                Text(
+                    "Plays whatever another app is playing. Turn the phone's " +
+                        "own volume down -- capture copies the audio, it does " +
+                        "not move it.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
 
             Spacer(Modifier.height(24.dp))
@@ -185,7 +259,7 @@ class MainActivity : ComponentActivity(), AapListener {
     }
 }
 
+// clickable is a Modifier extension, not a free function: it has to be
+// chained, not constructed.
 private fun Modifier.clickableRow(onClick: () -> Unit): Modifier =
-    this.then(Modifier.fillMaxWidth()).then(
-        androidx.compose.foundation.clickable(onClick = onClick)
-    )
+    this.fillMaxWidth().clickable(onClick = onClick)

@@ -27,6 +27,18 @@ set(OPENSSL_INCLUDE_DIR "${OPENSSL_PREBUILT}/include" CACHE PATH "" FORCE)
 set(OPENSSL_CRYPTO_LIBRARY "${OPENSSL_PREBUILT}/lib/libcrypto.a" CACHE FILEPATH "" FORCE)
 set(OPENSSL_USE_STATIC_LIBS TRUE)
 
+# core/ links against the imported target OpenSSL::Crypto. The top-level
+# CMakeLists.txt creates it, but this file is the entry point for the Android
+# build and adds core/ directly, so the top level never runs -- the target has
+# to be created here or configure fails with "links to target OpenSSL::Crypto
+# but the target was not found".
+if(NOT TARGET OpenSSL::Crypto)
+  add_library(OpenSSL::Crypto STATIC IMPORTED GLOBAL)
+  set_target_properties(OpenSSL::Crypto PROPERTIES
+    IMPORTED_LOCATION "${OPENSSL_CRYPTO_LIBRARY}"
+    INTERFACE_INCLUDE_DIRECTORIES "${OPENSSL_INCLUDE_DIR}")
+endif()
+
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../core core_build)
 
 add_library(resonate_jni SHARED jni/resonate_jni.cpp)
