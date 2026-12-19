@@ -75,3 +75,9 @@
 2	791	1797663495102410410	core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o	1fc940f2814ddc3b
 792	862	1797663495177700000	core_build/libresonate_core.a	5f2035760236e2e6
 862	984	1797663495290571033	../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.so	9d9c49b0c7250a6b
+2	811	1797663798537301305	CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o	38b1ebd6f14d9b78
+811	964	1797663798669852893	../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.so	9d9c49b0c7250a6b
+4	815	1797672299588404048	CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o	38b1ebd6f14d9b78
+4	1055	1797672299829106327	core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o	1fc940f2814ddc3b
+1055	1134	1797672299913519000	core_build/libresonate_core.a	5f2035760236e2e6
+1134	1280	1797672300046016002	../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.so	9d9c49b0c7250a6b

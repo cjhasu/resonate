@@ -211,7 +211,7 @@ Java_dev_resonate_core_AirPlayBridge_nativeCreate(JNIEnv* env, jobject,
     h->on_state = env->GetMethodID(cls, "onState", "(ILjava/lang/String;)V");
     h->on_receiver = env->GetMethodID(
         cls, "onReceiverFound",
-        "(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;Z)V");
+        "(Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ZLjava/lang/String;)V");
     env->DeleteLocalRef(cls);
   }
 
@@ -233,12 +233,16 @@ Java_dev_resonate_core_AirPlayBridge_nativeCreate(JNIEnv* env, jobject,
         jstring addr = env->NewStringUTF(r.address.c_str());
         jstring id = env->NewStringUTF(
             r.device_id.empty() ? r.service_name.c_str() : r.device_id.c_str());
+        // The model ("AudioAccessory5,1", "AppleTV14,1") is what lets the UI
+        // draw the right device rather than one generic speaker for all.
+        jstring model = env->NewStringUTF(r.model.c_str());
         env->CallVoidMethod(h->listener, h->on_receiver, name, addr,
                             static_cast<jint>(r.port), id,
-                            static_cast<jboolean>(r.is_homepod()));
+                            static_cast<jboolean>(r.is_homepod()), model);
         env->DeleteLocalRef(name);
         env->DeleteLocalRef(addr);
         env->DeleteLocalRef(id);
+        env->DeleteLocalRef(model);
         if (env->ExceptionCheck()) env->ExceptionClear();
       });
 
@@ -342,6 +346,14 @@ Java_dev_resonate_core_AirPlayBridge_nativeSetVolumePercent(JNIEnv*, jobject,
   if (!h) return JNI_FALSE;
   const float db = resonate::airplay::Session::percent_to_db(percent);
   return h->session->set_volume_db(db) ? JNI_TRUE : JNI_FALSE;
+}
+
+JNIEXPORT jstring JNICALL
+Java_dev_resonate_core_AirPlayBridge_nativeStats(JNIEnv* env, jobject,
+                                                jlong handle) {
+  auto* h = airplay_from(handle);
+  if (!h) return env->NewStringUTF("");
+  return env->NewStringUTF(h->session->stats_line().c_str());
 }
 
 JNIEXPORT jstring JNICALL

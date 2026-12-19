@@ -82,6 +82,12 @@ class Session {
 
   SessionState state() const;
   std::string last_error() const;
+
+  // A snapshot of what the transport is doing, for the diagnostics screen.
+  // Semicolon-separated key=value pairs rather than a struct: the set of
+  // interesting counters changes as the protocol is understood, and a string
+  // does not require touching the JNI signature every time one is added.
+  std::string stats_line() const;
   const Receiver& current_receiver() const { return receiver_; }
 
   // Volume in AirPlay's dB scale: -30.0 (quiet) to 0.0 (full), or -144 for

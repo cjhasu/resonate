@@ -7,6 +7,10 @@ The core is platform-neutral and has one dependency (OpenSSL). Android is a
 thin JNI shim on top. You can develop and test nearly everything on a
 desktop, which matters because flashing a Fold for every iteration is slow.
 
+**[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** explains how each part is
+handled and why several decisions are not the obvious ones. Start there if
+you are reading the code; this README is the protocol logbook.
+
 ```
 core/                 C++17, no Android types anywhere
   aap/                AirPods control protocol (AAP/AACP)

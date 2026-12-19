@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -45,7 +46,7 @@ class MainActivity : ComponentActivity(), AapListener {
     private var aap: AapBridge? = null
     private var airpods: AirPodsConnection? = null
 
-    private var receivers = mutableStateListOf<Triple<String, String, Int>>()
+    private var receivers = mutableStateListOf<Found>()
     private var state by mutableStateOf(SessionState.IDLE)
     private var detail by mutableStateOf("")
     private var noise by mutableStateOf<NoiseControl?>(null)
@@ -54,13 +55,30 @@ class MainActivity : ComponentActivity(), AapListener {
     private var capturing by mutableStateOf(false)
     private var connectedTo by mutableStateOf("")
     private var volume by mutableStateOf(80f)
+    private var pendingOffer by mutableStateOf<Found?>(null)
+    private var offered = false
+    private var connectedKind by mutableStateOf<DeviceKind?>(null)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
             val svc = (binder as PlaybackService.LocalBinder).service
             svc.onStateChanged = { s, d -> state = s; detail = d }
-            svc.onReceiver = { n, a, p ->
-                if (receivers.none { it.second == a }) receivers.add(Triple(n, a, p))
+            svc.onReceiver = { n, a, p, m ->
+                // A device answers on both _airplay._tcp and _raop._tcp, so the
+                // address is the join key; the later record usually knows more.
+                val at = receivers.indexOfFirst { it.address == a }
+                val found = Found(n, a, p, m)
+                if (at < 0) {
+                    receivers.add(found)
+                    // Offer the first speaker we find, once, without stealing
+                    // the screen again later.
+                    if (!offered && state != SessionState.STREAMING) {
+                        offered = true
+                        pendingOffer = found
+                    }
+                } else if (m.isNotEmpty() && receivers[at].model.isEmpty()) {
+                    receivers[at] = found
+                }
             }
             service = svc
             svc.startDiscovery()
@@ -124,41 +142,93 @@ class MainActivity : ComponentActivity(), AapListener {
 
     @Composable
     private fun Screen() {
-        var pin by remember { mutableStateOf("") }
-        var playing by remember { mutableStateOf(false) }
-        var manual by remember { mutableStateOf("") }
+        var tab by remember { mutableStateOf(0) }
+        var stats by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+        var rates by remember { mutableStateOf(listOf<Float>()) }
 
-        val ready = state == SessionState.READY || state == SessionState.STREAMING
+        // Poll the native counters only while the diagnostics tab is open, and
+        // derive a rate by differencing the cumulative count: the streamer
+        // keeps totals, and a totals graph would climb forever and say nothing.
+        LaunchedEffect(tab, service) {
+            if (tab != 1) return@LaunchedEffect
+            var previous = -1L
+            while (true) {
+                val snapshot = service?.stats() ?: emptyMap()
+                stats = snapshot
+                val total = snapshot["packets_sent"]?.toLongOrNull() ?: 0L
+                if (previous >= 0) {
+                    val perSecond = ((total - previous) * 2).toFloat()
+                    rates = (rates + perSecond.coerceAtLeast(0f)).takeLast(48)
+                }
+                previous = total
+                delay(500)
+            }
+        }
 
         Box(
             Modifier
                 .fillMaxSize()
                 .background(Brush.verticalGradient(listOf(Ink.Base, Color(0xFF101722))))
         ) {
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp)
-                    .padding(top = 28.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp),
-            ) {
-                Column {
-                    Text(
-                        "Resonate",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Ink.Text,
-                        letterSpacing = (-0.5).sp,
-                    )
-                    Text(
-                        "Phone audio, on the good speakers",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Ink.Muted,
-                    )
+            Column(Modifier.fillMaxSize()) {
+                TabStrip(
+                    selected = tab,
+                    onSelect = { tab = it },
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 14.dp),
+                )
+                Box(Modifier.weight(1f)) {
+                    when (tab) {
+                        0 -> PlayerTab()
+                        else -> Column(
+                            Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                                .padding(horizontal = 20.dp)
+                                .padding(bottom = 32.dp)
+                        ) {
+                            StatsScreen(stats = stats, history = rates)
+                        }
+                    }
                 }
+            }
 
-                StatusHero(state = state, target = connectedTo, detail = detail)
+            pendingOffer?.let { device ->
+                ConnectSheet(
+                    device = device,
+                    onConnect = {
+                        connectedTo = device.name
+                        connectedKind = device.kind
+                        service?.connect(device.address, device.port)
+                        pendingOffer = null
+                    },
+                    onDismiss = { pendingOffer = null },
+                )
+            }
+        }
+    }
+
+    @Composable
+    private fun PlayerTab() {
+        var pin by remember { mutableStateOf("") }
+        var playing by remember { mutableStateOf(false) }
+        var manual by remember { mutableStateOf("") }
+
+        val ready = state == SessionState.READY || state == SessionState.STREAMING
+
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 32.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp),
+        ) {
+                StatusHero(
+                    state = state,
+                    target = connectedTo,
+                    detail = detail,
+                    kind = connectedKind,
+                )
 
                 if (ready) {
                     Panel {
@@ -261,15 +331,14 @@ class MainActivity : ComponentActivity(), AapListener {
                         }
                     }
 
-                    receivers.forEach { (name, address, port) ->
+                    receivers.forEach { device ->
                         ReceiverCard(
-                            name = name,
-                            address = address,
-                            port = port,
-                            selected = connectedTo == name,
+                            device = device,
+                            selected = connectedTo == device.name,
                             onClick = {
-                                connectedTo = name
-                                service?.connect(address, port)
+                                connectedTo = device.name
+                                connectedKind = device.kind
+                                service?.connect(device.address, device.port)
                             },
                         )
                     }
@@ -296,6 +365,7 @@ class MainActivity : ComponentActivity(), AapListener {
                                 val p = manual.trim().substringAfter(':', "7000")
                                     .toIntOrNull() ?: 7000
                                 connectedTo = host
+                                connectedKind = DeviceKind.SPEAKER
                                 service?.connect(host, p)
                             },
                         ) { Text("Go") }
@@ -336,7 +406,6 @@ class MainActivity : ComponentActivity(), AapListener {
                         }
                     }
                 }
-            }
         }
     }
 

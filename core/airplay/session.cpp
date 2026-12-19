@@ -501,6 +501,51 @@ size_t Session::push_audio(const int16_t* samples, size_t frames) {
   return streamer_->push(samples, frames);
 }
 
+std::string Session::stats_line() const {
+  std::string out;
+  auto add = [&out](const char* key, uint64_t v) {
+    out += key;
+    out += '=';
+    out += std::to_string(v);
+    out += ';';
+  };
+  auto add_s = [&out](const char* key, const std::string& v) {
+    out += key;
+    out += '=';
+    out += v;
+    out += ';';
+  };
+
+  add_s("state", to_string(state()));
+  {
+    std::lock_guard<std::mutex> lock(mu_);
+    add_s("receiver", receiver_.instance_name);
+    add_s("address", receiver_.address);
+    add("port", receiver_.port);
+    add_s("model", receiver_.model);
+  }
+
+  if (!streamer_) {
+    add_s("transport", "idle");
+    return out;
+  }
+
+  add_s("transport", "realtime-udp");
+  add_s("codec", "PCM 44100/16/2");
+  add("frames_per_packet", 352);
+  add("latency_frames", 66150);
+  add("timing_port", streamer_->local_timing_port());
+  add("control_port", streamer_->local_control_port());
+  add("data_port", streamer_->local_data_port());
+  add("packets_sent", streamer_->packets_sent());
+  add("sync_packets", streamer_->sync_packets_sent());
+  add("timing_replies", streamer_->timing_replies());
+  add("control_rx", streamer_->control_packets_received());
+  add("underruns", streamer_->underruns());
+  add_s("control_activity", streamer_->control_activity());
+  return out;
+}
+
 float Session::percent_to_db(int percent) {
   if (percent <= 0) return -144.0f;      // AirPlay's mute sentinel
   if (percent >= 100) return 0.0f;

@@ -41,7 +41,7 @@ class PlaybackService : Service(), AirPlayListener {
     private var capture: CaptureFeeder? = null
 
     var onStateChanged: ((SessionState, String) -> Unit)? = null
-    var onReceiver: ((String, String, Int) -> Unit)? = null
+    var onReceiver: ((String, String, Int, String) -> Unit)? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -86,6 +86,9 @@ class PlaybackService : Service(), AirPlayListener {
     fun connect(address: String, port: Int) = bridge?.connect(address, port)
     fun pairWithPin(pin: String) = bridge?.pairWithPin(pin)
     fun setVolume(percent: Int) = bridge?.setVolumePercent(percent)
+
+    /** Transport counters for the diagnostics screen. */
+    fun stats(): Map<String, String> = bridge?.stats() ?: emptyMap()
 
     /** Feeds decoded PCM to the sender. Returns frames accepted. */
     fun pushAudio(samples: ShortArray, frames: Int): Int =
@@ -184,9 +187,10 @@ class PlaybackService : Service(), AirPlayListener {
         port: Int,
         deviceId: String,
         isHomePod: Boolean,
+        model: String,
     ) {
-        Log.i(TAG, "found $name at $address:$port homepod=$isHomePod")
-        onReceiver?.invoke(name, address, port)
+        Log.i(TAG, "found $name at $address:$port homepod=$isHomePod model=$model")
+        onReceiver?.invoke(name, address, port, model)
     }
 
     private fun createChannel() {

@@ -113,7 +113,12 @@ fun Waveform(active: Boolean, tint: Color, modifier: Modifier = Modifier) {
  * and whether sound is moving. Everything else on the screen is a control.
  */
 @Composable
-fun StatusHero(state: SessionState, target: String, detail: String) {
+fun StatusHero(
+    state: SessionState,
+    target: String,
+    detail: String,
+    kind: DeviceKind? = null,
+) {
     val streaming = state == SessionState.STREAMING
     val connected = streaming || state == SessionState.READY
     val tint = when {
@@ -157,7 +162,18 @@ fun StatusHero(state: SessionState, target: String, detail: String) {
             }
 
             Spacer(Modifier.height(10.dp))
-            Text(
+            if (kind != null) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    DeviceArt(kind, tint, Modifier.size(52.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        target.ifBlank { "No speaker selected" },
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Ink.Text,
+                    )
+                }
+            } else Text(
                 target.ifBlank { "No speaker selected" },
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
@@ -181,15 +197,10 @@ fun StatusHero(state: SessionState, target: String, detail: String) {
     }
 }
 
-/**
- * One discovered receiver. The kind badge comes from the port and name rather
- * than any extra lookup: 7000 is AirPlay proper, 8009 a Chromecast endpoint.
- */
+/** One discovered receiver: a small portrait, its name, and what it is. */
 @Composable
 fun ReceiverCard(
-    name: String,
-    address: String,
-    port: Int,
+    device: Found,
     selected: Boolean,
     onClick: () -> Unit,
 ) {
@@ -197,31 +208,37 @@ fun ReceiverCard(
     Box(
         Modifier
             .fillMaxWidth()
-            .background(if (selected) Ink.Card else Ink.Raised, RoundedCornerShape(18.dp))
+            .background(if (selected) Ink.Card else Ink.Raised, RoundedCornerShape(20.dp))
             .border(
                 1.dp,
                 if (selected) Ink.Amber.copy(alpha = 0.45f) else Ink.Line,
-                RoundedCornerShape(18.dp),
+                RoundedCornerShape(20.dp),
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 14.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            DeviceArt(
+                kind = device.kind,
+                tint = tint,
+                modifier = Modifier.size(44.dp),
+            )
+            Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    name,
+                    device.name,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Medium,
                     color = Ink.Text,
                 )
-                Spacer(Modifier.height(3.dp))
+                Spacer(Modifier.height(2.dp))
                 Text(
-                    "$address:$port",
+                    device.subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = Ink.Muted,
                 )
             }
-            Pill(if (port == 8009) "cast" else "airplay", tint)
+            if (selected) Pill("connected", Ink.Amber)
         }
     }
 }
@@ -237,5 +254,47 @@ fun Panel(content: @Composable () -> Unit) {
             .padding(16.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { content() }
+    }
+}
+
+/**
+ * Two destinations, as a segmented control rather than Material tabs.
+ *
+ * A tab bar implies peers of equal weight; this app is a player with a
+ * diagnostics panel behind it, and a pill makes that hierarchy obvious while
+ * taking a single line of height.
+ */
+@Composable
+fun TabStrip(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val labels = listOf("Player", "Diagnostics")
+    Row(
+        modifier
+            .fillMaxWidth()
+            .background(Ink.Raised, CircleShape)
+            .border(1.dp, Ink.Line, CircleShape)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        labels.forEachIndexed { index, label ->
+            val active = index == selected
+            Box(
+                Modifier
+                    .weight(1f)
+                    .background(
+                        if (active) Ink.Amber.copy(alpha = 0.16f) else Color.Transparent,
+                        CircleShape,
+                    )
+                    .clickable { onSelect(index) }
+                    .padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    label,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (active) Ink.Amber else Ink.Muted,
+                )
+            }
+        }
     }
 }
