@@ -57,6 +57,11 @@ class MdnsBrowser {
   void run();
   bool open_socket();
   void send_queries(bool unicast);
+  // Asks for the A records of SRV targets we have seen but not resolved.
+  void send_address_queries();
+  // Asks every host on this subnet directly, for receivers whose multicast
+  // never arrives. See the comment on the definition.
+  void sweep_unicast();
   void handle_packet(const uint8_t* data, size_t len);
   void set_error(const std::string& err);
 
@@ -67,8 +72,15 @@ class MdnsBrowser {
   // the QU bit set, so the unicast replies land on a port nothing else holds
   // and cannot be handed to another socket. See open_socket().
   int query_fd_ = -1;
+  // SRV targets still missing an address, queued by handle_packet and
+  // queried from the browse thread. Guarded by mu_.
+  std::vector<std::string> pending_hosts_;
   // The interface we joined the group on; queries go out from it too.
   in_addr send_if_{};
+  // Netmask of send_if_, kept so the unicast sweep knows the subnet's size.
+  in_addr send_mask_{};
+  // Whether the unicast sweep has run for this browse. Reset by query_now().
+  std::atomic<bool> swept_once_{false};
   std::atomic<bool> running_{false};
   std::atomic<bool> query_requested_{false};
   std::thread thread_;

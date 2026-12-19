@@ -34,16 +34,26 @@
 > Task :app:mergeProjectDexDebug UP-TO-DATE
 > Task :app:preReleaseBuild UP-TO-DATE
 > Task :app:configureCMakeRelease[arm64-v8a]
+
 > Task :app:buildCMakeRelease[arm64-v8a]
+C/C++: ninja: Entering directory `/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a'
+C/C++: /Users/sumit/resonate/platform/android/jni/resonate_jni.cpp:16:9: warning: 'RS_LOG_TAG' macro redefined [-Wmacro-redefined]
+C/C++:    16 | #define RS_LOG_TAG "jni"
+C/C++:       |         ^
+C/C++: /Users/sumit/resonate/platform/android/../../core/util/log.h:25:9: note: previous definition is here
+C/C++:    25 | #define RS_LOG_TAG "resonate"
+C/C++:       |         ^
+C/C++: 1 warning generated.
+
 > Task :app:mergeDebugJniLibFolders UP-TO-DATE
-> Task :app:mergeDebugNativeLibs UP-TO-DATE
-> Task :app:stripDebugDebugSymbols UP-TO-DATE
 > Task :app:validateSigningDebug UP-TO-DATE
 > Task :app:writeDebugAppMetadata UP-TO-DATE
 > Task :app:writeDebugSigningConfigVersions UP-TO-DATE
-> Task :app:packageDebug UP-TO-DATE
+> Task :app:mergeDebugNativeLibs
+> Task :app:stripDebugDebugSymbols
+> Task :app:packageDebug
 > Task :app:createDebugApkListingFileRedirect UP-TO-DATE
-> Task :app:assembleDebug UP-TO-DATE
+> Task :app:assembleDebug
 
-BUILD SUCCESSFUL in 409ms
-38 actionable tasks: 3 executed, 35 up-to-date
+BUILD SUCCESSFUL in 1s
+38 actionable tasks: 6 executed, 32 up-to-date

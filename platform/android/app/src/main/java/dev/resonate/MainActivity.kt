@@ -13,13 +13,20 @@ import androidx.activity.result.contract.ActivityResultContracts
 import android.Manifest
 import android.content.pm.PackageManager
 import android.media.projection.MediaProjectionManager
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.resonate.core.AapBridge
 import dev.resonate.core.AapListener
 import dev.resonate.core.AirPodsConnection
@@ -45,6 +52,8 @@ class MainActivity : ComponentActivity(), AapListener {
     private var battery by mutableStateOf("—")
     private var ancBlocked by mutableStateOf(false)
     private var capturing by mutableStateOf(false)
+    private var connectedTo by mutableStateOf("")
+    private var volume by mutableStateOf(80f)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -77,7 +86,7 @@ class MainActivity : ComponentActivity(), AapListener {
             )
         )
 
-        setContent { MaterialTheme { Screen() } }
+        setContent { ResonateTheme { Screen() } }
     }
 
     // The projection consent dialog. Its result is only valid for one
@@ -119,122 +128,214 @@ class MainActivity : ComponentActivity(), AapListener {
         var playing by remember { mutableStateOf(false) }
         var manual by remember { mutableStateOf("") }
 
-        Column(Modifier.fillMaxSize().padding(16.dp)) {
-            Text("Receivers", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(8.dp))
+        val ready = state == SessionState.READY || state == SessionState.STREAMING
 
-            if (receivers.isEmpty()) Text("Searching…")
-            receivers.forEach { (name, address, port) ->
-                ListItem(
-                    headlineContent = { Text(name) },
-                    supportingContent = { Text("$address:$port") },
-                    modifier = Modifier.clickableRow { service?.connect(address, port) },
-                )
-            }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Brush.verticalGradient(listOf(Ink.Base, Color(0xFF101722))))
+        ) {
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp)
+                    .padding(top = 28.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+            ) {
+                Column {
+                    Text(
+                        "Resonate",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Ink.Text,
+                        letterSpacing = (-0.5).sp,
+                    )
+                    Text(
+                        "Phone audio, on the good speakers",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Ink.Muted,
+                    )
+                }
 
-            // Discovery is a convenience, not a requirement: a receiver whose
-            // mDNS replies never reach this phone (different Wi-Fi band, a
-            // router that will not forward multicast across it) still accepts
-            // a plain TCP connection on 7000. Typing the address skips mDNS
-            // entirely.
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(
-                    value = manual,
-                    onValueChange = { manual = it },
-                    label = { Text("Address") },
-                    placeholder = { Text("192.168.1.x") },
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(8.dp))
-                Button(
-                    enabled = manual.isNotBlank(),
-                    onClick = {
-                        val host = manual.trim().substringBefore(':')
-                        val p = manual.trim().substringAfter(':', "7000")
-                            .toIntOrNull() ?: 7000
-                        service?.connect(host, p)
-                    },
-                ) { Text("Connect") }
-            }
+                StatusHero(state = state, target = connectedTo, detail = detail)
 
-            Spacer(Modifier.height(16.dp))
-            Text("Status: ${state.name.lowercase()}${if (detail.isEmpty()) "" else " — $detail"}")
-
-            if (state == SessionState.PAIRING_REQUIRED) {
-                Spacer(Modifier.height(8.dp))
-                OutlinedTextField(
-                    value = pin,
-                    onValueChange = { pin = it },
-                    label = { Text("PIN shown on the speaker") },
-                )
-                Button(onClick = { service?.pairWithPin(pin) }) { Text("Pair") }
-            }
-
-            // End-to-end check: a tone needs no decoder and no file access,
-            // so if this plays, the whole negotiation and audio path work.
-            if (state == SessionState.READY || state == SessionState.STREAMING) {
-                Spacer(Modifier.height(12.dp))
-                Row {
-                    Button(onClick = {
-                        if (playing) {
-                            service?.stopTone()
-                            playing = false
-                        } else {
-                            playing = service?.startTone() == true
+                if (ready) {
+                    Panel {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            SectionLabel("Volume", Modifier.weight(1f))
+                            Text(
+                                "${volume.toInt()}%",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = Ink.Amber,
+                            )
                         }
-                    }) { Text(if (playing) "Stop tone" else "Play test tone") }
-                    Spacer(Modifier.width(8.dp))
-                    Button(onClick = { service?.setVolume(80) }) { Text("Vol 80%") }
-                }
-                Spacer(Modifier.height(8.dp))
-                Button(onClick = {
-                    if (capturing) {
-                        service?.stopCapture()
-                        capturing = false
-                    } else {
-                        startPhoneAudio()
+                        Slider(
+                            value = volume,
+                            onValueChange = { volume = it },
+                            onValueChangeFinished = { service?.setVolume(volume.toInt()) },
+                            valueRange = 0f..100f,
+                        )
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Button(
+                                modifier = Modifier.weight(1f),
+                                onClick = {
+                                    if (playing) {
+                                        service?.stopTone()
+                                        playing = false
+                                    } else {
+                                        playing = service?.startTone() == true
+                                    }
+                                },
+                            ) { Text(if (playing) "Stop tone" else "Test tone") }
+
+                            FilledTonalButton(
+                                modifier = Modifier.weight(1f),
+                                onClick = {
+                                    if (capturing) {
+                                        service?.stopCapture()
+                                        capturing = false
+                                    } else {
+                                        startPhoneAudio()
+                                    }
+                                },
+                            ) { Text(if (capturing) "Stop audio" else "Phone audio") }
+                        }
+
+                        if (capturing) {
+                            Text(
+                                "Capture copies the audio rather than moving it, " +
+                                    "so turn the phone's own volume down.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Ink.Muted,
+                            )
+                        }
                     }
-                }) {
-                    Text(if (capturing) "Stop phone audio" else "Stream phone audio")
                 }
-                Text(
-                    "Plays whatever another app is playing. Turn the phone's " +
-                        "own volume down -- capture copies the audio, it does " +
-                        "not move it.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
 
-            Spacer(Modifier.height(24.dp))
-            HorizontalDivider()
-            Spacer(Modifier.height(16.dp))
-
-            Text("AirPods", style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(8.dp))
-            Text("Battery: $battery")
-            Text("Noise control: ${noise?.name?.lowercase() ?: "unknown"}")
-
-            if (ancBlocked) {
-                Spacer(Modifier.height(8.dp))
-                Card {
-                    Column(Modifier.padding(12.dp)) {
-                        Text(getString(R.string.anc_blocked_title))
-                        Spacer(Modifier.height(4.dp))
-                        Text(getString(R.string.anc_blocked_body))
+                if (state == SessionState.PAIRING_REQUIRED) {
+                    Panel {
+                        SectionLabel("Pairing")
+                        Text(
+                            "Enter the code shown on the speaker.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Ink.Muted,
+                        )
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            OutlinedTextField(
+                                value = pin,
+                                onValueChange = { pin = it },
+                                singleLine = true,
+                                label = { Text("PIN") },
+                                modifier = Modifier.weight(1f),
+                            )
+                            Button(onClick = { service?.pairWithPin(pin) }) { Text("Pair") }
+                        }
                     }
                 }
-            }
 
-            Spacer(Modifier.height(8.dp))
-            Row {
-                Button(onClick = { connectAirPods() }) { Text("Connect AirPods") }
-                Spacer(Modifier.width(8.dp))
-                Button(
-                    enabled = !ancBlocked,
-                    onClick = { noise = aap?.cycleNoiseControl() },
-                ) { Text("Cycle ANC") }
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        SectionLabel("Speakers", Modifier.weight(1f))
+                        if (state == SessionState.DISCOVERING) {
+                            Text(
+                                "scanning",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = Ink.Mint,
+                            )
+                        }
+                    }
+
+                    if (receivers.isEmpty()) {
+                        Panel {
+                            Text(
+                                "Nothing found yet. Some speakers never answer a " +
+                                    "scan across Wi-Fi bands -- type the address below.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Ink.Muted,
+                            )
+                        }
+                    }
+
+                    receivers.forEach { (name, address, port) ->
+                        ReceiverCard(
+                            name = name,
+                            address = address,
+                            port = port,
+                            selected = connectedTo == name,
+                            onClick = {
+                                connectedTo = name
+                                service?.connect(address, port)
+                            },
+                        )
+                    }
+                }
+
+                Panel {
+                    SectionLabel("Connect by address")
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        OutlinedTextField(
+                            value = manual,
+                            onValueChange = { manual = it },
+                            label = { Text("IP address") },
+                            placeholder = { Text("192.168.1.68") },
+                            singleLine = true,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Button(
+                            enabled = manual.isNotBlank(),
+                            onClick = {
+                                val host = manual.trim().substringBefore(':')
+                                val p = manual.trim().substringAfter(':', "7000")
+                                    .toIntOrNull() ?: 7000
+                                connectedTo = host
+                                service?.connect(host, p)
+                            },
+                        ) { Text("Go") }
+                    }
+                }
+
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionLabel("AirPods")
+                    Panel {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Pill(battery, Ink.Mint)
+                            Pill(noise?.name?.lowercase() ?: "unknown", Ink.Muted)
+                        }
+
+                        if (ancBlocked) {
+                            Text(
+                                getString(R.string.anc_blocked_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = Ink.Danger,
+                            )
+                            Text(
+                                getString(R.string.anc_blocked_body),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = Ink.Muted,
+                            )
+                        }
+
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            FilledTonalButton(
+                                modifier = Modifier.weight(1f),
+                                onClick = { connectAirPods() },
+                            ) { Text("Connect") }
+                            OutlinedButton(
+                                modifier = Modifier.weight(1f),
+                                enabled = !ancBlocked,
+                                onClick = { noise = aap?.cycleNoiseControl() },
+                            ) { Text("Cycle ANC") }
+                        }
+                    }
+                }
             }
         }
     }

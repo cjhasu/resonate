@@ -2,6 +2,8 @@
 
 #include "core/airplay/dnssd/mdns_browser.h"
 
+#include <algorithm>
+
 #include <arpa/inet.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -102,7 +104,13 @@ bool MdnsBrowser::open_socket() {
       if (::setsockopt(fd_, IPPROTO_IP, IP_ADD_MEMBERSHIP, &mreq,
                        sizeof(mreq)) == 0) {
         ++joined;
-        if (send_if_.s_addr == 0) send_if_ = sin->sin_addr;
+        if (send_if_.s_addr == 0) {
+          send_if_ = sin->sin_addr;
+          if (ifa->ifa_netmask != nullptr) {
+            send_mask_ =
+                reinterpret_cast<const sockaddr_in*>(ifa->ifa_netmask)->sin_addr;
+          }
+        }
         RS_INFO("joined mDNS group on %s (%s)", ifa->ifa_name,
                 inet_ntoa(sin->sin_addr));
       } else if (errno != EADDRINUSE) {
@@ -208,6 +216,93 @@ void MdnsBrowser::send_queries(bool unicast) {
   if (n < 0) RS_DEBUG("sendto: %s", strerror(errno));
 }
 
+// Asks every address on this subnet directly, instead of waiting to be told.
+//
+// Multicast is the whole premise of mDNS and it is not dependable on consumer
+// Wi-Fi: an access point that does not relay multicast between its own bands,
+// or between wired and wireless, leaves a receiver perfectly reachable by
+// unicast yet never heard from. A HomePod on 2.4 GHz is invisible to a phone
+// on 5 GHz for exactly this reason while answering a direct connection in 5 ms.
+//
+// RFC 6762 allows a one-shot query straight to a host's port 5353, and Apple
+// receivers answer it. So we ask each address in turn. A /24 is 254 small
+// packets -- a few kilobytes once per browse -- which is cheaper than the
+// multicast traffic we already generate. Anything larger than a /24 is left
+// alone: sweeping a /16 would be 65k packets and is nobody's idea of polite.
+void MdnsBrowser::sweep_unicast() {
+  if (send_if_.s_addr == 0 || send_mask_.s_addr == 0) return;
+
+  const uint32_t mask = ntohl(send_mask_.s_addr);
+  const uint32_t hosts = ~mask;
+  if (hosts > 255) {
+    RS_DEBUG("subnet wider than /24; skipping the unicast sweep");
+    return;
+  }
+
+  const int out = query_fd_ >= 0 ? query_fd_ : fd_;
+  if (out < 0) return;
+
+  const Bytes q = build_query(
+      {
+          {kAirplayService, RecordType::kPtr},
+          {kRaopService, RecordType::kPtr},
+      },
+      true);
+
+  const uint32_t self = ntohl(send_if_.s_addr);
+  const uint32_t network = self & mask;
+  int sent = 0;
+  for (uint32_t host = 1; host < hosts; ++host) {
+    const uint32_t target = network | host;
+    if (target == self) continue;
+
+    sockaddr_in dest{};
+    dest.sin_family = AF_INET;
+    dest.sin_addr.s_addr = htonl(target);
+    dest.sin_port = htons(kMdnsPort);
+    if (::sendto(out, q.data(), q.size(), 0,
+                 reinterpret_cast<sockaddr*>(&dest), sizeof(dest)) >= 0) {
+      ++sent;
+    }
+  }
+  RS_INFO("unicast sweep: asked %d addresses on this subnet directly", sent);
+}
+
+void MdnsBrowser::send_address_queries() {
+  std::vector<std::string> hosts;
+  {
+    std::lock_guard<std::mutex> lock(mu_);
+    hosts.swap(pending_hosts_);
+  }
+  if (hosts.empty()) return;
+
+  const int out = query_fd_ >= 0 ? query_fd_ : fd_;
+  if (out < 0) return;
+
+  sockaddr_in dest{};
+  dest.sin_family = AF_INET;
+  dest.sin_addr.s_addr = inet_addr(kMdnsGroupV4);
+  dest.sin_port = htons(kMdnsPort);
+
+  for (const auto& host : hosts) {
+    // A first, then AAAA: merge_records prefers IPv4 when both answer, and
+    // asking for both in one question would bind us to the order they arrive.
+    const Bytes q = build_query(
+        {
+            {host, RecordType::kA},
+            {host, RecordType::kAaaa},
+        },
+        true);
+    const ssize_t n = ::sendto(out, q.data(), q.size(), 0,
+                               reinterpret_cast<sockaddr*>(&dest), sizeof(dest));
+    if (n < 0) {
+      RS_DEBUG("address query for %s: %s", host.c_str(), strerror(errno));
+    } else {
+      RS_INFO("asking for the address of %s", host.c_str());
+    }
+  }
+}
+
 void MdnsBrowser::handle_packet(const uint8_t* data, size_t len) {
   auto msg = parse(data, len);
   if (!msg || !msg->is_response() || msg->answers.empty()) return;
@@ -222,13 +317,21 @@ void MdnsBrowser::handle_packet(const uint8_t* data, size_t len) {
 
     airplay::merge_records(msg->answers, receivers_);
 
-    // Log EVERY instance we know of, usable or not. An instance that answers
-    // with PTR/SRV/TXT but no A record never reaches the callback, and
-    // without this line that is indistinguishable from silence.
+    // An instance can answer with PTR/SRV/TXT and no A record: DNS-SD is
+    // three lookups, and nothing obliges a responder to volunteer the third.
+    // Queue the SRV target so the browse thread asks for it by name --
+    // without that, such an instance is known, addressless, and silently
+    // dropped forever. This is what hid the HomePod from discovery while it
+    // answered a direct connection perfectly well.
     for (const auto& kv : receivers_) {
-      if (!kv.second.usable()) {
-        RS_INFO("instance %s known but not usable (addr='%s' port=%d)",
-                kv.first.c_str(), kv.second.address.c_str(), kv.second.port);
+      if (kv.second.usable()) continue;
+      const std::string& host = kv.second.hostname;
+      if (host.empty()) continue;
+      if (std::find(pending_hosts_.begin(), pending_hosts_.end(), host) ==
+          pending_hosts_.end()) {
+        pending_hosts_.push_back(host);
+        RS_INFO("instance %s has no address; will resolve %s",
+                kv.first.c_str(), host.c_str());
       }
     }
 
@@ -273,12 +376,25 @@ void MdnsBrowser::run() {
       // so while we hold 5353 a multicast reply always reaches us. On an
       // ephemeral port the reverse holds: replies to 5353 are not ours to
       // receive, and only a unicast answer comes back.
-      (void)first;
+      // A receiver that answers multicast is found within a second; the
+      // sweep is for the ones that never answer it. Run it on the first
+      // query and on each explicit refresh, not on the backed-off repeats,
+      // which would turn a quiet fallback into a subnet scan every minute.
+      const bool sweep = first || swept_once_ == false;
       send_queries(true);
+      if (sweep) {
+        sweep_unicast();
+        swept_once_ = true;
+      }
       first = false;
       next_query = now + std::chrono::milliseconds(backoff_ms);
       if (backoff_ms < 60000) backoff_ms *= 2;
     }
+
+    // Resolve pending SRV targets promptly. The browse query backs off to a
+    // minute between tries; an address we are already waiting on should not
+    // inherit that delay, and this returns at once when nothing is queued.
+    send_address_queries();
 
     // Both sockets carry answers: unicast replies arrive on the querier,
     // unprompted announcements on the 5353 listener.
@@ -341,7 +457,10 @@ void MdnsBrowser::stop() {
   }
 }
 
-void MdnsBrowser::query_now() { query_requested_.store(true); }
+void MdnsBrowser::query_now() {
+  swept_once_ = false;  // an explicit refresh sweeps again
+  query_requested_.store(true);
+}
 
 std::vector<airplay::Receiver> MdnsBrowser::receivers() const {
   std::lock_guard<std::mutex> lock(mu_);
