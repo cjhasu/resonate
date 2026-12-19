@@ -1,0 +1,12 @@
+--------- beginning of main
+12-19 12:13:22.849 17439 17439 I session : state -> discovering
+12-19 12:13:33.380 17439 17439 I session : state -> idle
+12-19 12:13:33.382 17439 17439 I session : state -> connecting
+12-19 12:13:33.412 17439 17439 I rtsp    : connected to 192.168.1.68:7000
+12-19 12:13:33.602 17439 17439 I rtsp    : transient pairing complete; channel encrypted
+12-19 12:13:33.602 17439 17439 I session : state -> ready
+12-19 12:13:34.502 17439 17439 I stream  : local ports timing=54388 control=55305 data=57394
+12-19 12:13:34.502 17439 17439 I stream  : NTP timing responder live on port 54388
+12-19 12:13:35.011 17439 17439 I session : state -> streaming
+12-19 12:13:35.013 17439 18285 I stream  : sync[0] dest=192.168.1.68:60524 rtp=66150 delayed=0 ntp=0xeed0a6170357a355 (ptp=0 has_offset=0)
+12-19 12:13:35.013 17439 18285 I stream  : audio[0] dest=192.168.1.68:57125 len=1444 head=80e0787b00010266c233e016 tail=0000000000000000

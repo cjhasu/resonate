@@ -60,7 +60,13 @@ class MdnsBrowser {
   void handle_packet(const uint8_t* data, size_t len);
   void set_error(const std::string& err);
 
+  // Listener on port 5353: receives multicast announcements. Shared with the
+  // system responder, so not every multicast datagram reaches it.
   int fd_ = -1;
+  // Querier on an ephemeral port of its own. Queries go out from here with
+  // the QU bit set, so the unicast replies land on a port nothing else holds
+  // and cannot be handed to another socket. See open_socket().
+  int query_fd_ = -1;
   // The interface we joined the group on; queries go out from it too.
   in_addr send_if_{};
   std::atomic<bool> running_{false};

@@ -10,6 +10,7 @@
 #include <netinet/in.h>
 #include <string.h>
 #include <sys/socket.h>
+#include <sys/select.h>
 #include <sys/time.h>
 #include <unistd.h>
 
@@ -139,11 +140,57 @@ bool MdnsBrowser::open_socket() {
   tv.tv_sec = 0;
   tv.tv_usec = 250000;
   ::setsockopt(fd_, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+
+  // A second socket, on an ephemeral port, used only to ASK.
+  //
+  // Queries carry the QU bit, so receivers answer by unicast to the port the
+  // query came from. Sending those queries from fd_ loses answers: port 5353
+  // is shared with the system responder through SO_REUSEPORT, and the kernel
+  // hands each inbound unicast datagram to exactly one socket of the group,
+  // chosen by hashing the 4-tuple. The hash covers the source address, so the
+  // loss is per-receiver and total -- a HomePod whose hash lands on mdnsd is
+  // invisible forever while other speakers answer normally. That is not a
+  // theory: it is what hid "Main Bedroom" while the TV and the Mac appeared.
+  //
+  // Nothing else holds this port, so its replies cannot be taken. fd_ stays
+  // on 5353 for the multicast announcements receivers send unprompted.
+  query_fd_ = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+  if (query_fd_ < 0) {
+    RS_WARN("query socket: %s; falling back to asking from 5353",
+            strerror(errno));
+  } else {
+    sockaddr_in qaddr{};
+    qaddr.sin_family = AF_INET;
+    qaddr.sin_addr.s_addr = htonl(INADDR_ANY);
+    qaddr.sin_port = 0;  // kernel picks
+    if (::bind(query_fd_, reinterpret_cast<sockaddr*>(&qaddr),
+               sizeof(qaddr)) < 0) {
+      RS_WARN("query bind: %s", strerror(errno));
+      ::close(query_fd_);
+      query_fd_ = -1;
+    } else {
+      if (send_if_.s_addr != 0) {
+        ::setsockopt(query_fd_, IPPROTO_IP, IP_MULTICAST_IF, &send_if_,
+                     sizeof(send_if_));
+      }
+      ::setsockopt(query_fd_, IPPROTO_IP, IP_MULTICAST_TTL, &ttl, sizeof(ttl));
+      ::setsockopt(query_fd_, IPPROTO_IP, IP_MULTICAST_LOOP, &loop,
+                   sizeof(loop));
+      ::setsockopt(query_fd_, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
+      sockaddr_in got{};
+      socklen_t got_len = sizeof(got);
+      if (::getsockname(query_fd_, reinterpret_cast<sockaddr*>(&got),
+                        &got_len) == 0) {
+        RS_INFO("mDNS querier on port %d", ntohs(got.sin_port));
+      }
+    }
+  }
   return true;
 }
 
 void MdnsBrowser::send_queries(bool unicast) {
-  if (fd_ < 0) return;
+  const int out = query_fd_ >= 0 ? query_fd_ : fd_;
+  if (out < 0) return;
   const Bytes q = build_query(
       {
           {kAirplayService, RecordType::kPtr},
@@ -156,7 +203,7 @@ void MdnsBrowser::send_queries(bool unicast) {
   dest.sin_addr.s_addr = inet_addr(kMdnsGroupV4);
   dest.sin_port = htons(kMdnsPort);
 
-  const ssize_t n = ::sendto(fd_, q.data(), q.size(), 0,
+  const ssize_t n = ::sendto(out, q.data(), q.size(), 0,
                              reinterpret_cast<sockaddr*>(&dest), sizeof(dest));
   if (n < 0) RS_DEBUG("sendto: %s", strerror(errno));
 }
@@ -174,6 +221,16 @@ void MdnsBrowser::handle_packet(const uint8_t* data, size_t len) {
     for (const auto& kv : receivers_) before[kv.first] = kv.second.describe();
 
     airplay::merge_records(msg->answers, receivers_);
+
+    // Log EVERY instance we know of, usable or not. An instance that answers
+    // with PTR/SRV/TXT but no A record never reaches the callback, and
+    // without this line that is indistinguishable from silence.
+    for (const auto& kv : receivers_) {
+      if (!kv.second.usable()) {
+        RS_INFO("instance %s known but not usable (addr='%s' port=%d)",
+                kv.first.c_str(), kv.second.address.c_str(), kv.second.port);
+      }
+    }
 
     for (const auto& kv : receivers_) {
       if (!kv.second.usable()) continue;
@@ -202,11 +259,20 @@ void MdnsBrowser::run() {
   while (running_.load()) {
     const auto now = std::chrono::steady_clock::now();
     if (now >= next_query || query_requested_.exchange(false)) {
-      // Always set the QU bit, not just on the first query. Sharing port
-      // 5353 with the system responder via SO_REUSEPORT means the kernel
-      // hands each inbound multicast packet to only one socket, and that is
-      // usually mDNSResponder -- so a multicast reply may never reach us.
-      // A unicast reply is addressed to this socket and always does.
+      // The QU (unicast-response) bit is set ONLY when we failed to get port
+      // 5353, and this is the opposite of what it looks like it should be.
+      //
+      // SO_REUSEPORT load-balances *unicast* datagrams: the kernel hashes the
+      // 4-tuple and hands the packet to exactly one socket in the group. With
+      // the system responder sharing 5353, a unicast reply is therefore as
+      // likely to go to mdnsd as to us -- and because the hash is over the
+      // source address, it fails *consistently per device*. That is what hid
+      // the HomePod while leaving other receivers visible.
+      //
+      // Multicast is delivered to every socket in the group that joined it,
+      // so while we hold 5353 a multicast reply always reaches us. On an
+      // ephemeral port the reverse holds: replies to 5353 are not ours to
+      // receive, and only a unicast answer comes back.
       (void)first;
       send_queries(true);
       first = false;
@@ -214,16 +280,42 @@ void MdnsBrowser::run() {
       if (backoff_ms < 60000) backoff_ms *= 2;
     }
 
-    sockaddr_in from{};
-    socklen_t from_len = sizeof(from);
-    const ssize_t n = ::recvfrom(fd_, buf.data(), buf.size(), 0,
-                                 reinterpret_cast<sockaddr*>(&from), &from_len);
-    if (n > 0) {
-      handle_packet(buf.data(), static_cast<size_t>(n));
-    } else if (n < 0 && errno != EAGAIN && errno != EWOULDBLOCK &&
-               errno != EINTR) {
-      set_error(std::string("recvfrom: ") + strerror(errno));
+    // Both sockets carry answers: unicast replies arrive on the querier,
+    // unprompted announcements on the 5353 listener.
+    fd_set rfds;
+    FD_ZERO(&rfds);
+    FD_SET(fd_, &rfds);
+    int maxfd = fd_;
+    if (query_fd_ >= 0) {
+      FD_SET(query_fd_, &rfds);
+      if (query_fd_ > maxfd) maxfd = query_fd_;
+    }
+    timeval sel{};
+    sel.tv_sec = 0;
+    sel.tv_usec = 250000;
+    const int ready = ::select(maxfd + 1, &rfds, nullptr, nullptr, &sel);
+    if (ready < 0) {
+      if (errno == EINTR) continue;
+      set_error(std::string("select: ") + strerror(errno));
       break;
+    }
+    if (ready == 0) continue;
+
+    for (int fd : {fd_, query_fd_}) {
+      if (fd < 0 || !FD_ISSET(fd, &rfds)) continue;
+      sockaddr_in from{};
+      socklen_t from_len = sizeof(from);
+      const ssize_t n = ::recvfrom(fd, buf.data(), buf.size(), 0,
+                                   reinterpret_cast<sockaddr*>(&from),
+                                   &from_len);
+      if (n > 0) {
+        handle_packet(buf.data(), static_cast<size_t>(n));
+      } else if (n < 0 && errno != EAGAIN && errno != EWOULDBLOCK &&
+                 errno != EINTR) {
+        set_error(std::string("recvfrom: ") + strerror(errno));
+        running_.store(false);
+        break;
+      }
     }
   }
 }
@@ -242,6 +334,10 @@ void MdnsBrowser::stop() {
   if (fd_ >= 0) {
     ::close(fd_);
     fd_ = -1;
+  }
+  if (query_fd_ >= 0) {
+    ::close(query_fd_);
+    query_fd_ = -1;
   }
 }
 

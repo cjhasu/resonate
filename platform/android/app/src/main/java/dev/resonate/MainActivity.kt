@@ -17,6 +17,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.resonate.core.AapBridge
@@ -116,6 +117,7 @@ class MainActivity : ComponentActivity(), AapListener {
     private fun Screen() {
         var pin by remember { mutableStateOf("") }
         var playing by remember { mutableStateOf(false) }
+        var manual by remember { mutableStateOf("") }
 
         Column(Modifier.fillMaxSize().padding(16.dp)) {
             Text("Receivers", style = MaterialTheme.typography.titleMedium)
@@ -128,6 +130,33 @@ class MainActivity : ComponentActivity(), AapListener {
                     supportingContent = { Text("$address:$port") },
                     modifier = Modifier.clickableRow { service?.connect(address, port) },
                 )
+            }
+
+            // Discovery is a convenience, not a requirement: a receiver whose
+            // mDNS replies never reach this phone (different Wi-Fi band, a
+            // router that will not forward multicast across it) still accepts
+            // a plain TCP connection on 7000. Typing the address skips mDNS
+            // entirely.
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                OutlinedTextField(
+                    value = manual,
+                    onValueChange = { manual = it },
+                    label = { Text("Address") },
+                    placeholder = { Text("192.168.1.x") },
+                    singleLine = true,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(8.dp))
+                Button(
+                    enabled = manual.isNotBlank(),
+                    onClick = {
+                        val host = manual.trim().substringBefore(':')
+                        val p = manual.trim().substringAfter(':', "7000")
+                            .toIntOrNull() ?: 7000
+                        service?.connect(host, p)
+                    },
+                ) { Text("Connect") }
             }
 
             Spacer(Modifier.height(16.dp))

@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.net.wifi.WifiManager
@@ -45,7 +46,16 @@ class PlaybackService : Service(), AirPlayListener {
     override fun onCreate() {
         super.onCreate()
         createChannel()
-        startForeground(NOTIFICATION_ID, buildNotification("Idle"))
+        // Only mediaPlayback here. The manifest also declares mediaProjection,
+        // and the untyped startForeground() asserts *every* declared type --
+        // which Android 14+ validates against a live screen-capture consent
+        // token. At onCreate there is none, so that call threw a
+        // SecurityException and the service died before it ever ran.
+        startForeground(
+            NOTIFICATION_ID,
+            buildNotification("Idle"),
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK,
+        )
 
         val wifi = getSystemService(Context.WIFI_SERVICE) as WifiManager
         multicastLock = wifi.createMulticastLock("resonate-mdns").apply {
@@ -107,8 +117,19 @@ class PlaybackService : Service(), AirPlayListener {
     fun startCapture(resultCode: Int, data: Intent): Boolean {
         val b = bridge ?: return false
         stopCapture()
+        // The user has just granted the projection, so the service may now
+        // claim the mediaProjection type. It has to claim it *before* the
+        // projection is used, or createVirtualDisplay/AudioRecord fails.
+        setServiceType(
+            "Capturing phone audio",
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK or
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION,
+        )
         val mgr = getSystemService(MediaProjectionManager::class.java)
-        val projection = mgr.getMediaProjection(resultCode, data) ?: return false
+        val projection = mgr.getMediaProjection(resultCode, data) ?: run {
+            demoteToPlayback()
+            return false
+        }
         // Android stops a projection when the user revokes it; without a
         // callback registered, newer releases throw on creation.
         projection.registerCallback(object : MediaProjection.Callback() {
@@ -120,14 +141,26 @@ class PlaybackService : Service(), AirPlayListener {
         capture = CaptureFeeder(projection, b)
         if (capture?.start() != true) {
             capture = null
+            demoteToPlayback()
             return false
         }
         return true
     }
 
     fun stopCapture() {
+        val had = capture != null
         capture?.stop()
         capture = null
+        if (had) demoteToPlayback()
+    }
+
+    /** Drops the mediaProjection claim once capture is over. */
+    private fun demoteToPlayback() =
+        setServiceType("Idle", ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+
+    private fun setServiceType(text: String, type: Int) {
+        runCatching { startForeground(NOTIFICATION_ID, buildNotification(text), type) }
+            .onFailure { Log.e(TAG, "startForeground(type=$type) failed", it) }
     }
 
     override fun onState(state: Int, detail: String) {

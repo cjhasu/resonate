@@ -1,0 +1,84 @@
+--------- beginning of main
+12-19 11:53:50.801 25821 25821 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:53:50.801 25821 25821 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:53:50.801 25821 25821 I PlaybackService: state=DISCOVERING 
+12-19 11:53:52.198 25821 26149 I mdns    : found I0lKN0X8n14AAA 192.168.1.69:53601 [airplay1]
+12-19 11:53:52.199 25821 26149 I PlaybackService: found I0lKN0X8n14AAA at 192.168.1.69:53601 homepod=false
+12-19 11:54:09.778 26485 26485 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:54:09.778 26485 26485 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:54:09.778 26485 26485 I PlaybackService: state=DISCOVERING 
+12-19 11:54:21.212 26734 26734 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:54:21.212 26734 26734 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:54:21.213 26734 26734 I PlaybackService: state=DISCOVERING 
+12-19 11:54:31.380 26985 26985 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:54:31.380 26985 26985 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:54:31.380 26985 26985 I PlaybackService: state=DISCOVERING 
+12-19 11:54:32.410 26985 27046 I mdns    : found I0lKN0X8n14AAA 192.168.1.69:53601 [airplay1]
+12-19 11:54:32.411 26985 27046 I PlaybackService: found I0lKN0X8n14AAA at 192.168.1.69:53601 homepod=false
+12-19 11:55:00.633 26985 26985 I PlaybackService: state=IDLE 
+12-19 11:55:00.636 26985 26985 I PlaybackService: state=CONNECTING 
+12-19 11:55:05.656 26985 26985 I PlaybackService: state=PAIRING_REQUIRED receiver needs pairing; enter the PIN it displays
+12-19 11:55:05.682 26985 26985 I PlaybackService: state=IDLE 
+12-19 11:55:05.683 26985 26985 I PlaybackService: state=CONNECTING 
+12-19 11:55:10.690 26985 26985 I PlaybackService: state=PAIRING_REQUIRED receiver needs pairing; enter the PIN it displays
+12-19 11:55:10.697 26985 26985 I PlaybackService: state=IDLE 
+12-19 11:55:10.698 26985 26985 I PlaybackService: state=CONNECTING 
+12-19 11:55:15.704 26985 26985 I PlaybackService: state=PAIRING_REQUIRED receiver needs pairing; enter the PIN it displays
+12-19 11:55:30.382 27594 27594 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:55:30.382 27594 27594 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:55:30.382 27594 27594 I PlaybackService: state=DISCOVERING 
+12-19 11:55:32.428 27594 27732 I mdns    : found I0lKN0X8n14AAA 192.168.1.69:53601 [airplay1]
+12-19 11:55:32.428 27594 27732 I PlaybackService: found I0lKN0X8n14AAA at 192.168.1.69:53601 homepod=false
+12-19 11:55:53.388 27594 27594 I PlaybackService: state=IDLE 
+12-19 11:55:53.391 27594 27594 I PlaybackService: state=CONNECTING 
+12-19 11:55:58.406 27594 27594 I PlaybackService: state=PAIRING_REQUIRED receiver needs pairing; enter the PIN it displays
+12-19 11:55:58.425 27594 27594 I PlaybackService: state=IDLE 
+12-19 11:55:58.426 27594 27594 I PlaybackService: state=CONNECTING 
+12-19 11:56:03.433 27594 27594 I PlaybackService: state=PAIRING_REQUIRED receiver needs pairing; enter the PIN it displays
+12-19 11:58:00.683 29127 29127 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:58:00.683 29127 29127 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:58:00.683 29127 29127 I mdns    : mDNS querier on port 57242
+12-19 11:58:00.683 29127 29127 I PlaybackService: state=DISCOVERING 
+12-19 11:58:00.727 29127 29191 I mdns    : found [LG] webOS TV OLED55C5XLA (OLED55C5XLA.DTRQLJL) 192.168.1.70:7000 [airplay2,buffered,ptp]
+12-19 11:58:00.728 29127 29191 I PlaybackService: found [LG] webOS TV OLED55C5XLA at 192.168.1.70:7000 homepod=false
+12-19 11:58:01.057 29127 29191 I mdns    : found sumit’s MacBook Pro 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 11:58:01.057 29127 29191 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:58:01.058 29127 29191 I mdns    : found sumit’s MacBook Pro (Mac16,1) 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 11:58:01.058 29127 29191 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:58:04.324 29127 29191 I mdns    : found I0I0Wln8n14AAA 192.168.1.71:53601 [airplay1]
+12-19 11:58:04.325 29127 29191 I PlaybackService: found I0I0Wln8n14AAA at 192.168.1.71:53601 homepod=false
+12-19 11:58:06.860 29127 29191 I mdns    : found I0lKN0X8n14AAA 192.168.1.69:53601 [airplay1]
+12-19 11:58:06.861 29127 29191 I PlaybackService: found I0lKN0X8n14AAA at 192.168.1.69:53601 homepod=false
+12-19 11:58:12.374 29127 29191 I mdns    : found OLED55C5XLA.DTRQLJL-0356da2f1c5e84cbc9a671057156f861 192.168.1.70:8009 [airplay1]
+12-19 11:58:12.375 29127 29191 I PlaybackService: found OLED55C5XLA.DTRQLJL-0356da2f1c5e84cbc9a671057156f861 at 192.168.1.70:8009 homepod=false
+12-19 11:58:27.557 29127 29127 I PlaybackService: state=IDLE 
+12-19 11:58:27.560 29127 29127 I PlaybackService: state=CONNECTING 
+12-19 11:58:32.579 29127 29127 I PlaybackService: state=PAIRING_REQUIRED receiver needs pairing; enter the PIN it displays
+12-19 11:59:01.109 29951 29951 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:59:01.109 29951 29951 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:59:01.109 29951 29951 I mdns    : mDNS querier on port 35782
+12-19 11:59:01.109 29951 29951 I PlaybackService: state=DISCOVERING 
+12-19 11:59:01.145 29951 29985 I mdns    : found [LG] webOS TV OLED55C5XLA (OLED55C5XLA.DTRQLJL) 192.168.1.70:7000 [airplay2,buffered,ptp]
+12-19 11:59:01.145 29951 29985 I PlaybackService: found [LG] webOS TV OLED55C5XLA at 192.168.1.70:7000 homepod=false
+12-19 11:59:01.153 29951 29985 I mdns    : found sumit’s MacBook Pro 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 11:59:01.153 29951 29985 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:59:01.154 29951 29985 I mdns    : found sumit’s MacBook Pro (Mac16,1) 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 11:59:01.154 29951 29985 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:59:29.013 30540 30540 I mdns    : joined mDNS group on wlan0 (192.168.1.69)
+12-19 11:59:29.013 30540 30540 I mdns    : mDNS: joined on 1 interface(s)
+12-19 11:59:29.013 30540 30540 I mdns    : mDNS querier on port 36671
+12-19 11:59:29.013 30540 30540 I PlaybackService: state=DISCOVERING 
+12-19 11:59:29.031 30540 30592 I mdns    : found [LG] webOS TV OLED55C5XLA (OLED55C5XLA.DTRQLJL) 192.168.1.70:7000 [airplay2,buffered,ptp]
+12-19 11:59:29.032 30540 30592 I PlaybackService: found [LG] webOS TV OLED55C5XLA at 192.168.1.70:7000 homepod=false
+12-19 11:59:29.040 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:29.040 30540 30592 I mdns    : found sumit’s MacBook Pro 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 11:59:29.040 30540 30592 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:59:29.041 30540 30592 I mdns    : found sumit’s MacBook Pro (Mac16,1) 192.168.1.67:7000 [airplay2,buffered,ptp]
+12-19 11:59:29.041 30540 30592 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:59:29.625 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:29.633 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:30.143 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:30.144 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:32.188 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:32.190 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)
+12-19 11:59:32.390 30540 30592 I mdns    : instance sumit’s MacBook Pro._device-info._tcp.local known but not usable (addr='' port=7000)

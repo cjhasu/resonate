@@ -461,7 +461,12 @@ bool Session::start_stream() {
     (void)rtsp_.exchange(fl);
   }
 
-  ring_->clear();
+  // Release the pacing thread. start() deliberately holds it: anything sent
+  // before RECORD is discarded by the receiver AND drains our buffer, so
+  // playback would open on an underrun. Without this call the thread stays
+  // parked forever and not one RTP packet is ever sent -- the session
+  // negotiates perfectly and the speaker sits in silence.
+  streamer_->begin_playback();
   set_state(SessionState::kStreaming);
   return true;
 }
@@ -488,7 +493,12 @@ void Session::stop_stream() {
 }
 
 size_t Session::push_audio(const int16_t* samples, size_t frames) {
-  return ring_->write(samples, frames);
+  // Straight into the streamer's own queue. Session used to own a ring
+  // buffer here, left from when start_stream() was a stub: push_audio filled
+  // it and nothing ever drained it, so every frame Android pushed was
+  // written into a buffer with no reader.
+  if (!streamer_) return 0;
+  return streamer_->push(samples, frames);
 }
 
 float Session::percent_to_db(int percent) {

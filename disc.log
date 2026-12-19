@@ -1,0 +1,9 @@
+--------- beginning of main
+12-19 11:47:58.070 18382 18382 I PlaybackService: state=DISCOVERING 
+12-19 11:47:58.115 18382 18417 I PlaybackService: found [LG] webOS TV OLED55C5XLA at 192.168.1.70:7000 homepod=false
+12-19 11:47:58.217 18382 18417 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:47:58.218 18382 18417 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:48:15.844 18623 18623 I PlaybackService: state=DISCOVERING 
+12-19 11:48:15.920 18623 18677 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:48:15.921 18623 18677 I PlaybackService: found sumit’s MacBook Pro at 192.168.1.67:7000 homepod=false
+12-19 11:48:15.947 18623 18677 I PlaybackService: found [LG] webOS TV OLED55C5XLA at 192.168.1.70:7000 homepod=false
