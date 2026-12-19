@@ -12,6 +12,7 @@ import android.media.projection.MediaProjectionManager
 import android.net.wifi.WifiManager
 import android.os.Binder
 import android.os.IBinder
+import android.os.PowerManager
 import android.util.Log
 import dev.resonate.core.AirPlayBridge
 import dev.resonate.core.AirPlayListener
@@ -39,6 +40,8 @@ class PlaybackService : Service(), AirPlayListener {
     private var multicastLock: WifiManager.MulticastLock? = null
     private var feeder: AudioFeeder? = null
     private var capture: CaptureFeeder? = null
+    private var wakeLock: PowerManager.WakeLock? = null
+    private var wifiLock: WifiManager.WifiLock? = null
 
     var onStateChanged: ((SessionState, String) -> Unit)? = null
     var onReceiver: ((String, String, Int, String) -> Unit)? = null
@@ -71,6 +74,7 @@ class PlaybackService : Service(), AirPlayListener {
     override fun onBind(intent: Intent?): IBinder = binder
 
     override fun onDestroy() {
+        releaseLocks()
         feeder?.stop()
         feeder = null
         capture?.stop()
@@ -87,6 +91,9 @@ class PlaybackService : Service(), AirPlayListener {
     fun pairWithPin(pin: String) = bridge?.pairWithPin(pin)
     fun setVolume(percent: Int) = bridge?.setVolumePercent(percent)
 
+    fun setAudioProfile(profile: AudioProfile) =
+        bridge?.setAudioProfile(profile.ordinal)
+
     /** Transport counters for the diagnostics screen. */
     fun stats(): Map<String, String> = bridge?.stats() ?: emptyMap()
 
@@ -99,8 +106,54 @@ class PlaybackService : Service(), AirPlayListener {
      * check: it exercises the whole negotiation and the audio path with no
      * decoder or file access in the way.
      */
+    /**
+     * Held only while audio is actually flowing.
+     *
+     * The foreground notification keeps the process alive, and that is all it
+     * does: it does not keep the CPU scheduled or the Wi-Fi radio out of power
+     * save. With the screen off, the pacing thread stops being run often
+     * enough and the radio starts batching frames; the receiver sees the
+     * stream stall, closes the RTSP session, and our next write comes back
+     * EPIPE -- which surfaces as "broken pipe".
+     *
+     * Acquired on demand rather than in onCreate: a wake lock held for the
+     * life of the service is a battery complaint waiting to happen.
+     */
+    private fun holdLocks() {
+        if (wakeLock != null) return
+        wakeLock = getSystemService(PowerManager::class.java)
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "resonate:stream")
+            .apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+
+        // LOW_LATENCY rather than HIGH_PERF: it asks the driver to stop
+        // batching as well as to stay awake, which is the half that was
+        // adding delay before the connection dropped.
+        val wifi = applicationContext.getSystemService(Context.WIFI_SERVICE) as WifiManager
+        wifiLock = wifi.createWifiLock(
+            WifiManager.WIFI_MODE_FULL_LOW_LATENCY,
+            "resonate:stream",
+        ).apply {
+            setReferenceCounted(false)
+            acquire()
+        }
+        Log.i(TAG, "wake and wifi locks held")
+    }
+
+    private fun releaseLocks() {
+        if (wakeLock == null && wifiLock == null) return
+        runCatching { wakeLock?.release() }
+        wakeLock = null
+        runCatching { wifiLock?.release() }
+        wifiLock = null
+        Log.i(TAG, "wake and wifi locks released")
+    }
+
     fun startTone(): Boolean {
         val b = bridge ?: return false
+        holdLocks()
         if (feeder == null) feeder = AudioFeeder(b)
         feeder?.startTone()
         return true
@@ -109,6 +162,7 @@ class PlaybackService : Service(), AirPlayListener {
     fun stopTone() {
         feeder?.stop()
         feeder = null
+        if (capture == null) releaseLocks()
     }
 
     /**
@@ -120,6 +174,7 @@ class PlaybackService : Service(), AirPlayListener {
     fun startCapture(resultCode: Int, data: Intent): Boolean {
         val b = bridge ?: return false
         stopCapture()
+        holdLocks()
         // The user has just granted the projection, so the service may now
         // claim the mediaProjection type. It has to claim it *before* the
         // projection is used, or createVirtualDisplay/AudioRecord fails.
@@ -155,6 +210,7 @@ class PlaybackService : Service(), AirPlayListener {
         capture?.stop()
         capture = null
         if (had) demoteToPlayback()
+        if (feeder == null) releaseLocks()
     }
 
     /** Drops the mediaProjection claim once capture is over. */

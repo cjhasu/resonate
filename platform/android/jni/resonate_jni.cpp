@@ -348,6 +348,23 @@ Java_dev_resonate_core_AirPlayBridge_nativeSetVolumePercent(JNIEnv*, jobject,
   return h->session->set_volume_db(db) ? JNI_TRUE : JNI_FALSE;
 }
 
+JNIEXPORT void JNICALL
+Java_dev_resonate_core_AirPlayBridge_nativeSetAudioProfile(JNIEnv*, jobject,
+                                                           jlong handle,
+                                                           jint profile) {
+  auto* h = airplay_from(handle);
+  if (!h) return;
+  h->session->set_audio_profile(static_cast<int>(profile));
+}
+
+JNIEXPORT jint JNICALL
+Java_dev_resonate_core_AirPlayBridge_nativeAudioProfile(JNIEnv*, jobject,
+                                                        jlong handle) {
+  auto* h = airplay_from(handle);
+  if (!h) return 0;
+  return static_cast<jint>(h->session->audio_profile());
+}
+
 JNIEXPORT jstring JNICALL
 Java_dev_resonate_core_AirPlayBridge_nativeStats(JNIEnv* env, jobject,
                                                 jlong handle) {

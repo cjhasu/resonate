@@ -27,6 +27,11 @@ class AirPlayBridge(deviceId: String, listener: AirPlayListener?) : AutoCloseabl
 
     fun startDiscovery(): Boolean = nativeStartDiscovery(handle)
 
+    /** Tone shaping, applied to every source. Index into AudioProfile. */
+    fun setAudioProfile(profile: Int) = nativeSetAudioProfile(handle, profile)
+
+    fun audioProfile(): Int = nativeAudioProfile(handle)
+
     /**
      * Transport counters as "key=value;key=value". A string rather than a
      * typed struct so a new counter needs no JNI signature change.
@@ -69,6 +74,8 @@ class AirPlayBridge(deviceId: String, listener: AirPlayListener?) : AutoCloseabl
     private external fun nativeCreate(deviceId: String, listener: AirPlayListener?): Long
     private external fun nativeDestroy(handle: Long)
     private external fun nativeStats(handle: Long): String
+    private external fun nativeSetAudioProfile(handle: Long, profile: Int)
+    private external fun nativeAudioProfile(handle: Long): Int
     private external fun nativeStartDiscovery(handle: Long): Boolean
     private external fun nativeStopDiscovery(handle: Long)
     private external fun nativeConnect(handle: Long, address: String, port: Int): Int

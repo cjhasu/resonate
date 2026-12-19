@@ -16,6 +16,9 @@
     <!-- Without a MulticastLock the Wi-Fi chip filters out 224.0.0.251 while
          the screen is off and discovery silently stops working. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- Streaming has to survive the screen turning off: without a wake lock
+         the pacing thread stops being scheduled and the receiver drops us. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />

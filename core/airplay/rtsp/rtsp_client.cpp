@@ -238,7 +238,13 @@ bool RtspClient::send_all(const Bytes& data) {
     const ssize_t n = ::send(fd_, data.data() + sent, data.size() - sent, 0);
     if (n <= 0) {
       if (errno == EINTR) continue;
-      last_error_ = std::string("send: ") + strerror(errno);
+      // EPIPE means the receiver closed the session while we were not
+      // looking -- after a stall, a timeout, or another sender taking over.
+      // "Broken pipe" is accurate and tells the user nothing, so name the
+      // thing that actually happened.
+      last_error_ = errno == EPIPE
+                        ? std::string("the receiver closed the connection")
+                        : std::string("send: ") + strerror(errno);
       return false;
     }
     sent += static_cast<size_t>(n);

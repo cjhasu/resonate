@@ -26,6 +26,7 @@ set(RESONATE_CORE_SOURCES
   airplay/session.cpp
 
   audio/alac_encoder.cpp
+  audio/equalizer.cpp
   audio/ring_buffer.cpp
 )
 

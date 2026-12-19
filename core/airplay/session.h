@@ -20,6 +20,7 @@
 #include "core/airplay/rtp/rtp_sender.h"
 #include "core/airplay/rtsp/rtsp_client.h"
 #include "core/audio/alac_encoder.h"
+#include "core/audio/equalizer.h"
 #include "core/audio/ring_buffer.h"
 
 namespace resonate::airplay {
@@ -88,6 +89,10 @@ class Session {
   // interesting counters changes as the protocol is understood, and a string
   // does not require touching the JNI signature every time one is added.
   std::string stats_line() const;
+
+  // Tone shaping, applied to everything that goes through push_audio.
+  void set_audio_profile(int profile);
+  int audio_profile() const;
   const Receiver& current_receiver() const { return receiver_; }
 
   // Volume in AirPlay's dB scale: -30.0 (quiet) to 0.0 (full), or -144 for
@@ -113,6 +118,9 @@ class Session {
 
   audio::AlacEncoder encoder_;
   std::unique_ptr<audio::RingBuffer> ring_;
+  audio::Equalizer eq_;
+  // Reused across blocks so a profile change costs no allocation per packet.
+  std::vector<int16_t> scratch_;
   std::unique_ptr<rtp::RtpSender> sender_;
   rtp::PtpClock clock_;
 

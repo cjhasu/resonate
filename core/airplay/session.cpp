@@ -492,13 +492,28 @@ void Session::stop_stream() {
   }
 }
 
+void Session::set_audio_profile(int profile) {
+  eq_.set_profile(static_cast<audio::Equalizer::Profile>(profile));
+}
+
+int Session::audio_profile() const {
+  return static_cast<int>(eq_.profile());
+}
+
 size_t Session::push_audio(const int16_t* samples, size_t frames) {
   // Straight into the streamer's own queue. Session used to own a ring
   // buffer here, left from when start_stream() was a stub: push_audio filled
   // it and nothing ever drained it, so every frame Android pushed was
   // written into a buffer with no reader.
   if (!streamer_) return 0;
-  return streamer_->push(samples, frames);
+  if (eq_.profile() == audio::Equalizer::Profile::kFlat) {
+    return streamer_->push(samples, frames);
+  }
+  // Filter a copy: the caller's buffer belongs to the feeder, and on Android
+  // it is memory borrowed from a Kotlin ShortArray that we must not modify.
+  scratch_.assign(samples, samples + frames * 2);
+  eq_.process(scratch_.data(), frames);
+  return streamer_->push(scratch_.data(), frames);
 }
 
 std::string Session::stats_line() const {
@@ -532,6 +547,7 @@ std::string Session::stats_line() const {
 
   add_s("transport", "realtime-udp");
   add_s("codec", "PCM 44100/16/2");
+  add_s("profile", audio::Equalizer::name(eq_.profile()));
   add("frames_per_packet", 352);
   add("latency_frames", 66150);
   add("timing_port", streamer_->local_timing_port());

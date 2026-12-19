@@ -58,6 +58,7 @@ class MainActivity : ComponentActivity(), AapListener {
     private var pendingOffer by mutableStateOf<Found?>(null)
     private var offered = false
     private var connectedKind by mutableStateOf<DeviceKind?>(null)
+    private var audioProfile by mutableStateOf(AudioProfile.FLAT)
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -280,6 +281,23 @@ class MainActivity : ComponentActivity(), AapListener {
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Ink.Muted,
                             )
+                        }
+                    }
+                }
+
+                if (ready) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            SectionLabel("Sound", Modifier.weight(1f))
+                            Text(
+                                audioProfile.label,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Ink.Amber,
+                            )
+                        }
+                        ProfilePicker(current = audioProfile) { picked ->
+                            audioProfile = picked
+                            service?.setAudioProfile(picked)
                         }
                     }
                 }

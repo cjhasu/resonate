@@ -106,6 +106,11 @@
 },
 {
   "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
+  "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/audio/equalizer.cpp.o -c /Users/sumit/resonate/core/audio/equalizer.cpp",
+  "file": "/Users/sumit/resonate/core/audio/equalizer.cpp"
+},
+{
+  "directory": "/Users/sumit/resonate/platform/android/app/.cxx/Release/282k4n8s/arm64-v8a",
   "command": "/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/bin/clang++ --target=aarch64-none-linux-android30 --sysroot=/Users/sumit/Library/Android/sdk/ndk/27.1.12297006/toolchains/llvm/prebuilt/darwin-x86_64/sysroot -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG  -fPIC -std=c++17 -o core_build/CMakeFiles/resonate_core.dir/audio/ring_buffer.cpp.o -c /Users/sumit/resonate/core/audio/ring_buffer.cpp",
   "file": "/Users/sumit/resonate/core/audio/ring_buffer.cpp"
 }
