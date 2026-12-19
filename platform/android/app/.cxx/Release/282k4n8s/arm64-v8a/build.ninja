@@ -56,8 +56,6 @@ build CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o: CXX_COMPILER__resonate
   INCLUDES = -I/Users/sumit/resonate/platform/android/../.. -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = CMakeFiles/resonate_jni.dir
   OBJECT_FILE_DIR = CMakeFiles/resonate_jni.dir/jni
-  TARGET_COMPILE_PDB = CMakeFiles/resonate_jni.dir/
-  TARGET_PDB = ../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.pdb
 
 
 # =============================================================================
@@ -69,16 +67,15 @@ build CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o: CXX_COMPILER__resonate
 
 build ../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.so: CXX_SHARED_LIBRARY_LINKER__resonate_jni_Release CMakeFiles/resonate_jni.dir/jni/resonate_jni.cpp.o | core_build/libresonate_core.a ../../../../../../../third_party/openssl-android/arm64-v8a/lib/libcrypto.a || core_build/libresonate_core.a
   LANGUAGE_COMPILE_FLAGS = -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -std=c++17 -O3 -DNDEBUG
-  LINK_FLAGS = -Wl,--build-id=sha1 -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections
+  LINK_FLAGS = -Wl,--build-id=sha1 -Wl,--no-undefined-version -Wl,--fatal-warnings -Wl,--no-undefined -Qunused-arguments  -Wl,--gc-sections   -Wl,-z,max-page-size=16384 -Wl,-z,common-page-size=16384
   LINK_LIBRARIES = core_build/libresonate_core.a  -llog  ../../../../../../../third_party/openssl-android/arm64-v8a/lib/libcrypto.a  -latomic -lm
   OBJECT_DIR = CMakeFiles/resonate_jni.dir
   POST_BUILD = :
   PRE_LINK = :
   SONAME = libresonate_jni.so
   SONAME_FLAG = -Wl,-soname,
-  TARGET_COMPILE_PDB = CMakeFiles/resonate_jni.dir/
   TARGET_FILE = ../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.so
-  TARGET_PDB = ../../../../build/intermediates/cxx/Release/282k4n8s/obj/arm64-v8a/libresonate_jni.pdb
+  TARGET_PDB = resonate_jni.so.dbg
 
 
 #############################################
@@ -124,8 +121,6 @@ build core_build/CMakeFiles/resonate_core.dir/util/bytes.cpp.o: CXX_COMPILER__re
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/util
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/util/log.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/util/log.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/util/log.cpp.o.d
@@ -133,8 +128,6 @@ build core_build/CMakeFiles/resonate_core.dir/util/log.cpp.o: CXX_COMPILER__reso
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/util
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/aap/aap_codec.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/aap/aap_codec.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/aap/aap_codec.cpp.o.d
@@ -142,8 +135,6 @@ build core_build/CMakeFiles/resonate_core.dir/aap/aap_codec.cpp.o: CXX_COMPILER_
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/aap
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/aap/aap_session.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/aap/aap_session.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/aap/aap_session.cpp.o.d
@@ -151,8 +142,6 @@ build core_build/CMakeFiles/resonate_core.dir/aap/aap_session.cpp.o: CXX_COMPILE
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/aap
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/dns_message.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/dnssd/dns_message.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/dns_message.cpp.o.d
@@ -160,8 +149,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/dns_message.cpp.o: C
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/dnssd
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/mdns_browser.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/dnssd/mdns_browser.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/mdns_browser.cpp.o.d
@@ -169,8 +156,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/dnssd/mdns_browser.cpp.o: 
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/dnssd
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/primitives.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/crypto/primitives.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/crypto/primitives.cpp.o.d
@@ -178,8 +163,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/primitives.cpp.o: C
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/crypto
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/tlv8.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/crypto/tlv8.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/crypto/tlv8.cpp.o.d
@@ -187,8 +170,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/tlv8.cpp.o: CXX_COM
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/crypto
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/srp.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/crypto/srp.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/crypto/srp.cpp.o.d
@@ -196,8 +177,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/srp.cpp.o: CXX_COMP
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/crypto
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/pairing.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/crypto/pairing.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/crypto/pairing.cpp.o.d
@@ -205,8 +184,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/crypto/pairing.cpp.o: CXX_
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/crypto
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/plist.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/rtsp/plist.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/plist.cpp.o.d
@@ -214,8 +191,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/plist.cpp.o: CXX_COMP
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/rtsp
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/rtsp_client.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/rtsp/rtsp_client.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/rtsp_client.cpp.o.d
@@ -223,8 +198,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/rtsp/rtsp_client.cpp.o: CX
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/rtsp
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/ptp_clock.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/rtp/ptp_clock.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/rtp/ptp_clock.cpp.o.d
@@ -232,8 +205,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/ptp_clock.cpp.o: CXX_C
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/rtp
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/rtp_sender.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/rtp/rtp_sender.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/rtp/rtp_sender.cpp.o.d
@@ -241,8 +212,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/rtp_sender.cpp.o: CXX_
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/rtp
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/audio_streamer.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/rtp/audio_streamer.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/rtp/audio_streamer.cpp.o.d
@@ -250,8 +219,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/audio_streamer.cpp.o: 
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/rtp
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/buffered_sender.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/rtp/buffered_sender.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/rtp/buffered_sender.cpp.o.d
@@ -259,8 +226,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/rtp/buffered_sender.cpp.o:
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay/rtp
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/receiver.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/receiver.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/receiver.cpp.o.d
@@ -268,8 +233,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/receiver.cpp.o: CXX_COMPIL
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/stream_setup.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/stream_setup.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/stream_setup.cpp.o.d
@@ -277,8 +240,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/stream_setup.cpp.o: CXX_CO
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/airplay/session.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o.d
@@ -286,8 +247,6 @@ build core_build/CMakeFiles/resonate_core.dir/airplay/session.cpp.o: CXX_COMPILE
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/airplay
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/audio/alac_encoder.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/audio/alac_encoder.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/audio/alac_encoder.cpp.o.d
@@ -295,8 +254,6 @@ build core_build/CMakeFiles/resonate_core.dir/audio/alac_encoder.cpp.o: CXX_COMP
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/audio
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 build core_build/CMakeFiles/resonate_core.dir/audio/ring_buffer.cpp.o: CXX_COMPILER__resonate_core_Release /Users/sumit/resonate/core/audio/ring_buffer.cpp || cmake_object_order_depends_target_resonate_core
   DEP_FILE = core_build/CMakeFiles/resonate_core.dir/audio/ring_buffer.cpp.o.d
@@ -304,8 +261,6 @@ build core_build/CMakeFiles/resonate_core.dir/audio/ring_buffer.cpp.o: CXX_COMPI
   INCLUDES = -I/Users/sumit/resonate/core/.. -isystem /Users/sumit/resonate/platform/android/../../third_party/openssl-android/arm64-v8a/include
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   OBJECT_FILE_DIR = core_build/CMakeFiles/resonate_core.dir/audio
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
-  TARGET_PDB = core_build/libresonate_core.pdb
 
 
 # =============================================================================
@@ -320,9 +275,8 @@ build core_build/libresonate_core.a: CXX_STATIC_LIBRARY_LINKER__resonate_core_Re
   OBJECT_DIR = core_build/CMakeFiles/resonate_core.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = core_build/CMakeFiles/resonate_core.dir/resonate_core.pdb
   TARGET_FILE = core_build/libresonate_core.a
-  TARGET_PDB = core_build/libresonate_core.pdb
+  TARGET_PDB = resonate_core.a.dbg
 
 
 #############################################
@@ -383,14 +337,14 @@ build core_build/all: phony core_build/libresonate_core.a
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja: RERUN_CMAKE | ../../../../../CMakeLists.txt /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompiler.cmake.in /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompilerABI.c /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompiler.cmake.in /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCommonLanguageInclude.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCompilerIdDetection.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCXXCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompileFeatures.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompilerABI.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompilerId.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineSystem.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeFindBinUtils.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeGenericSystem.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeInitializeConfigs.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeLanguageInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeParseImplicitIncludeInfo.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeParseImplicitLinkInfo.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeParseLibraryArchitecture.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystem.cmake.in /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInitialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeTestCCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeTestCXXCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeTestCompilerCommon.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/ADSP-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/ARMCC-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/ARMClang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/AppleClang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Borland-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Bruce-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-FindBinUtils.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Compaq-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Cray-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GHS-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/HP-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IAR-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Intel-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/MSVC-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/NVHPC-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/PGI-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/PathScale-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SCO-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SDCC-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SunPro-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/TI-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Watcom-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XL-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XLClang-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/zOS-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Internal/FeatureTesting.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Determine-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Determine-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Determine.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android/Determine-Compiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Linux.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/UnixPaths.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/abis.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/flags.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Clang.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Determine.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Determine-Compiler.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/platforms.cmake /Users/sumit/resonate/core/CMakeLists.txt CMakeCache.txt CMakeFiles/3.22.1-g37088a8/CMakeCCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeCXXCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake
+build build.ninja: RERUN_CMAKE | ../../../../../CMakeLists.txt /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCommonLanguageInclude.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeGenericSystem.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeInitializeConfigs.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeLanguageInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInitialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Linux.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/UnixPaths.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/abis.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/flags.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Clang.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/platforms.cmake /Users/sumit/resonate/core/CMakeLists.txt CMakeCache.txt CMakeFiles/3.22.1-g37088a8/CMakeCCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeCXXCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build ../../../../../CMakeLists.txt /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompiler.cmake.in /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCCompilerABI.c /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompiler.cmake.in /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXCompilerABI.cpp /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCommonLanguageInclude.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCompilerIdDetection.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCXXCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompileFeatures.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompilerABI.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineCompilerId.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeDetermineSystem.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeFindBinUtils.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeGenericSystem.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeInitializeConfigs.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeLanguageInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeParseImplicitIncludeInfo.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeParseImplicitLinkInfo.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeParseLibraryArchitecture.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystem.cmake.in /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInitialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeTestCCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeTestCXXCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeTestCompilerCommon.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/ADSP-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/ARMCC-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/ARMClang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/AppleClang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Borland-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Bruce-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-FindBinUtils.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Comeau-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Compaq-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Cray-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GHS-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/HP-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IAR-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IBMCPP-C-DetermineVersionInternal.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Intel-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/MSVC-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/NVHPC-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/PGI-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/PathScale-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SCO-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SDCC-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SunPro-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/TI-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/TinyCC-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/VisualAge-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Watcom-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XL-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XLClang-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/zOS-C-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Internal/FeatureTesting.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Determine-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Determine-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Determine.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android/Determine-Compiler.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Linux.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/UnixPaths.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/abis.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/flags.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Clang.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Determine.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Determine-Compiler.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/platforms.cmake /Users/sumit/resonate/core/CMakeLists.txt CMakeCache.txt CMakeFiles/3.22.1-g37088a8/CMakeCCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeCXXCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake: phony
+build ../../../../../CMakeLists.txt /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCXXInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeCommonLanguageInclude.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeGenericSystem.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeInitializeConfigs.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeLanguageInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInformation.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/CMakeSystemSpecificInitialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/CMakeCommonCompilerMacros.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Compiler/GNU.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-C.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang-CXX.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Clang.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Android.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/Linux.cmake /Users/sumit/Library/Android/sdk/cmake/3.22.1/share/cmake-3.22/Modules/Platform/UnixPaths.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/abis.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android-legacy.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/android.toolchain.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/flags.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Clang.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android-Initialize.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/hooks/pre/Android.cmake /Users/sumit/Library/Android/sdk/ndk/27.1.12297006/build/cmake/platforms.cmake /Users/sumit/resonate/core/CMakeLists.txt CMakeCache.txt CMakeFiles/3.22.1-g37088a8/CMakeCCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeCXXCompiler.cmake CMakeFiles/3.22.1-g37088a8/CMakeSystem.cmake: phony
 
 
 #############################################

@@ -44,3 +44,12 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../core core_build)
 add_library(resonate_jni SHARED jni/resonate_jni.cpp)
 target_include_directories(resonate_jni PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../..)
 target_link_libraries(resonate_jni PRIVATE resonate_core log)
+
+# Android 15+ devices (Pixel 9, Galaxy Z Fold 6 and newer) run a 16 KB memory
+# page size. A shared library laid out for 4 KB pages will not load on them --
+# the installer reports the app as "not 16 KB compatible". NDK r27 can emit the
+# larger alignment but does not do so by default; r28 makes it the default and
+# this flag becomes a no-op.
+target_link_options(resonate_jni PRIVATE
+  "-Wl,-z,max-page-size=16384"
+  "-Wl,-z,common-page-size=16384")

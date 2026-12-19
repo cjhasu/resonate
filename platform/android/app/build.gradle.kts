@@ -39,6 +39,14 @@ android {
         }
     }
 
+    // Native libraries must be stored uncompressed and page-aligned in the
+    // APK for a 16 KB device to map them directly.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
+        }
+    }
+
     externalNativeBuild {
         cmake {
             path = file("../CMakeLists.txt")
