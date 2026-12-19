@@ -7,3 +7,7 @@ third_party/openssl-android/
 resonate_stream.aac
 *.pcap
 run.log
+
+.idea/
+*.iml
+.DS_Store
