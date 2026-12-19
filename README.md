@@ -23,7 +23,8 @@ core/                 C++17, no Android types anywhere
     session.*         facade the platform layer drives
   audio/              ALAC encoder, lock-free ring buffer
 platform/android/     JNI bridge, Gradle app, Kotlin services
-tests/                130 unit tests, no external framework
+docs/                 architecture and build notes
+tests/                172 unit tests, no external framework
 tools/                CLI + validation harnesses
 ```
 
@@ -44,12 +45,17 @@ tools/                CLI + validation harnesses
 | SETUP/RECORD stream wiring | Complete | Works against a real HomePod |
 | Transient HomeKit pairing | Complete | Pairs with a real HomePod |
 | PTP role election | Complete | Slaves to a HomePod grandmaster |
-| Audio actually playing | **Not working** | See "Open: no audio yet" |
-| Android L2CAP transport | Written, untested on device | See the blocker below |
+| Audio playing to a HomePod | **Working** | Realtime path, PCM/44100/16/2, NTP timing |
+| Android app, end to end | **Working** | Discovers, pairs, plays on a Galaxy Z Fold |
+| Phone-audio capture | Working | `AudioPlaybackCapture`, tried with Spotify |
+| Automatic discovery of a HomePod | Working | Unicast sweep; see "Discovery" in the architecture doc |
+| Buffered path (stream type 103) | **Not working** | Closes after one frame; see "Open: the buffered path" |
+| Android L2CAP transport (AirPods) | Written, untested on device | See the blocker below |
 
-Everything in the first group is tested. Nothing has yet been run against a
-real HomePod or real AirPods — that is the next step and the one thing a
-desktop cannot do for you.
+Everything in the first group is tested. Audio has since been played to a
+real HomePod mini from both the desktop CLI and the Android app — see
+"It plays" below for the working configuration. AirPods control remains
+untested on device, for the reason in the blockers section.
 
 ### What "verified" means here
 
@@ -74,7 +80,7 @@ back to byte-identical PCM rules that out before any hardware is involved.
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
-./build/tests/resonate_tests          # 130 tests
+./build/tests/resonate_tests          # 172 tests
 ./tools/run_checks.sh                 # tests + both validators
 ```
 
@@ -321,6 +327,27 @@ PTP remains implemented and its control plane is fully accepted, but the
 receiver schedules nothing against it from this sender; NTP is the working
 path. The buffered path (type 103) still closes after one frame and its AAD
 construction is still unknown.
+
+### And from the phone
+
+The same path now runs on a Galaxy Z Fold: it discovers the HomePod, pairs,
+and plays both a test tone and whatever another app is playing. Four Android
+bugs stood between the working CLI and a working app, each fatal on its own,
+and none of them in the protocol:
+
+- `startForeground()` with no explicit type asserts *every* type the manifest
+  declares. Claiming `mediaProjection` at `onCreate`, before any screen-capture
+  consent exists, throws `SecurityException` and kills the process.
+- A native library laid out for 4 KB pages will not install on a 16 KB-page
+  device. NDK 27 can emit the larger alignment but does not by default.
+- `begin_playback()` was never called, so the pacing thread stayed parked and
+  not one RTP packet was sent — a flawless negotiation followed by silence.
+- `push_audio` filled a `RingBuffer` that `Session` owned from when
+  `start_stream()` was a stub. Nothing ever drained it.
+
+Discovery needed its own work: a HomePod on another Wi-Fi band answers
+unicast in 5 ms and is never heard from over multicast. See "Discovery" in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Open: the buffered path
 
@@ -643,15 +670,18 @@ frame — a repeat produces a buzz far more audible than a short gap.
 
 ## What is next
 
-1. **Run it against real hardware.** `resonate_cli discover`, then `info`.
-   That exercises mDNS and RTSP end to end before any crypto.
-2. **Pair with a real HomePod.** The handshake is tested against a reference
-   accessory, so what is left is whether Apple deviates from the HAP spec —
-   which is exactly what the reference cannot tell you.
-3. **Wire up SETUP/RECORD.** The remaining gap: negotiate the stream, bind
-   the UDP sockets, start the PTP exchange, and drive the sender from the
-   ring buffer. The pieces exist; they are not yet connected.
-4. **Check L2CAP on the Fold**, per the blocker above.
+1. **The buffered path (type 103).** It still closes after one frame across
+   every format, AAD construction and key combination tried. No publicly
+   verified buffered *sender* exists to diff against, which is what made the
+   realtime path tractable and this one not.
+2. **A local-file player.** `MediaExtractor` plus `MediaCodec`, decoding to
+   PCM and pushing straight to the sender. Unlike capture it never plays
+   locally, so there is nothing to mute.
+3. **Check L2CAP on the Fold**, per the blocker above. This is the last
+   untested subsystem.
+4. **Port 5353 contention.** The shared listener still loses multicast to the
+   system responder. The unicast sweep makes it mostly moot, but two sockets
+   on separate ports would fix it properly.
 
 ## Licence and provenance
 
