@@ -2,7 +2,9 @@ build/
 platform/android/local.properties
 platform/android/.gradle/
 platform/android/app/build/
-platform/android/.cxx/
+**/.cxx/
+**/build/
+.gradle/
 third_party/openssl-android/
 resonate_stream.aac
 *.pcap
