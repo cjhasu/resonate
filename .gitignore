@@ -13,3 +13,9 @@ run.log
 .idea/
 *.iml
 .DS_Store
+
+# Release signing. The key and its passwords never go in the repository:
+# anyone holding both can ship an update that Android accepts as yours.
+keystore.properties
+*.jks
+*.keystore
